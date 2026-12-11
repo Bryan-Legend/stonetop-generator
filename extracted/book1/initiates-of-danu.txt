@@ -14,13 +14,20 @@ P	• Speak with birds Max. 6
 P	• Ask a difficult question
 P	• Wander off
 P	<b>Cost</b> knowledge, secret lore; <b>Loyalty</b> ◇◇◇
-P	Pick 1 on each line: he she they
+P	Pick 1 on each line:
+C	he
+C	she
+C	they
+C	____
+CR
 C	just a child
 C	on the cusp
 C	a young adult
+CR
 C	carefully chosen
 C	marked by Danu
 C	orphaned
+CR
 C	carefree
 C	curious
 C	moody
@@ -35,13 +42,23 @@ P	• Weave a minor glamor Max. 8
 P	• Appear or disappear unexpectedly
 P	• Speak an uncomfortable truth
 P	<b>Cost</b> wonder, joy; <b>Loyalty</b> ◇◇◇
-P	Pick 1 on each line: he she they
+P	Pick 1 on each line:
+C	he
+C	she
+C	they
+C	____
+CR
 C	comes and goes
 C	in the Wood
 C	a hut near town
+CR
 C	aloof
 C	bawdy and lewd
-C	unnerving rites of... ecstasy intoxication moonlight
+C	unnerving
+P	rites of...
+C	ecstasy
+C	intoxication
+C	moonlight
 HR
 ICON	icons/default.svg
 H3	Gwendyl, your mentor
@@ -53,14 +70,24 @@ P	• Tend to the sick, injured, Max. 6 women in labor
 P	• Weave a talisman of fertility or good luck
 P	• Point out a flaw in a person or plan
 P	<b>Cost</b> consideration, affection; <b>Loyalty</b> ◇◇◇
-P	Pick 1 on each line: he she they
+P	Pick 1 on each line:
+C	he
+C	she
+C	they
+C	____
+CR
 C	a big family
 C	has taken you in
 C	lives alone
+CR
 C	blunt
 C	demanding
 C	put upon
-C	suffers no fools rites of... earth & soil mourning petition
+C	suffers no fools
+P	rites of...
+C	earth & soil
+C	mourning
+C	petition
 ICON	icons/default.svg
 H3	Olwin, your anointed lover
 P	<i>Fates-wise</i>, <i>beautiful</i>, <i>passionate</i>, <i>magical</i>
@@ -70,15 +97,25 @@ P	• Perform a divination Max. 6
 P	• Speak a (dire) prophecy
 P	• Make a big deal about something
 P	<b>Cost</b> tenderness, respect; <b>Loyalty</b> ◇◇◇
-P	Pick 1 on each line: he she they
+P	Pick 1 on each line:
+C	he
+C	she
+C	they
+C	____
+CR
 C	betrothed
 C	true love
 C	ceremonial
 C	complicated
+CR
 C	contary
 C	dramatic
 C	passionate
-C	tormented rites of... blood fire sacred union
+C	tormented
+P	rites of...
+C	blood
+C	fire
+C	sacred union
 ICON	icons/default.svg
 H3	Seren the Eldest
 P	<i>Exceptional, story-wise, insightful, frail, magical</i>
@@ -88,14 +125,24 @@ P	• Consult the spirits, Max. 3 or abjure them
 P	• Spin a tale to make a point
 P	• Use shame and guilt as leverage
 P	<b>Cost</b> deference, good sense shown; <b>Loyalty</b> ◇◇◇
-P	Pick 1 on each line: he she they
+P	Pick 1 on each line:
+C	he
+C	she
+C	they
+C	____
+CR
 C	dismissed
 C	pitied
 C	feared
 C	venerated
+CR
 C	cagey
 C	friendly but firm
-C	imperious rites of... iron secret naming winter
+C	imperious
+P	rites of...
+C	iron
+C	secret naming
+C	winter
 P	<b>ORDER FOLLOWERS</b>
 P	When you <b><i>direct them to make a move and they</i></b> <b><i>do so,</i></b> roll +1 instead of +STAT if any of their tags apply (or +2 if they're also <i>exceptional</i>). If no tags apply, roll +0. If any of their tags would get in the way, roll with disadvantage.
 P	When they <b><i>are without orders</i></b> or they <b><i>act on</i></b> <b><i>their own initiative</i></b>, the GM says what they do and how it goes.

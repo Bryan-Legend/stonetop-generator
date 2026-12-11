@@ -1509,6 +1509,11 @@
     },
     {
      "kind": "move-block",
+     "name": "Order Followers",
+     "id": "order-followers"
+    },
+    {
+     "kind": "move-block",
      "name": "Strengthen Your Bond",
      "id": "strengthen-your-bond"
     }

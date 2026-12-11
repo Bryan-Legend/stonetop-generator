@@ -42,6 +42,7 @@ from .text import (
     M_H4,
     M_HR,
     M_PB,
+    M_CR,
     M_TAKES,
     M_BAND,
     M_ICON,
@@ -1367,7 +1368,7 @@ def render_stat_block(
     # Preserve embedded roll-table payloads; de-tokenized for everything else.
     norm_lines: list[str] = []
     for l in lines:
-        if l.startswith("__ROLL_TABLE__") or l.startswith(M_C):
+        if l.startswith("__ROLL_TABLE__") or l.startswith(M_C) or l == M_CR:
             norm_lines.append(l)
         else:
             norm_lines.append(_plain(l))
@@ -1397,8 +1398,23 @@ def render_stat_block(
                 ents.append((num_s, body_s))
             roll_tables.append((dice_s, label_s, ents))
             continue
+        if line == M_CR:
+            # the next printed row of boxes: a list of its own
+            if checks and not checks[-1].startswith("\x00"):
+                checks.append("\x00")
+            continue
         if line.startswith(M_C):
             checks.append(line[len(M_C):].strip())
+            continue
+        # A stat whose value is a row of boxes to pick from (the Little
+        # Friend's "Instinct ☐ to play ☐ to learn ☐ to flaunt") heads them
+        if line.strip() in ("Instinct", "Cost"):
+            seen_instinct = True
+            checks.append("\x00\x01" + line)
+            continue
+        # A label set among the boxes ("rites of...") heads the boxes after it
+        if checks and re.fullmatch(r"[a-z][^.…]{0,30}(?:\.\.\.|…)", line.strip()):
+            checks.append("\x00" + line)
             continue
         low = line.lower().strip()
         if re.match(r"^questions\s*:?\s*$", low):
@@ -1538,7 +1554,7 @@ def render_stat_block(
                 other.append(_same("• " + item, item))
             else:
                 moves.append(item)
-        elif low.startswith("when "):
+        elif low.startswith("when ") or re.match(r"pick \d+ on each line\b", low):
             other.append(line)
         else:
             # Continue a Damage line that wrapped mid-parenthetical. The
@@ -1682,7 +1698,29 @@ def render_stat_block(
             f"</div>"
         )
     if checks:
-        parts.append(render_check_list(checks, rr, check_id or "chk"))
+        # (labelled rows of boxes are picks, set along the line; the ids run on)
+        picks = any(c.startswith("\x00") for c in checks) or any(
+            re.match(r"pick \d+ on each line\b", _defmt(o).lower()) for o in notes
+        )
+        group: list[str] = []
+        done = 0
+        for c in checks + ["\x00"]:
+            if not c.startswith("\x00"):
+                group.append(c)
+                continue
+            if group:
+                parts.append(render_check_list(
+                    group, rr, check_id or "chk", start=done,
+                    cls="check-list fs-picks" if picks else "check-list",
+                ))
+                done += len(group)
+                group = []
+            if c[1:2] == "\x01":
+                parts.append(
+                    f'<p class="stat-note"><strong>{rr(pv(c[2:]))}</strong></p>'
+                )
+            elif c[1:]:
+                parts.append(f'<p class="stat-note">{rr(pv(c[1:]))}</p>')
     parts.append("</div>")
     return "".join(parts)
 
@@ -1856,12 +1894,14 @@ def render_check_list(
     items: list[str],
     link_fn,
     list_id: str,
+    start: int = 0,
+    cls: str = "check-list",
 ) -> str:
     """Interactive checkbox list for steading improvement requirements."""
     if not items:
         return ""
     rows = []
-    for idx, item in enumerate(items):
+    for idx, item in enumerate(items, start):
         cid = f"{list_id}-{idx}"
         rows.append(
             f'<li class="check-item">'
@@ -1872,7 +1912,7 @@ def render_check_list(
             f"</label></li>"
         )
     return (
-        f'<ul class="check-list" data-check-list="{html.escape(list_id)}">'
+        f'<ul class="{cls}" data-check-list="{html.escape(list_id)}">'
         f'{"".join(rows)}</ul>'
     )
 
@@ -2720,6 +2760,9 @@ def structure_html(
 
     while i < n:
         line = lines[i]
+        if line == M_CR:  # a grid's row break means nothing outside a block
+            i += 1
+            continue
 
         # --- Structural markers from rich PDF extraction ---
         # (and a sheet's bulleted move, "• UNLIVING …", which is dealt
@@ -4026,7 +4069,7 @@ def structure_html(
                     break
                 if L.startswith(M_BOX) or L == M_ENDBOX:
                     break
-                if L.startswith(M_C):
+                if L.startswith(M_C) or L == M_CR:
                     block_lines.append(L)  # keep marker for check-list render
                     i += 1
                     continue
@@ -4076,7 +4119,35 @@ def structure_html(
                     break
                 if L.startswith("\x02"):
                     break
+                # A move set under the block with no rule between them
+                # (the Initiates' "ORDER FOLLOWERS", boxed beside Seren)
+                if (
+                    block_lines
+                    and _is_move_label(L)
+                    and strip_markers(peek(1)).lstrip().startswith("When ")
+                ):
+                    break
                 plain = _plain(L)
+                # Tags are set in italics under the name. Words alone do not
+                # always give them away ("Bird-wise, innocent, magical,
+                # well-informed" names one known tag), the type does.
+                if (
+                    not block_lines
+                    and not tag_prefix
+                    and not lead_tags
+                    and not looks_like_tag_line(plain)
+                    and "," in plain
+                    and len(plain) < 100
+                    and not re.search(r"[.!?:]", plain)
+                    and I_ON in L
+                    and not re.sub(
+                        I_ON + "[^" + I_OFF + "]*" + I_OFF, "", TAG_RE.sub("", L)
+                    ).strip(" ,")
+                    and HP_LINE_RE.search(_defmt(peek(1)) or "")
+                ):
+                    lead_tags = plain
+                    i += 1
+                    continue
                 m_lead = _BOLD_LEAD_RE.match(TAG_RE.sub("", L))
                 if m_lead and (m_lead.group(2) or m_lead.group(3)):
                     bold_leads.add(_defmt(m_lead.group(1)).strip() + ":")

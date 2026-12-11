@@ -41,8 +41,10 @@ P	_____ <b>Size: 1</b> = <i>small</i> (-2 HP, -2 damage, <i>hand</i>); <b>2-3</b
 P	_____ <b>Traits:</b> choose a number equal to the assigned die.
 C	blubbery/scaly hide (2 armor)
 C	+<i>stealthy</i> and +<i>cautious</i>
+CR
 C	powerful (+2 damage, <i>forceful</i>)
 C	tentacles/pincers, etc. (<i>reach</i>, <i>grabby</i>)
+CR
 C	big claws/fangs (1 piercing, <i>messy</i>)
 C	projectiles (+<i>near</i>)
 P	_____ <b>Moves:</b> choose a number equal to the assigned die.

@@ -237,6 +237,9 @@ M_BAND = "\x02BAND"   # full-measure rule: end of a banded region
 # the note under it). Whatever the line above is — a row, a stat block's
 # last move — it ends there.
 M_PB = "\x02PB"
+# A new printed row of a box-per-word grid ("Pick 1 on each line"): set
+# between the boxes of one row and those of the next. Not on playbooks.
+M_CR = "\x02CR"
 # A major arcanum's two pages: which face of the card the lines below are.
 M_FACE = "\x02FACE "  # payload: "front" | "back"
 
@@ -289,7 +292,7 @@ MARKERS: dict[str, str] = {
     for m in (
         M_B, M_B2, M_Q, M_BC, M_E, M_C, M_H2, M_H3, M_H4, M_TH, M_VT, M_VR,
         M_VA, M_VF, M_BOX, M_ENDBOX, M_MARK, M_HR, M_ICON, M_C2, M_CX, M_CX2,
-        M_STATS, M_WRITE, M_STEP, M_BAND, M_FACE, M_PB, M_TAKES,
+        M_STATS, M_WRITE, M_STEP, M_BAND, M_FACE, M_PB, M_CR, M_TAKES,
         M_SHEET, M_ENDSHEET, M_DIV, M_ENDDIV, M_FIELD, M_FIELDS, M_NOTES,
         M_STAT, M_DMG, M_HPMOUNT, M_TRACK, M_LIST, M_ENDLIST, M_CK, M_CKX,
         M_CKW, M_INV, M_INVW, M_ITEM, M_PLACE, M_LI, M_TYPE, M_STATLINE,
@@ -761,6 +764,9 @@ def should_join(a: str, b: str) -> bool:
     if b.startswith("\x02"):
         return False
     if a.startswith("\x02"):
+        # A box row's own label ("rites of...") is not the item above going on
+        if a.startswith(M_C) and re.match(r"(?!or\b)[a-z][^.…;,]{0,30}(?:\.\.\.|…)$", b):
+            return False
         if a[:3] in (M_B, M_Q, M_E, M_C) or a.startswith((M_B2, M_BC)):
             a = strip_markers(a)
         else:
@@ -881,6 +887,14 @@ def should_join(a: str, b: str) -> bool:
     if (
         b[0:1].isupper()
         and not a.endswith((".", "!", "?", ":", ";"))
+        # (a line wholly in bold under roman type is a label of its own:
+        # "…as lightning touches the Stone" + "**Activities**")
+        and not (
+            raw_b.strip().startswith(B_ON)
+            and raw_b.strip().endswith(B_OFF)
+            and raw_b.count(B_ON) == 1
+            and not raw_a.rstrip().endswith(B_OFF)
+        )
         and (
             re.search(r"\b[Tt]he\s+[A-Z][A-Za-z'’\-]*$", a)
             or re.search(r"[A-Za-z][’']s$", a)

@@ -39,6 +39,7 @@ from .text import (
     M_CX,
     M_CX2,
     M_TAKES,
+    M_CR,
     M_E,
     M_ENDBOX,
     M_H2,
@@ -1008,6 +1009,16 @@ def extract_page_rich(
                         and r.x0 > lead_x + 2
                     }
                 ) + (1 if row_checks else 0)
+            # A row of boxes behind a label of its own ("Pick 1 on each line:
+            # ☐ he ☐ she ☐ they ☐ ____", "rites of... ☐ iron ☐ secret naming"
+            # on the Initiates of Danu): the label, then one item per box.
+            labgrid = 0
+            if bullet is None:
+                on_line = [
+                    r for r in r_checks if abs((r.y0 + r.y1) / 2 - y_c) <= 5.5
+                ]
+                if len(on_line) >= 2 and all(r.x0 > first_x + 10 for r in on_line):
+                    labgrid = len({round(r.x0) for r in on_line})
             if bullet is None:
                 for r in r_spirals:
                     if (
@@ -1090,7 +1101,7 @@ def extract_page_rich(
             text = re.sub(r"([A-Za-z0-9])◇", r"\1 ◇", text)
             text = re.sub(r"◇([A-Za-z0-9])", r"◇ \1", text)
             text = re.sub(r"\s+([,;:.?!])", r"\1", text)
-            if grid_n > 1:
+            if grid_n > 1 or labgrid:
                 # the cells of a box-per-word row, set three spaces apart
                 text = re.sub(r"[ \t]{2,}", GRID_CELL, text)
             text = normalize_text(re.sub(r"\s+", " ", text)).strip()
@@ -1195,6 +1206,7 @@ def extract_page_rich(
                     "check_x": check_x,
                     "check_n": check_n,
                     "grid_n": grid_n,
+                    "labgrid": labgrid,
                     "checked": checked,
                     "has_value": has_value,
                     "val": val_text,
@@ -1668,6 +1680,20 @@ def extract_page_rich(
             def _marked(t: str) -> str:
                 return t
 
+            if (
+                rec.get("labgrid")
+                and not rec["bullet"]
+                and len(grid_cells) >= 3
+                and len(grid_cells) - rec["labgrid"] in (0, 1)
+            ):
+                out.append(grid_cells[0])
+                for cell in grid_cells[1:]:
+                    out.append(M_C + cell)
+                if len(grid_cells) == rec["labgrid"]:
+                    out.append(M_C + "____")  # the last box is a write-in
+                state["after_grid"] = True
+                list_kind = M_C
+                continue
             if rec["bullet"] == "check":
                 # On a sheet, a box indented past the column margin marks a
                 # move that hangs under the one above it (Borrow Power and
@@ -1702,6 +1728,9 @@ def extract_page_rich(
                 if playbook and rec.get("check_n", 1) > 1:
                     out.append(M_TAKES + str(rec["check_n"]))
                 if rec.get("grid_n", 1) > 1 and len(grid_cells) == rec["grid_n"]:
+                    # (each printed row is a pick of its own)
+                    if not playbook and out and out[-1].startswith(M_C):
+                        out.append(M_CR)
                     for cell in grid_cells:
                         out.append(M_C + cell)
                     state["after_grid"] = True  # what follows is not the row's

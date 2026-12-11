@@ -67,6 +67,7 @@ HR
 C	<b>QUARRY</b> The Pale Hunter has caught your scent. Expect a visit, soon.
 HR
 C	<b>STRANGE APPETITES</b> Pick 1:
+CR
 C	still-warm blood
 C	dying breaths
 C	brains

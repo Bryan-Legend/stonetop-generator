@@ -99,7 +99,8 @@ B	Blinding sun outside, cave-like dark inside
 B	Crops swaying and rippling in the breeze
 B	Fireflies like galaxies over the fields at dusk
 B	Dark storm clouds looming in the south, rumbling, flashing
-B	CRACKOOM of thunder, blinding flash as lightning touches the Stone <b>Activities</b>
+B	CRACKOOM of thunder, blinding flash as lightning touches the Stone
+P	<b>Activities</b>
 B	Haymaking (from Flats-grass, fallow fields)
 B	Weeding crops/gardens
 B	Spreading manure and replowing fallow fields

@@ -60,18 +60,25 @@ C	<b>Needle & thread</b>
 C	<b>Handful of coppers</b>
 C	<b>Whisky</b>, skin (◇◇ uses)
 C	<b>Awl Bowstring</b>
+CR
 C	<b>Chalk</b>
 C	<b>Charcoal</b>
+CR
 C	<b>Clay jar</b>
 C	<b>Cloth/rag</b>
+CR
 C	<b>Comb</b>
 C	<b>Cup</b>
+CR
 C	<b>Extra socks</b>
 C	<b>Gloves</b>
+CR
 C	<b>Little box</b>
 C	<b>Sack</b> (empty) low ammo, all out) <b>Sawdust Tallow</b>
+CR
 C	<b>Twine/cord</b>
 C	<b>Waterskin</b>
+CR
 C	<b>Whetstone</b>
 C	<b>Whistle</b>
 HR

@@ -37,6 +37,7 @@ from .text import (
     M_ICON,
     M_MARK,
     M_PB,
+    M_CR,
     M_TAKES,
     M_STATS,
     M_TH,
@@ -56,6 +57,7 @@ _SKIP_MARKERS = (
     M_STATS,
     M_BAND,
     M_PB,
+    M_CR,
     M_TAKES,
 )
 

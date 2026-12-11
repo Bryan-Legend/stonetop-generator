@@ -22,13 +22,18 @@ C	<i>timid</i>
 C	<i>willful</i>
 P	<b>HP</b> 8; <b>Armor</b> 0
 P	<b>Damage</b> 1d4 (if that)
-P	<b>Instinct</b> to play to learn to flaunt
+P	<b>Instinct</b>
+C	to play
+C	to learn
+C	to flaunt
 P	• Manifest a form of dust/snow/vapor
 P	• Produce light (<i>area</i>, <i>reach</i>)
 P	• Carry/manipulate a ◇ item
 P	• Deliver a message
 P	• Spy on someone/something
-P	<b>Cost</b> respect given new experiences
+P	<b>Cost</b>
+C	respect given
+C	new experiences
 C	comfort/compassion (Loyalty: ◇◇◇ )
 P	<b>HP</b>
 P	Starts at 8

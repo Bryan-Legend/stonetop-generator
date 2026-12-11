@@ -22,6 +22,7 @@ from .structure import (
 )
 from .text import (
     M_PB,
+    M_CR,
     M_C2,
     M_VR,
     M_VT,
@@ -933,6 +934,10 @@ def _arcana_follower_block(
     while j < n:
         L = lines[j]
         d = _defmt(strip_markers(L)).strip()
+        if L == M_CR:
+            block.append(L)
+            j += 1
+            continue
         if not d:
             j += 1
             continue
