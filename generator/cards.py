@@ -435,6 +435,60 @@ def _token(job: dict, right: float, bottom: float, h: float) -> tuple:
     return t, w
 
 
+# A major arcanum's card carries its emblem (generator/arcana.py sets the
+# icon's outline into the page): at the card's right, filled with the same
+# gradient as the title. Drawing an SVG outline takes PyMuPDF — the build
+# already has it for the extractor; without it the card simply has no emblem.
+_EMBLEM_RE = re.compile(
+    r'<div class="arcana-art"><svg class="arcana-icon" viewBox="([^"]+)"[^>]*>(.*?)</svg>',
+    re.S,
+)
+
+
+def _emblem(job: dict, size: float, stops, shadow: bool = False):
+    """The job's emblem ``size`` logical px square as an RGBA image (and its
+    soft shadow, for a card with a painting behind it), or (None, None)."""
+    em = job.get("emblem")
+    if not em:
+        return None, None
+    try:
+        import fitz
+        from PIL import Image, ImageFilter
+    except ImportError:
+        return None, None
+    box, shapes = em
+    px = round(size * SS)
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{box}" width="{px}" height="{px}">'
+        + "".join(f'<path fill="#000" d="{d}"/>' for d in shapes)
+        + "</svg>"
+    )
+    try:
+        doc = fitz.open(stream=svg.encode("utf-8"), filetype="svg")
+        pix = doc[0].get_pixmap(alpha=True)
+    except Exception:
+        return None, None
+    alpha = Image.frombytes("RGBA", (pix.width, pix.height), pix.samples).split()[3]
+    if alpha.size != (px, px):
+        alpha = alpha.resize((px, px), Image.LANCZOS)
+    box_ = alpha.getbbox()
+    if not box_:
+        return None, None
+    fill = Image.new("RGB", (px, px), stops[1])
+    h = box_[3] - box_[1]
+    fill.paste(_gradient_column(stops, h).resize((px, h)), (0, box_[1]))
+    fill.putalpha(alpha)
+    dark = None
+    if shadow:
+        pad = 24 * SS
+        dark = Image.new("RGBA", (px + 2 * pad, px + 2 * pad), (0, 0, 0, 0))
+        soft = Image.new("L", dark.size, 0)
+        soft.paste(alpha, (pad, pad))
+        soft = soft.filter(ImageFilter.GaussianBlur(9 * SS)).point(lambda v: min(255, int(v * 1.5)))
+        dark.putalpha(soft)
+    return fill, dark
+
+
 def _paste(img, t, x: float, y: float) -> None:
     img.paste(t, (round(x * SS), round(y * SS)), t)
 
@@ -475,6 +529,13 @@ def draw_wide(job: dict) -> bytes:
     if tok is not None:
         tok_w = min(tok_w, 300)
         _paste(img, tok, w - margin + 20 - tok_w, h - 360 - margin + 10)
+    em_size = 300
+    em, em_shadow = _emblem(job, em_size, HOME_NAME, shadow=True)
+    if em is not None:
+        ex, ey = w - margin - 28 - em_size, (h - em_size) / 2 - 6
+        if em_shadow is not None:
+            _paste(img, em_shadow, ex - 24, ey - 24 + 6)
+        _paste(img, em, ex, ey)
     y = margin - 8
     if job["kicker"]:
         lab = _chain(code, "label", 22)
@@ -539,6 +600,10 @@ def draw_square(job: dict) -> bytes:
         # kicker above it and the edition below keep the full measure.
         _paste(img, tok, n - m + 30 - tok_w, n - m - 440 - 50)
         tw -= tok_w - 20
+    em, _sh = _emblem(job, 400, HEAD_GRADIENT)
+    if em is not None:
+        _paste(img, em, n - m - 400 + 20, n - m - 400 - 70)
+        tw -= 400 - 60
     ch, sz, lines = fit_title(code, job["title"], tw, 4, (230, 200, 176, 156, 140, 124, 110))
     tw = full_w
     lead = sz * 1.02
@@ -552,8 +617,11 @@ def draw_square(job: dict) -> bytes:
         y += lead
     ed = _chain(code, "title", 48)
     ed.draw(d, x, n - m - 2, _ellipsize_fit(job["edition"], ed, tw), MUTED)
-    # Only the title is dithered; a token keeps its own hard edges.
+    # Only the title is dithered; a token keeps its own hard edges. (An
+    # emblem carries the title's gradient, so the whole card is dithered.)
     right = (n - m - tok_w + 10) if tok is not None else n
+    if em is not None:
+        return _encode_weighted(img, SQUARE, TOKEN_COLORS, (HEAD_GRADIENT,))
     return _encode_weighted(
         img, SQUARE, TOKEN_COLORS if tok is not None else SQUARE_COLORS, (HEAD_GRADIENT,),
         dither_box=(x / n, title_top / n, right / n, (y + sz * 0.25) / n),
@@ -887,7 +955,15 @@ def job_for(path: Path, out: Path, ui_cache: dict) -> dict | None:
         pm = re.search(r'<p class="home-pitch">(.*?)</p>', text, re.S)
         if pm:
             pitch = html.unescape(re.sub(r"<[^>]+>", "", pm.group(1))).strip()
+    emblem = None
+    if slug.startswith("major-"):
+        mm = _EMBLEM_RE.search(text)
+        if mm:
+            shapes = re.findall(r'<path[^>]*\sd="([^"]+)"', mm.group(2))
+            if shapes:
+                emblem = (mm.group(1), shapes)
     return {
+        "emblem": emblem,
         "art": art,
         "pitch": pitch,
         "token": token,
@@ -908,6 +984,8 @@ def _digest(job: dict) -> str:
         keep["token"] = Path(job["token"]).name
     if job.get("art"):
         keep["home"] = [HOME_VERSION, Path(job["art"]).name, job.get("pitch")]
+    if job.get("emblem"):
+        keep["emblem"] = [1, hashlib.sha256("".join(job["emblem"][1]).encode()).hexdigest()[:12]]
     keep["v"] = DESIGN_VERSION
     return hashlib.sha256(json.dumps(keep, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
 
