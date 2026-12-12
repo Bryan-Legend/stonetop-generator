@@ -3982,8 +3982,11 @@ main.content.home h1.home-wordmark:lang(ko) { font-size: clamp(2.1rem, 5.2vw, 4r
 .home-wordmark .home-edition { white-space: normal; }
 .home-wordmark .home-edition {
   display: block;
-  margin-top: .55rem;
-  font-size: 1.15rem;
+  margin-top: .45rem;
+  /* A whole pixel size and a line tall enough to hold the capitals: the
+     edition's gradient is painted only inside its own line box. */
+  font-size: 1.125rem;
+  line-height: 1.45;
   letter-spacing: .32em;
   color: #b9a48a;
 }
@@ -4188,4 +4191,88 @@ main.content.home h1.home-wordmark:lang(ko) { font-size: clamp(2.1rem, 5.2vw, 4r
   }
   .home-pitch { font-size: 1.12rem; }
   .home-contents { grid-template-columns: 1fr; }
+}
+
+/* The gradient itself, off the heading's own colour (currentColor is read
+   where the variable is used). The book theme has its own: ink that starts
+   charcoal and ends black (css/theme-book.css). */
+:root {
+  --head-gradient: linear-gradient(
+    180deg,
+    color-mix(in srgb, currentColor 82%, #fff) 0%,
+    currentColor 48%,
+    color-mix(in srgb, currentColor 72%, #000) 100%
+  );
+}
+
+/* ---------- Headings: a slight gradient (both themes) ----------
+   Top a little lighter, foot a little deeper, built off the heading's own
+   colour — so a ticked move's or improvement's name keeps its wine, and a
+   muted head stays muted. The type is painted by the background clipped to
+   the glyphs; what sits in a heading with words of its own (a write-in, a
+   badge, the § link, a dice button) is given its fill back. The home page's
+   wordmark is left alone: its shadow would lie over the gradient. */
+.content :is(h1, h2, h3):not(.home-wordmark) {
+  background-image: var(--head-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.content :is(h1, h2, h3) :is(input, button, select, textarea, .step-badge, .section-link, .wiki-field) {
+  -webkit-text-fill-color: currentColor;
+}
+/* A heading's § is hidden by opacity, and a background clipped to text is
+   cut to every glyph in the heading, hidden or not — the § showed in the
+   gradient on every heading. In a layer of its own it is left out of the
+   cut (and still fades in, and still takes focus). */
+.content :is(h1, h2, h3) > .section-link {
+  display: inline-block;
+  transform: translateZ(0);
+}
+
+/* The same gradient on the sidebar's title … */
+.wiki-title {
+  background-image: var(--head-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+/* … and on the home page's wordmark, in both themes (the hero is always
+   dark). The name and the edition under it each run the gradient over their
+   own line: the name's is one line tall, the edition has its own. A
+   text-shadow would lie over type painted this way, so the shadow is a
+   drop-shadow filter instead. */
+main.content.home h1.home-wordmark {
+  /* Tall capitals rise over a line box this tight; the padding puts them
+     inside the painted area, and the margin takes the padding back. */
+  padding-top: .14em;
+  margin-top: -.14em;
+  background: linear-gradient(180deg, #f6ead2 0%, #e6d6b8 48%, #b39c74 100%) top left / 100% calc(1lh + .2em) no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 2px 9px rgba(0, 0, 0, .6));
+}
+main.content.home .home-wordmark .home-edition {
+  background: linear-gradient(180deg, #d6c3a6 0%, #b9a48a 48%, #8c7a62 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* … and on the heads inside a hover preview (its title, and the headings and
+   stat-block names of a deep-linked section). */
+.wiki-preview :is(.pv-title, h1, h2, h3) {
+  background-image: var(--head-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.wiki-preview :is(.pv-title, h1, h2, h3) :is(input, button, select, textarea, .step-badge, .section-link, .wiki-field) {
+  -webkit-text-fill-color: currentColor;
+}
+.wiki-preview :is(h1, h2, h3) > .section-link {
+  display: inline-block;
+  transform: translateZ(0);
 }

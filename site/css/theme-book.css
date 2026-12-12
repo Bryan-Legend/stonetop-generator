@@ -45,10 +45,10 @@
 :root {
   /* Paper and ink. The books print nothing but black on white; the ground
      is a hair warm so a screen of it is not a lightbox. */
-  --bg: #fdfcf9;
-  --bg-page: #fdfcf9;
-  --bg-elev: #f3f1ec;
-  --bg-hover: #e9e6df;
+  --bg: #fefefd;
+  --bg-page: #fefefd;
+  --bg-elev: #f5f4f1;
+  --bg-hover: #ebe9e5;
   --ink: #111;
   --muted: #5e5852;
   --rule: #b9b4ab;
@@ -57,12 +57,15 @@
   --accent: #111;
   --accent-rgb: 17, 17, 17;
   --accent-deep: #000;
-  --accent-soft: #f3f1ec;
+  --accent-soft: #f5f4f1;
   --head: #000;
   --head-rgb: 0, 0, 0;
-  --link: #000;
-  --link-rgb: 0, 0, 0;
-  --link-hover: #000;
+  /* Links are the one thing on the page not in black: the wiki's wine, so
+     a link shows as one even where it carries no underline (the home page's
+     doorways, the sidebar-like lists). */
+  --link: #7a1733;
+  --link-rgb: 122, 23, 51;
+  --link-hover: #b3224c;
   --quote: #1c1c1c;
   --danger: #b01818;
   /* The reader's own writing: ballpoint on the printed sheet. */
@@ -81,10 +84,25 @@
   --font-sans: "Libre Caslon Text", "Adobe Caslon Pro", Georgia, serif;
   --font-quote: "Libre Caslon Text", Georgia, serif;
   --font-fell: "IM Fell English SC", "Libre Caslon Text", Georgia, serif;
-  /* Libre Caslon runs wide and tall beside Adobe Caslon; a size down keeps
-     the measure the columns were set for. */
-  --content: 14px;
-  --text: 12.5px;
+  /* Same apparent size as the dark theme, not the same number: Libre Caslon
+     draws its lower case 9% taller than Source Sans 3 at one font-size
+     (x-height .530 against .486 of the em), so the sizes wiki.css tuned for
+     screens (15px / 13px) are scaled by .486/.530 to put the x-heights level. */
+  --content: 13.75px;
+  --text: 11.9px;
+  /* Headings: black ink is already as dark as it gets, so the gradient
+     runs the other way round from the dark theme's — a warm grey cap line
+     deepening to full black at the foot. */
+  --head-gradient: linear-gradient(
+    180deg,
+    color-mix(in srgb, currentColor 25%, #a39483) 0%,
+    color-mix(in srgb, currentColor 78%, #a39483) 42%,
+    currentColor 72%
+  );
+  /* Avara's capitals and ascenders rise above a 1.15 line, and a heading's
+     gradient is only painted inside its own box — the tops of T, W, l, b
+     were cut off. A taller line puts them inside. */
+  --lh-display: 1.4;
   --track-text: 0;
   --track-display: 0;
 }
@@ -112,15 +130,14 @@ h1, h2, h3, h4,
    dark theme's near-white. */
 .content strong { color: inherit; }
 
-/* Links read as the book's bold cross-references, with a hairline to say
-   they go somewhere. */
+/* Links: wine, with a hairline to say they go somewhere. */
 .content a, .wiki-preview a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-decoration-color: rgba(0, 0, 0, .35);
+  text-decoration-color: rgba(var(--link-rgb), .4);
   text-underline-offset: .15em;
 }
-.content a:hover, .wiki-preview a:hover { text-decoration-color: #000; }
+.content a:hover, .wiki-preview a:hover { text-decoration-color: var(--link-hover); }
 
 /* Fell small caps for the table heads, as printed. */
 .value-table th, .roll-table th, .value-table caption, .roll-table caption,
@@ -235,3 +252,44 @@ button.dice-roll:hover, button.dice-roll:focus-visible {
   from { background: #e6d98f; }
   to   { background: #f1ecd8; }
 }
+
+/* Avara is bold and tall beside the dark theme's small caps, so the same
+   font-size reads about a sixth larger. Heads are set down to match — and to
+   whole pixels (rem/16): at a fractional size such as 17.6px each letter is
+   fitted to the pixel grid on its own and the baseline wobbles. */
+.content h1 { font-size: 1.375rem; }                                 /* 22px */
+main.content > h1.page-title:first-child { font-size: 1.6875rem; }   /* 27px */
+.content h2 { font-size: 1.0625rem; }                                /* 17px */
+.content h3 { font-size: .9375rem; }                                 /* 15px */
+.content h3.si-title, .si-title { font-size: 1rem; }                 /* 16px */
+.move-block .move-name { font-size: .9375rem; }                      /* 15px */
+.move-block[data-move] .move-name { font-size: .875rem; }            /* 14px */
+.content .home-door h2.door-title { font-size: 1.125rem; }           /* 18px */
+.content.home .home-book h3 { font-size: .9375rem; }                 /* 15px */
+.wiki-title { font-size: .875rem; }                                  /* 14px */
+/* The taller line would spread a head's own margins; take the difference
+   back so the page keeps its rhythm. */
+.content h1, .content h2, .content h3 { margin-top: .45rem; margin-bottom: .3rem; }
+.content .home-door h2.door-title { margin: 0 0 .15rem; }
+.stat-block .stat-name, .hazard-block .stat-name, .move-block .move-name, .si-title { line-height: 1.4; }
+
+/* The hero's edition line: Avara letterspaced this wide falls apart, so it
+   is set in the books' Fell small caps — the face of their table heads. */
+.home-wordmark .home-edition {
+  font-family: var(--font-fell);
+  font-weight: 400;
+  font-size: 1.25rem;
+  letter-spacing: .26em;
+}
+
+/* The home page sets its type in rem, past the --content / --text scaling
+   above, so Caslon came out a size up on it (the doorways' links most
+   visibly). The same .486/.530 x-height ratio, applied by hand. */
+.home-pitch { font-size: 1.17rem; }
+.home-sub { font-size: .92rem; }
+.home-search input { font-size: 1rem; }
+.home-tries { font-size: .79rem; }
+.home-btn { font-size: .92rem; }
+.door-blurb { font-size: .89rem; }
+.door-more { font-size: .81rem; }
+.content.home p.home-stars { font-size: .83rem; }

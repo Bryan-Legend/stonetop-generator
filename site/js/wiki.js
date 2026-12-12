@@ -2837,6 +2837,27 @@
     var r = (searchAnchor || filter).getBoundingClientRect();
     var gap = 6;
     var maxW = Math.min(36 * 16, window.innerWidth - 20);
+    /* The sidebar's own box, on a desktop: the results stand to the right of
+       the sidebar, level with the box, so the list of pages under it — which
+       the search is filtering as you type — stays in view. (Below the drawer
+       breakpoint the sidebar is the whole screen, and the results drop under
+       the box as before; so do the home page's, under its own box.) */
+    var side = !searchAnchor && window.innerWidth > 860 &&
+      filter.closest && filter.closest(".sidebar");
+    if (side) {
+      var sr = side.getBoundingClientRect();
+      var sLeft = sr.right + gap;
+      var sWidth = Math.min(maxW, window.innerWidth - sLeft - 10);
+      if (sWidth >= 260) {
+        var sTop = Math.max(10, r.top);
+        resultsEl.style.left = sLeft + "px";
+        resultsEl.style.top = sTop + "px";
+        resultsEl.style.width = sWidth + "px";
+        resultsEl.style.maxHeight =
+          Math.max(200, window.innerHeight - sTop - 16) + "px";
+        return;
+      }
+    }
     var width = Math.max(r.width, maxW);
     // Prefer aligning under the search box; keep fully on-screen
     var left = r.left;

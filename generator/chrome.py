@@ -225,7 +225,7 @@ def social_meta_html(
         # The page's own preview card (generator/cards.py, --cards).
         tags += [
             f'  <meta property="og:image" content="{e(card["wide"])}">',
-            '  <meta property="og:image:type" content="image/png">',
+            '  <meta property="og:image:type" content="image/jpeg">',
             '  <meta property="og:image:width" content="1200">',
             '  <meta property="og:image:height" content="630">',
             f'  <meta property="og:image:alt" content="{e(full)}">',

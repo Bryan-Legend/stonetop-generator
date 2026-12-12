@@ -45,7 +45,7 @@ from pathlib import Path
 from . import REPO_ROOT
 
 # Bump when the design changes: every card is redrawn.
-DESIGN_VERSION = 3  # a card with a token (job["token"]) hashes its file too
+DESIGN_VERSION = 6  # 4: the wide card is the painting under a scrim, a JPEG; 5: the home card's scrim; 6: the square's title in the gradient
 
 CARDS_DIR = "cards"
 MANIFEST = "manifest.json"
@@ -84,8 +84,9 @@ def _existing() -> set[str]:
         found: set[str] = set()
         root = _STATE["out"] / CARDS_DIR if _STATE["out"] else None
         if root and root.is_dir():
-            for p in root.rglob("*.png"):
-                found.add(p.relative_to(_STATE["out"]).as_posix())
+            for ext in ("*.png", "*.jpg"):
+                for p in root.rglob(ext):
+                    found.add(p.relative_to(_STATE["out"]).as_posix())
         _STATE["existing"] = found
     return _STATE["existing"]
 
@@ -100,7 +101,8 @@ def page_key(path: str) -> tuple[str, str]:
 
 def card_files(code: str, slug: str) -> dict[str, str]:
     base = f"{CARDS_DIR}/{code}/{slug}"
-    return {"wide": base + ".png", "square": base + "-square.png"}
+    # The wide card is a painting (JPEG); the square is flat colour (PNG).
+    return {"wide": base + ".jpg", "square": base + "-square.png"}
 
 
 def card_urls(path: str, base_url: str) -> dict[str, str] | None:
@@ -381,11 +383,15 @@ def _band_label(d, code: str, lines: list[str], band: int, y: float) -> None:
         y += size * 1.15
 
 
-def _encode(img, size: tuple[int, int], colors: int = PALETTE) -> bytes:
+def _encode(img, size: tuple[int, int], colors: int = PALETTE, dither: bool = False) -> bytes:
     from PIL import Image
 
     img = img.resize(size, Image.LANCZOS)
-    q = img.quantize(colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    q = img.quantize(
+        colors,
+        method=Image.Quantize.MEDIANCUT,
+        dither=Image.Dither.FLOYDSTEINBERG if dither else Image.Dither.NONE,
+    )
     b = io.BytesIO()
     q.save(b, "PNG", optimize=True)
     data = b.getvalue()
@@ -403,6 +409,10 @@ def _encode(img, size: tuple[int, int], colors: int = PALETTE) -> bytes:
 # narrowed beside it. The figure's colours need more of the palette than the
 # wine gradient does.
 TOKEN_COLORS = 128
+# The square's title carries the headings' gradient (css/wiki.css,
+# --head-gradient: HEAD lightened 18% at the cap line, darkened 28% at the foot).
+HEAD_GRADIENT = ((216, 202, 179), HEAD, (149, 137, 117))
+SQUARE_COLORS = 64
 
 
 def _token(job: dict, right: float, bottom: float, h: float) -> tuple:
@@ -429,42 +439,66 @@ def _paste(img, t, x: float, y: float) -> None:
     img.paste(t, (round(x * SS), round(y * SS)), t)
 
 
+WIDE_QUALITY = 62  # more of the painting shows than at first; 62 holds ~80 KB a card
+CARD_BODY = (226, 218, 206)
+
+
+def _encode_jpeg(img, size: tuple[int, int]) -> bytes:
+    from PIL import Image
+
+    b = io.BytesIO()
+    img.resize(size, Image.LANCZOS).save(
+        b, "JPEG", quality=WIDE_QUALITY, optimize=True, progressive=True
+    )
+    return b.getvalue()
+
+
 def draw_wide(job: dict) -> bytes:
+    """A page's wide card: the home page's painting under a scrim solid over
+    the text column, the book · hub line, the title in the headings'
+    gradient, the page's opening paragraphs, and the edition's name with the
+    stone at the foot. A playbook's class token stands at the right."""
     code = job["code"]
     w, h = WIDE
-    band = 300
-    img, d = _canvas(w, h, band)
-    mh = 330
-    label_h = 92 if len(job["band"]) > 1 else 50
-    top = (h - mh - label_h - 40) / 2
-    _stone(d, band, top, mh)
-    _band_label(d, code, job["band"], band, top + mh + 40)
-
     margin = 64
-    x = band + margin
-    tw = w - x - margin
+    tw = 700
+    if job.get("art"):
+        # The home card's own scrim, so every card shows as much of the painting.
+        img, d = _home_canvas(job, w, h, 1.0, 245, 20, 150)
+    else:  # no painting on disk: the page colour
+        from PIL import Image, ImageDraw
+
+        img = Image.new("RGB", (w * SS, h * SS), BG_PAGE)
+        d = ImageDraw.Draw(img)
+    x = margin
     tok, tok_w = _token(job, w - margin, h - margin, 360)
     if tok is not None:
         tok_w = min(tok_w, 300)
         _paste(img, tok, w - margin + 20 - tok_w, h - 360 - margin + 10)
-        tw -= tok_w + 20
-    y = margin + 6
+    y = margin - 8
     if job["kicker"]:
         lab = _chain(code, "label", 22)
         lab.draw(d, x, y + 18, _ellipsize_fit(job["kicker"].upper(), lab, tw), ANSWER)
     ch, sz, lines = fit_title(code, job["title"], tw, 3, (80, 72, 64, 58, 52, 46))
-    y = margin + 46
+    y = margin + 32
     for ln in lines:
-        ch.draw(d, x, y + sz * 0.8, ln, HEAD)
+        _draw_gradient(img, ch, x, y + sz * 0.8, ln, HOME_NAME)
         y += sz * 1.06
-    y += 24
+    y += 20
+
+    # The edition, with the stone, along the foot.
+    foot = h - margin + 14
+    eh = 30
+    d.polygon([(px * SS, py * SS) for px, py in menhir(x, foot - eh + 2, eh)], fill=HOME_EDITION[1])
+    ed = _chain(code, "title", 26)
+    ed.draw(d, x + menhir_width(eh) + 12, foot - 3, _ellipsize_fit(job["edition"], ed, tw - 40), HOME_EDITION[1])
 
     cjk = code in _CJK
     size = 29 if cjk else 31
     body = _chain(code, "body", size)
     lead = size * (1.6 if cjk else 1.42)
     gap = lead * 0.45
-    bottom = h - margin + 6
+    bottom = foot - eh - 14
     paras = job["paras"]
     done = False
     for pi, p in enumerate(paras):
@@ -472,17 +506,17 @@ def draw_wide(job: dict) -> bytes:
         for li, ln in enumerate(plines):
             more = li < len(plines) - 1 or pi < len(paras) - 1
             if y + lead * 2 > bottom and more:
-                body.draw(d, x, y + size, _ellipsize(ln, body, tw), BODY)
+                body.draw(d, x, y + size, _ellipsize(ln, body, tw), CARD_BODY)
                 done = True
                 break
-            body.draw(d, x, y + size, ln, BODY)
+            body.draw(d, x, y + size, ln, CARD_BODY)
             y += lead
         if done:
             break
         y += gap
         if y + lead > bottom:
             break
-    return _encode(img, WIDE, TOKEN_COLORS if tok is not None else PALETTE)
+    return _encode_jpeg(img, WIDE)
 
 
 def _ellipsize_fit(s: str, chain: Chain, width: float) -> str:
@@ -512,15 +546,189 @@ def draw_square(job: dict) -> bytes:
     if job["kicker"]:
         lab = _chain(code, "label", 40)
         lab.draw(d, x, y - 40, _ellipsize_fit(job["kicker"].upper(), lab, tw), ANSWER)
+    title_top = y - sz * 0.2
     for ln in lines:
-        ch.draw(d, x, y + sz * 0.8, ln, HEAD)
+        _draw_gradient(img, ch, x, y + sz * 0.8, ln, HEAD_GRADIENT)
         y += lead
     ed = _chain(code, "title", 48)
     ed.draw(d, x, n - m - 2, _ellipsize_fit(job["edition"], ed, tw), MUTED)
-    return _encode(img, SQUARE, TOKEN_COLORS if tok is not None else PALETTE)
+    # Only the title is dithered; a token keeps its own hard edges.
+    right = (n - m - tok_w + 10) if tok is not None else n
+    return _encode_weighted(
+        img, SQUARE, TOKEN_COLORS if tok is not None else SQUARE_COLORS, (HEAD_GRADIENT,),
+        dither_box=(x / n, title_top / n, right / n, (y + sz * 0.25) / n),
+    )
+
+
+# ------------------------------------------------------- the home page's card
+#
+# The home page's cards are the page's hero (generator/chrome.py,
+# home_body_html): its painting — Church's Heart of the Andes, the Met, public
+# domain, site/images/art/ — under a scrim that is solid where the words are,
+# with the game's name, the edition and the pitch. A painting needs the whole
+# palette, dithered; twenty-one languages of it are ~7 MB.
+HOME_VERSION = 3  # 3: palette weighted toward the type's creams; 2: the name and the edition carry the headings' gradient
+HOME_ART = "images/art/heart-of-the-andes.jpg"
+HOME_COLORS = 256
+# Top, middle (at 48%) and foot of each line's gradient — the hero's own
+# (css/wiki.css, main.content.home h1.home-wordmark and .home-edition).
+HOME_NAME = ((246, 234, 210), (230, 214, 184), (179, 156, 116))
+HOME_EDITION = ((214, 195, 166), (185, 164, 138), (140, 122, 98))
+HOME_PITCH = (241, 235, 226)
+
+
+def _home_canvas(job: dict, w: int, h: int, focus: float, left: int, right: int, foot: int,
+                 solid: float = 0.2):
+    """The painting, covering w×h (``focus``: 0 keeps its left edge, 1 its
+    right), darkened from ``left``/255 at the left edge to ``right``/255 at
+    the right, and by ``foot``/255 more at the foot."""
+    from PIL import Image, ImageDraw
+
+    W, H = w * SS, h * SS
+    art = Image.open(job["art"]).convert("RGB")
+    k = max(W / art.width, H / art.height)
+    art = art.resize((round(art.width * k) + 1, round(art.height * k) + 1), Image.LANCZOS)
+    x0 = round((art.width - W) * focus)
+    y0 = (art.height - H) // 2
+    art = art.crop((x0, y0, x0 + W, y0 + H))
+    dark = Image.new("RGB", (W, H), BG_PAGE)
+    across = Image.linear_gradient("L").rotate(90, expand=True).resize((W, H))
+    # Solid over the first ``solid`` of the width, where the words are, then easing off.
+    across = across.point(
+        lambda v: round(left + (right - left) * max(0.0, (v / 255 - solid) / (1 - solid)) ** 1.15)
+    )
+    img = Image.composite(dark, art, across)
+    down = Image.linear_gradient("L").resize((W, H))
+    down = down.point(lambda v: round(foot * max(0, (v - 150) / 105)))
+    img = Image.composite(dark, img, down)
+    return img, ImageDraw.Draw(img)
+
+
+def _gradient_column(stops, h: int):
+    from PIL import Image
+
+    top, mid, foot = stops
+    col = Image.new("RGB", (1, h))
+    for i in range(h):
+        t = i / max(1, h - 1)
+        a, b, k = (top, mid, t / 0.48) if t < 0.48 else (mid, foot, (t - 0.48) / 0.52)
+        col.putpixel((0, i), tuple(round(p + (q - p) * k) for p, q in zip(a, b)))
+    return col
+
+
+def _encode_weighted(img, size: tuple[int, int], colors: int, gradients, dither_box=None) -> bytes:
+    """A palette PNG whose palette is cut from the card *plus* a strip of the
+    type's gradients a third as wide. Left to itself the cut gives a cream
+    gradient three or four entries (the painting, or the wine band, takes the
+    rest) and it bands into stripes; this way the creams get their share, and
+    the card alone is then mapped onto the palette, dithered — all of it, or
+    only ``dither_box`` (left, top, right, bottom as fractions of the card):
+    dither over flat colour and the wine band is noise that costs bytes."""
+    from PIL import Image
+
+    img = img.resize(size, Image.LANCZOS)
+    w, h = size
+    strip = w // 3
+    src = Image.new("RGB", (w + strip, h))
+    src.paste(img, (0, 0))
+    each = strip // len(gradients)
+    for i, stops in enumerate(gradients):
+        src.paste(_gradient_column(stops, h).resize((each, h)), (w + i * each, 0))
+    pal = src.quantize(colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    q = img.quantize(palette=pal, dither=Image.Dither.FLOYDSTEINBERG)
+    if dither_box:
+        box = (
+            max(0, int(dither_box[0] * w) - 2), max(0, int(dither_box[1] * h) - 2),
+            min(w, int(dither_box[2] * w) + 3), min(h, int(dither_box[3] * h) + 3),
+        )
+        flat = img.quantize(palette=pal, dither=Image.Dither.NONE)
+        # Only the type's own pixels: the ground inside the box, dithered,
+        # is a shade off the ground outside it and shows as a rectangle.
+        lit = img.crop(box).convert("L").point(lambda v: 255 if v > 34 else 0)
+        flat.paste(q.crop(box), box, lit)
+        q = flat
+    b = io.BytesIO()
+    q.save(b, "PNG", optimize=True)
+    data = b.getvalue()
+    try:
+        import oxipng
+
+        data = oxipng.optimize_from_memory(data, level=4)
+    except ImportError:
+        pass
+    return data
+
+
+def _encode_home(img, size: tuple[int, int]) -> bytes:
+    return _encode_weighted(img, size, HOME_COLORS, (HOME_NAME, HOME_EDITION))
+
+
+def _draw_gradient(img, chain: Chain, x: float, baseline: float, s: str, stops) -> None:
+    """Draw ``s`` filled with a top-to-foot gradient over its own height
+    (the glyphs' box, so kana and capitals each run the whole of it)."""
+    from PIL import Image, ImageDraw
+
+    mask = Image.new("L", img.size, 0)
+    chain.draw(ImageDraw.Draw(mask), x, baseline, s, 255)
+    box = mask.getbbox()
+    if not box:
+        return
+    mid = stops[1]
+    h = box[3] - box[1]
+    col = _gradient_column(stops, h)
+    fill = Image.new("RGB", img.size, mid)
+    fill.paste(col.resize((box[2] - box[0], h)), (box[0], box[1]))
+    img.paste(fill, (0, 0), mask)
+
+
+def draw_home_wide(job: dict) -> bytes:
+    code = job["code"]
+    w, h = WIDE
+    img, d = _home_canvas(job, w, h, 1.0, 245, 20, 150)
+    m = 72
+    tw = 660
+    name = job["band"][0]
+    ch, sz, lines = fit_title(code, name, tw, 1, (150, 132, 116, 102, 90, 80))
+    y = m + sz * 0.78
+    _draw_gradient(img, ch, m, y, lines[0], HOME_NAME)
+    y += 18
+    if len(job["band"]) > 1:
+        ed = _chain(code, "title", 40)
+        y += 40
+        _draw_gradient(img, ed, m + 4, y, _ellipsize_fit(job["band"][1], ed, tw), HOME_EDITION)
+    y += 34
+    cjk = code in _CJK
+    size = 31 if cjk else 34
+    body = _chain(code, "body", size)
+    lead = size * (1.55 if cjk else 1.4)
+    plines = wrap(job.get("pitch") or "", body, tw)
+    room = max(1, int((h - m - y) // lead))
+    for i, ln in enumerate(plines[:room]):
+        if i == room - 1 and len(plines) > room:
+            ln = _ellipsize(ln, body, tw)
+        y += lead
+        body.draw(d, m + 4, y, ln, HOME_PITCH)
+    return _encode_jpeg(img, WIDE)
+
+
+def draw_home_square(job: dict) -> bytes:
+    code = job["code"]
+    n = 1200
+    img, d = _home_canvas(job, n, n, 0.78, 215, 110, 235)
+    m = 90
+    tw = n - 2 * m
+    ch, sz, lines = fit_title(code, job["band"][0], tw, 1, (250, 220, 196, 176, 156, 140))
+    y = n - m - 150
+    _draw_gradient(img, ch, m, y, lines[0], HOME_NAME)
+    if len(job["band"]) > 1:
+        ed = _chain(code, "title", 76)
+        _draw_gradient(img, ed, m + 6, y + 110, _ellipsize_fit(job["band"][1], ed, tw), HOME_EDITION)
+    return _encode_home(img, SQUARE)
 
 
 def render_job(job: dict) -> tuple[str, dict[str, bytes]]:
+    if job.get("pitch") and job.get("art"):
+        return job["key"], {"wide": draw_home_wide(job), "square": draw_home_square(job)}
     return job["key"], {"wide": draw_wide(job), "square": draw_square(job)}
 
 
@@ -673,7 +881,15 @@ def job_for(path: Path, out: Path, ui_cache: dict) -> dict | None:
         game = bt.split(" — ", 1)[1]
     tm = _TOKEN_RE.search(text)
     token = str(out / "images" / "tokens" / tm.group(1)) if tm else ""
+    art = str(out / HOME_ART) if (out / HOME_ART).is_file() else ""
+    pitch = ""
+    if slug == "index" and art:
+        pm = re.search(r'<p class="home-pitch">(.*?)</p>', text, re.S)
+        if pm:
+            pitch = html.unescape(re.sub(r"<[^>]+>", "", pm.group(1))).strip()
     return {
+        "art": art,
+        "pitch": pitch,
         "token": token,
         "key": f"{code}/{slug}",
         "code": code,
@@ -690,6 +906,8 @@ def _digest(job: dict) -> str:
     keep = {k: job[k] for k in ("title", "kicker", "paras", "band", "edition")}
     if job.get("token"):
         keep["token"] = Path(job["token"]).name
+    if job.get("art"):
+        keep["home"] = [HOME_VERSION, Path(job["art"]).name, job.get("pitch")]
     keep["v"] = DESIGN_VERSION
     return hashlib.sha256(json.dumps(keep, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
 
@@ -753,10 +971,11 @@ def build_cards(out: Path, codes: list[str], jobs_n: int = 1) -> None:
     keep_files = {f for job in jobs for f in card_files(job["code"], job["slug"]).values()}
     gone = 0
     if root.is_dir():
-        for p in root.rglob("*.png"):
-            if p.relative_to(out).as_posix() not in keep_files:
-                p.unlink()
-                gone += 1
+        for ext in ("*.png", "*.jpg"):
+            for p in root.rglob(ext):
+                if p.relative_to(out).as_posix() not in keep_files:
+                    p.unlink()
+                    gone += 1
     if gone:
         print(f"  cards: removed {gone} for pages that are gone")
     manifest = {k: v for k, v in sorted(manifest.items()) if k in keep}
