@@ -97,11 +97,15 @@ EDITION_NAME = "Stonetop Web Edition"
 # Cloudflare Web Analytics beacon, injected into every generated page's <head>.
 # Kept as a plain constant (not inlined) because the token payload contains
 # braces that an f-string template would swallow.
+# Google Tag Manager (container GTM-PH6ZR54K), on every page. It replaced
+# Cloudflare Web Analytics on 2026-12-12; the snippet is Google's, as given.
 ANALYTICS_HTML = (
-    "  <!-- Cloudflare Web Analytics -->"
-    "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
-    "data-cf-beacon='{\"token\": \"4536408101e64ba59733ed69779dd45c\"}'></script>"
-    "<!-- End Cloudflare Web Analytics -->"
+    '  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PH6ZR54K"></script>\n'
+    "  <script>\n"
+    "    window.dataLayer = window.dataLayer || [];\n"
+    "    function gtag(){dataLayer.push(arguments);}\n"
+    "    gtag('js', new Date());\n"
+    "  </script>"
 )
 
 

@@ -293,3 +293,7 @@ main.content > h1.page-title:first-child { font-size: 1.6875rem; }   /* 27px */
 .door-blurb { font-size: .89rem; }
 .door-more { font-size: .81rem; }
 .content.home p.home-stars { font-size: .83rem; }
+
+/* A stat block's or hazard's name: 1.2em of the text in the dark theme (18px);
+   here a whole pixel, the section heads' own 17px. */
+.stat-block .stat-name, .hazard-block .stat-name { font-size: 1.0625rem; }

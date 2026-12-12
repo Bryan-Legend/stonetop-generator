@@ -1031,7 +1031,7 @@ h3 .book-icon,
 }
 .hazard-block .stat-name {
   font-family: var(--font-serif);
-  font-size: 1em;
+  font-size: 1.2em;
   color: var(--head);
   margin: 0 0 0.25rem;
   border: none;
@@ -1050,7 +1050,7 @@ h3 .book-icon,
 }
 .stat-block .stat-name {
   font-family: var(--font-serif);
-  font-size: 1em;
+  font-size: 1.2em;
   color: var(--head);
   margin: 0 0 0.15rem;
   border: none;
