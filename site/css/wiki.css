@@ -346,6 +346,8 @@ html, body {
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13.89 28.99'%3E%3Cpath fill='black' d='M3.32 0 10.87 1.09 13.89 26.64 7.25 28.99 0 26.46 1.81 4.53z'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13.89 28.99'%3E%3Cpath fill='black' d='M3.32 0 10.87 1.09 13.89 26.64 7.25 28.99 0 26.46 1.81 4.53z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
+/* Two lines beside the stone: the game's name, then the edition. */
+.wiki-title .wt-lines { display: flex; flex-direction: column; }
 .wiki-title:hover { color: var(--link-hover); }
 .wiki-title:hover::before { background: var(--link-hover); }
 
@@ -1385,6 +1387,13 @@ body:has(.index-grid) .content {
 }
 
 /* Wiki links */
+/* Every link in an article or a hover preview is the theme's link colour,
+   not the browser's blue — the external ones too (a cited work, a playkit
+   PDF, a hand-written page's plain <a>). :where() gives this the weight of a
+   bare class, so any rule that names its link still wins. */
+.content :where(a), .wiki-preview :where(a) { color: var(--link); }
+.content :where(a):hover, .wiki-preview :where(a):hover { color: var(--link-hover); }
+
 a.wiki-link {
   color: var(--link);
   /* A real underline, at the font's own position and weight — a border sits
@@ -2206,7 +2215,6 @@ li.check-item input.wiki-check:checked + span {
   padding: 0;
   border: none;
   border-bottom: none;
-  background-image: none;
   font-family: var(--font-serif);
   font-size: 1.08rem;
   font-weight: 400;
@@ -2221,7 +2229,6 @@ li.check-item input.wiki-check:checked + span {
   padding: 0;
   border: none;
   border-bottom: none;
-  background-image: none;
   font-family: var(--font-serif);
   /* names/table heads step up to 1.1rem in a preview; the face heading leads. */
   font-size: 1.28rem;
@@ -4276,3 +4283,424 @@ main.content.home .home-wordmark .home-edition {
   display: inline-block;
   transform: translateZ(0);
 }
+
+/* The sidebar's two-line title: each line runs the gradient over itself,
+   rather than one gradient spread down both (which left the name pale and
+   the edition dark). */
+.wiki-title:has(.wt-lines) {
+  background-image: none;
+  -webkit-text-fill-color: currentColor;
+}
+.wiki-title .wt-name, .wiki-title .wt-edition {
+  background-image: var(--head-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ====================================================================
+   Arcana cards, set like the handouts (2026-12-12).
+   Each face is a card of its own in an ornamental frame — a double rule
+   with stepped corners, standing in for the handouts' rope border — with
+   the kind of arcanum set into the top of the frame and FRONT / BACK and
+   the card's number into its foot. Names and tags are centered; a major's
+   emblem stands where the handout prints its drawing; the back's parts
+   (Moves, Consequences) are headed between a heavy and a light rule, and
+   hairlines part the moves. Built by generator/arcana.py.
+   ==================================================================== */
+:root {
+  --arcana-frame: #a8946f;
+  --arcana-frame-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='none' stroke='%23a8946f'%3E%3Cpath d='M12 3H78V12H87V78H78V87H12V78H3V12H12Z' stroke-width='2'/%3E%3Cpath d='M16.5 7.5H73.5V16.5H82.5V73.5H73.5V82.5H16.5V73.5H7.5V16.5H16.5Z' stroke-width='.8'/%3E%3C/g%3E%3Cg fill='%23a8946f'%3E%3Ccircle cx='7.5' cy='7.5' r='1.7'/%3E%3Ccircle cx='82.5' cy='7.5' r='1.7'/%3E%3Ccircle cx='7.5' cy='82.5' r='1.7'/%3E%3Ccircle cx='82.5' cy='82.5' r='1.7'/%3E%3C/g%3E%3C/svg%3E");
+  --arcana-frame-w: 20px;
+}
+.content:has(.arcana-card) {
+  max-width: none;
+}
+.arcana-card,
+.arcana-card.arcana-major,
+.content:has(.arcana-card) .arcana-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 2.4rem 1.8rem;
+  margin: 1.5rem 0 1.8rem;
+  padding: 0;
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+.arcana-card .arcana-face {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 19rem;
+  max-width: 25rem;
+  min-width: 0;
+  box-sizing: border-box;
+  /* Little under FRONT / BACK: the number's ring sits just below it. */
+  padding: 1.1rem 1rem .3rem;
+  border: var(--arcana-frame-w) solid transparent;
+  border-image: var(--arcana-frame-img) 30 / var(--arcana-frame-w) stretch;
+  background: var(--panel);
+  background-image: none;
+  background-clip: padding-box;
+}
+.arcana-card.arcana-major .arcana-face {
+  flex-basis: 27rem;
+  max-width: 37rem;
+}
+.arcana-card .arcana-back-face { background-image: none; }
+
+/* MAJOR ARCANUM, set into the frame's top rule */
+.arcana-kind {
+  position: absolute;
+  top: calc(3px - var(--arcana-frame-w));
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0 .7em;
+  background: var(--bg);
+  color: var(--arcana-frame);
+  font-family: var(--font-serif);
+  font-size: .78rem;
+  letter-spacing: .2em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.arcana-kind span::before { content: "· "; }
+.arcana-kind span::after { content: " ·"; }
+
+/* FRONT / BACK, and the card's number in a ring on the frame's foot */
+.arcana-foot {
+  margin-top: auto;
+  padding-top: 1.1rem;
+  text-align: center;
+}
+.arcana-side {
+  display: block;
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: .68rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+.arcana-no {
+  position: absolute;
+  bottom: calc(3px - var(--arcana-frame-w));
+  left: 50%;
+  transform: translate(-50%, 50%);
+  display: grid;
+  place-items: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  box-sizing: border-box;
+  padding: 0 .3rem;
+  border: 1px solid var(--arcana-frame);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--head);
+  font-family: var(--font-sans);
+  font-size: .9rem;
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+}
+
+/* The emblem, the name, the tags */
+.arcana-art { margin: .5rem 0 .7rem; text-align: center; line-height: 0; }
+.arcana-art img.arcana-icon {
+  width: 8.5rem;
+  height: 8.5rem;
+  margin: 0;
+  vertical-align: top;
+  opacity: .9;
+}
+.content .arcana-card h2.arcana-title-line,
+.content .arcana-card h3.arcana-title-line,
+.arcana-card .arcana-title-line {
+  margin: .25rem 0 .1rem;
+  text-align: center;
+  font-size: 1.55rem;
+  line-height: 1.2;
+}
+.content .arcana-card.arcana-minor h2.arcana-title-line,
+.content .arcana-card.arcana-minor h3.arcana-title-line { font-size: 1.35rem; }
+.content .arcana-card h2.arcana-title-line.arcana-mysteries {
+  margin: .1rem 0 .7rem;
+  font-size: 1.12rem;
+}
+/* Pages rendered before the reskin carry "Name — Front" in the title. */
+.arcana-card .arcana-title-sep, .arcana-card .arcana-title-face { display: none; }
+.arcana-card .arcana-title-line .arcana-title-name { display: inline; }
+.arcana-card .arcana-tags {
+  margin: 0 0 .75rem;
+  text-align: center;
+  font-size: .92em;
+}
+.arcana-card .arcana-title-line + p:not(.arcana-tags),
+.arcana-card .arcana-title-line + div { margin-top: .6rem; }
+
+/* Rules and section heads */
+.arcana-card hr.arcana-rule {
+  margin: .75rem 0;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--arcana-frame) 55%, transparent);
+  height: 0;
+}
+.content .arcana-card h3.arcana-section,
+.arcana-card h3.arcana-section {
+  margin: 1rem 0 .65rem;
+  padding: .28rem 0 .22rem;
+  border-top: 2px solid var(--arcana-frame);
+  border-bottom: 1px solid var(--arcana-frame);
+  font-size: 1.35rem;
+  line-height: 1.25;
+  text-align: left;
+}
+.arcana-card .arcana-title-line + h3.arcana-section { margin-top: .2rem; }
+.content .arcana-card h3.arcana-sub,
+.arcana-card h3.arcana-sub {
+  margin: .55rem 0 .15rem;
+  font-size: 1rem;
+  letter-spacing: .05em;
+}
+.arcana-card h3.arcana-sub label { cursor: pointer; }
+.arcana-card h3.arcana-sub input.wiki-check {
+  width: 1rem;
+  height: 1rem;
+  margin: 0 .3rem 0 0;
+  vertical-align: -.12em;
+  accent-color: var(--answer);
+  cursor: pointer;
+}
+.arcana-card h3.arcana-sub:has(input:checked) { color: var(--answer); }
+.arcana-card .arcana-move,
+.arcana-card .arcana-move:last-child {
+  margin: 0 0 .45rem;
+  padding: 0;
+  border: 0;
+}
+.arcana-card .arcana-consequences {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.arcana-card .check-list { margin: .3rem 0 .5rem; }
+/* A minor's "you can learn this, but…" list: plain on the card, as printed. */
+.arcana-card .arcana-unlock {
+  margin: .5rem 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* In a hover preview the card is one plain column again: no frames, no
+   emblem, no foot — the popup has its own border and its own number badge. */
+.wiki-preview .pv-full .arcana-card { display: block; margin: 0; }
+.wiki-preview .pv-full .arcana-card .arcana-face {
+  display: block;
+  max-width: none;
+  border: 0;
+  border-image: none;
+  background-clip: border-box;
+}
+.wiki-preview .pv-full .arcana-kind,
+.wiki-preview .pv-full .arcana-foot { display: none; }
+/* The emblem, the name and the tags are centered in a popup as on the card.
+   The name is given the gradient outright: the card's base rule clears a
+   title's background, which under the popup's gradient rule left the type
+   transparent with nothing behind it — invisible. */
+.wiki-preview .pv-full .arcana-art { margin: .2rem 0 .4rem; }
+.wiki-preview .pv-full .arcana-art svg.arcana-icon { width: 5.5rem; height: 5.5rem; }
+.wiki-preview .pv-full .arcana-card .arcana-title-line {
+  font-size: 1.25rem;
+  text-align: center;
+  background-image: var(--head-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.wiki-preview .pv-full .arcana-card .arcana-title-line.arcana-mysteries { font-size: 1.05rem; }
+.wiki-preview .pv-full .arcana-card .arcana-tags { text-align: center; }
+.wiki-preview .pv-full .arcana-card h3.arcana-section { font-size: 1.05rem; }
+
+/* The emblem is drawn in the page (generator/arcana.py), filled with the
+   headings' gradient. */
+:root {
+  --emblem-top: color-mix(in srgb, var(--head) 82%, #fff);
+  --emblem-mid: var(--head);
+  --emblem-foot: color-mix(in srgb, var(--head) 72%, #000);
+}
+.arcana-art svg.arcana-icon {
+  width: 8.5rem;
+  height: 8.5rem;
+  vertical-align: top;
+}
+.arcana-icon .ag-top { stop-color: var(--emblem-top); }
+.arcana-icon .ag-mid { stop-color: var(--emblem-mid); }
+.arcana-icon .ag-foot { stop-color: var(--emblem-foot); }
+
+/* The two faces, and the Location box under them, sit in the middle of the
+   page. */
+.arcana-card,
+.arcana-card.arcana-major,
+.content:has(.arcana-card) .arcana-card { justify-content: center; }
+.arcana-location { margin: .5rem auto 0; }
+.arcana-location .fs-field { justify-content: center; }
+.wiki-preview .pv-full .arcana-card { justify-content: normal; }
+
+/* ---------- The hand, in a colour that reads ----------
+   Everything set in the handwritten face — an answer under a question, a
+   filled blank, a write-in box, the arcana Location — was the wine of
+   --answer, which is hard to read in a thin script on a dark ground. It is
+   a warm cream now; the face itself is what marks it as the reader's own
+   writing. (--answer still colours ticks, marks and debilities.) */
+:root { --hand-ink: #f2deb0; }
+.wiki-answer,
+.wiki-blank.is-filled,
+.wiki-blank.is-filled:hover,
+.wiki-blank-input,
+.wiki-note-input,
+.wiki-field,
+.arcana-location select.wiki-field { color: var(--hand-ink); }
+.wiki-blank.is-filled { border-bottom-color: color-mix(in srgb, var(--hand-ink) 55%, transparent); }
+/* A minor's unlock list is plain in a popup too, as on the card. */
+.wiki-preview .pv-full .arcana-card .arcana-unlock {
+  margin: .4rem 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* An arcanum's popup wears the card's own frame: the double rule with the
+   stepped corners, in place of the popup's plain hairline and wine top. The
+   ground runs under the frame (the popup floats over a page's text, which
+   must not show between the rules). */
+.wiki-preview.pv-arcana {
+  border: 18px solid transparent;
+  border-image: var(--arcana-frame-img) 30 / 18px stretch;
+  border-radius: 0;
+  background: var(--panel);
+  background-image: none;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, .55);
+}
+.wiki-preview.pv-arcana .pv-full .arcana-card .arcana-face { background: none; }
+/* A minor arcanum's popup is the width of its card on the page. */
+.wiki-preview.pv-arcana:has(.arcana-card:not(.arcana-major)) {
+  width: min(25rem, calc(100vw - 1.5rem));
+}
+
+/* No number badge on an arcanum's popup: the frame says what it is. */
+.wiki-preview.pv-arcana .arcana-preview-no { display: none; }
+/* The frame is drawn 18px deep but the popup's real border is only as deep
+   as the double rule, so the scrollbar stands just inside the rule instead
+   of a frame's width in from the edge; the text keeps its distance by
+   padding instead. */
+.wiki-preview.pv-arcana {
+  border-width: 7px;
+  border-image: var(--arcana-frame-img) 30 / 18px stretch;
+}
+.wiki-preview.pv-arcana .pv-full { padding: 11px 6px 11px 11px; }
+/* In a popup, as on the card: the tags sit close under the name, and the
+   text starts a clear step below them. */
+.wiki-preview.pv-arcana .pv-full .arcana-card .arcana-title-line {
+  margin: .35rem 0 0;
+  padding-bottom: 0;
+  line-height: 1.2;
+}
+.wiki-preview.pv-arcana .pv-full .arcana-card p.arcana-tags {
+  margin: .1rem 0 .7rem;
+  line-height: 1.3;
+}
+.wiki-preview.pv-arcana .pv-full .arcana-card .arcana-title-line + p:not(.arcana-tags),
+.wiki-preview.pv-arcana .pv-full .arcana-card .arcana-title-line + div { margin-top: .6rem; }
+.wiki-preview.pv-arcana .pv-full .arcana-card .arcana-title-line.arcana-mysteries { margin: .9rem 0 .5rem; }
+
+/* ---------- Arcana: hiding the backs (js/wiki.js) ----------
+   A hidden back keeps its frame, its label and its number; everything
+   between gives way to a word and a Reveal button. In a popup the back is
+   simply left out. */
+.arcana-cover { display: none; }
+.arcana-card.backs-hidden .arcana-back-face > :not(.arcana-kind):not(.arcana-foot):not(.arcana-cover) {
+  display: none;
+}
+.arcana-card.backs-hidden .arcana-cover {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .8rem;
+  min-height: 12rem;
+  padding: 1rem;
+  text-align: center;
+}
+.arcana-cover-word {
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  letter-spacing: .08em;
+}
+.wiki-preview .arcana-card.backs-hidden .arcana-back-face { display: none; }
+.arcana-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem .5rem;
+  margin: .8rem auto 0;
+}
+.arcana-tools-sep { color: var(--muted); }
+.arcana-tool {
+  font: inherit;
+  font-size: var(--text);
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: .2rem .85rem;
+  cursor: pointer;
+}
+.arcana-tool:hover { border-color: var(--head); color: var(--link-hover); }
+.arcana-tool[aria-pressed="true"] { border-color: var(--arcana-frame); }
+
+/* The major arcana's index: a tile each — the emblem over the card's number
+   and name, the whole tile the link. */
+.arcana-index ol.arcana-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 1.1rem .8rem;
+  columns: auto;
+  margin: .8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.arcana-index ol.arcana-tiles li { margin: 0; break-inside: avoid; }
+.content a.arcana-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .15rem;
+  height: 100%;
+  padding: .5rem .3rem .45rem;
+  text-align: center;
+  text-decoration: none;
+  line-height: 1.25;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+}
+.content a.arcana-tile:hover { border-color: var(--rule); background: var(--bg-hover); }
+a.arcana-tile .arcana-art { margin: 0 0 .25rem; }
+a.arcana-tile .arcana-art svg.arcana-icon { width: 4.6rem; height: 4.6rem; }
+.arcana-tile-no {
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: .8rem;
+  letter-spacing: .1em;
+}
+.arcana-tile-name { font-family: var(--font-serif); color: var(--head); }

@@ -14,7 +14,13 @@
   font-family: "Avara";
   font-weight: 700;
   font-display: swap;
-  src: url("fonts/avara-bold.woff2") format("woff2");
+  /* Avara Bold with TrueType outlines and no hinting (converted from the
+     Velvetyne OpenType/CFF file with fontTools, 2026-12-12; same glyphs,
+     metrics and features). The CFF file's hints snapped each letter to the
+     pixel grid on its own at some sizes and screen scales — 15, 18 and 22px
+     at 100%, 17 and 18px at 125% — leaving the baseline up to 1.6px out of
+     true; unhinted it stays within the design's own half pixel. */
+  src: url("fonts/avara-bold-tt.woff2") format("woff2");
 }
 @font-face {
   font-family: "Libre Caslon Text";
@@ -297,3 +303,28 @@ main.content > h1.page-title:first-child { font-size: 1.6875rem; }   /* 27px */
 /* A stat block's or hazard's name: 1.2em of the text in the dark theme (18px);
    here a whole pixel, the section heads' own 17px. */
 .stat-block .stat-name, .hazard-block .stat-name { font-size: 1.0625rem; }
+
+/* Arcana cards: the handouts' black frame on white card. */
+:root {
+  --arcana-frame: #111;
+  --arcana-frame-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='none' stroke='%23111'%3E%3Cpath d='M12 3H78V12H87V78H78V87H12V78H3V12H12Z' stroke-width='2'/%3E%3Cpath d='M16.5 7.5H73.5V16.5H82.5V73.5H73.5V82.5H16.5V73.5H7.5V16.5H16.5Z' stroke-width='.8'/%3E%3C/g%3E%3Cg fill='%23111'%3E%3Ccircle cx='7.5' cy='7.5' r='1.7'/%3E%3Ccircle cx='82.5' cy='7.5' r='1.7'/%3E%3Ccircle cx='7.5' cy='82.5' r='1.7'/%3E%3Ccircle cx='82.5' cy='82.5' r='1.7'/%3E%3C/g%3E%3C/svg%3E");
+}
+.arcana-card .arcana-face, .arcana-card .arcana-back-face { background: #fff; background-clip: padding-box; }
+.arcana-art img.arcana-icon { opacity: 1; }
+.arcana-card .arcana-kind, .arcana-card .arcana-side { font-family: var(--font-fell); letter-spacing: .16em; }
+.arcana-card .arcana-kind { font-size: .86rem; }
+.content .arcana-card h2.arcana-title-line, .content .arcana-card h3.arcana-title-line { font-size: 1.5rem; }
+.content .arcana-card.arcana-minor h2.arcana-title-line, .content .arcana-card.arcana-minor h3.arcana-title-line { font-size: 1.3125rem; }
+.content .arcana-card h2.arcana-title-line.arcana-mysteries { font-size: 1.0625rem; }
+.content .arcana-card h3.arcana-section { font-size: 1.25rem; }
+.content .arcana-card h3.arcana-sub { font-size: .9375rem; }
+
+/* The arcana emblems: ink, grey at the top as the heads are. */
+:root {
+  --emblem-top: #8a7f72;
+  --emblem-mid: #2a2623;
+  --emblem-foot: #000;
+  /* The hand on paper stays ballpoint blue. */
+  --hand-ink: var(--answer);
+}
+.wiki-preview.pv-arcana { background: #fff; box-shadow: 0 10px 30px rgba(0, 0, 0, .22); }

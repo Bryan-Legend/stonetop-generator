@@ -23,3 +23,31 @@ placeholder exports empty. These stand in for it:
 | `rabble.svg` | Lorc, *rally-the-troops* |
 | `villain.svg` | Lorc, *cowled* |
 | `wildcard.svg` | Delapouite, *card-joker* |
+
+## Major arcana emblems (`arcana/`)
+
+The handouts print a drawing on the front of each major arcanum; those are
+the books' artwork and are not published. An emblem from game-icons.net
+(CC BY 3.0) stands in its place — `arcana/<page-slug>.svg`, picked up by
+`_arcana_art_html()` in `generator/arcana.py` when the file exists.
+
+| File | game-icons.net source |
+|---|---|
+| `major-staff-of-the-lidless-orb.svg` | Lorc, *wizard-staff* |
+| `major-twisted-spear.svg` | Lorc, *stone-spear* |
+| `major-demonhide-cloak.svg` | Lucas, *cloak* |
+| `major-norubas-ice-sphere.svg` | Lorc, *frozen-orb* |
+| `major-mindgem.svg` | Lorc, *cut-diamond* |
+| `major-whispering-rocks.svg` | Delapouite, *stone-pile* |
+| `major-blood-quenched-sword.svg` | Lorc, *bloody-sword* |
+| `major-shield-of-the-wisent-witch.svg` | Willdabeast, *round-shield* |
+| `major-hectumel-codex.svg` | Lorc, *evil-book* |
+| `major-red-scepter.svg` | Lorc, *crystal-wand* |
+| `major-ring-of-daagon.svg` | Delapouite, *ring* |
+| `major-rune-laden-scales.svg` | Lorc, *scale-mail* |
+| `major-blackwood-fetishes.svg` | Lorc, *voodoo-doll* |
+| `major-storm-markings.svg` | Lorc, *lightning-branches* |
+| `major-ineffable-words.svg` | Lorc, *sonic-shout* |
+| `major-redwood-effigy.svg` | Delapouite, *totem* |
+| `major-hungering-maw-of-hlad.svg` | Lorc, *carnivore-mouth* |
+| `major-azure-hand.svg` | Lorc, *magic-palm* |

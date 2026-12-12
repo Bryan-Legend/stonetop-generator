@@ -93,6 +93,11 @@
     location_unknown: "— unknown —",
     location_other: "Elsewhere / someone else…",
     location_placeholder: "Where it lies, or who holds it",
+    arcana_hide: "Hide back",
+    arcana_reveal: "Reveal back",
+    arcana_hide_all: "Hide all backs",
+    arcana_reveal_all: "Reveal all backs",
+    arcana_hidden: "Back hidden",
     arcana_head: "Arcana",
     arcana_none:
       "None held. Set an arcanum’s Location to “{title}” to list it here.",
@@ -2607,6 +2612,7 @@
     /* A stat block in a popup gets the same HP track as on its own page. */
     if (previewSlug && typeof window.bindHpTrackers === "function") {
       window.bindHpTrackers(bubble, previewSlug);
+      if (window.applyArcanaBacks) window.applyArcanaBacks(bubble, previewSlug);
       noteRollKeys(bubble);
     }
     bubble.hidden = false;
@@ -4092,6 +4098,126 @@
         return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
       });
     }
+
+    /* ---------- Arcana: hiding the backs ----------
+       A card's back — its mysteries, moves and consequences — can be kept
+       out of sight until it is earned: Hide / Reveal for this card, Hide
+       all / Reveal all for every arcanum. Everything is revealed until
+       someone says otherwise.
+
+       This is one reader's own view, not the table's: it is kept in plain
+       localStorage under a key the campaign sync has never heard of
+       (STORE_SCOPES lists what travels; anything unlisted stays put), so a
+       GM hiding or revealing a back changes nothing on a player's screen.
+       It is a courtesy, not a lock — the text is still in the page.
+
+       The state is { all: "hide" | absent, cards: { slug: "hide" | "reveal" } }:
+       a card follows its own entry when it has one, else the rule for all.
+       Hide all and Reveal all set the rule and clear the entries. */
+    var BACKS_KEY = "stonetop-wiki-arcana-backs";
+    function backsState() {
+      try {
+        var st = JSON.parse(localStorage.getItem(BACKS_KEY) || "{}");
+        if (!st || typeof st !== "object") st = {};
+        if (!st.cards || typeof st.cards !== "object") st.cards = {};
+        return st;
+      } catch (e) {
+        return { cards: {} };
+      }
+    }
+    function backsSave(st) {
+      try {
+        if (st.all !== "hide" && !Object.keys(st.cards).length) {
+          localStorage.removeItem(BACKS_KEY);
+        } else {
+          localStorage.setItem(BACKS_KEY, JSON.stringify(st));
+        }
+      } catch (e) {}
+    }
+    function backHidden(slug) {
+      var st = backsState();
+      var own = st.cards[slug];
+      if (own === "hide") return true;
+      if (own === "reveal") return false;
+      return st.all === "hide";
+    }
+    /* Mark every card under root (a page, or a hover popup's bubble) as
+       hidden or not; slug is the arcanum's page. */
+    window.applyArcanaBacks = function (root, slug) {
+      if (!root || !slug) return;
+      var hidden = backHidden(slug);
+      root.querySelectorAll(".arcana-card").forEach(function (c) {
+        if (!c.querySelector(".arcana-back-face")) return;
+        c.classList.toggle("backs-hidden", hidden);
+      });
+    };
+
+    (function () {
+      var cards = document.querySelectorAll(".content .arcana-card");
+      if (cards.length !== 1) return; // an arcanum's own page, not a hub
+      var card = cards[0];
+      var back = card.querySelector(".arcana-back-face");
+      if (!back) return;
+      var slug = pageSlug();
+
+      /* What stands on the back while it is hidden: a word and the way in. */
+      var cover = document.createElement("div");
+      cover.className = "arcana-cover";
+      cover.innerHTML =
+        '<span class="arcana-cover-word">' + esc(UI("arcana_hidden")) + "</span>" +
+        '<button type="button" class="arcana-tool arcana-cover-reveal">' +
+        esc(UI("arcana_reveal")) + "</button>";
+      var foot = back.querySelector(".arcana-foot");
+      back.insertBefore(cover, foot || null);
+
+      var tools = document.createElement("div");
+      tools.className = "arcana-tools";
+      tools.innerHTML =
+        '<button type="button" class="arcana-tool" data-act="one"></button>' +
+        '<span class="arcana-tools-sep" aria-hidden="true">·</span>' +
+        '<button type="button" class="arcana-tool" data-act="hide-all">' +
+        esc(UI("arcana_hide_all")) + "</button>" +
+        '<button type="button" class="arcana-tool" data-act="reveal-all">' +
+        esc(UI("arcana_reveal_all")) + "</button>";
+      card.parentNode.insertBefore(tools, card.nextSibling);
+      var one = tools.querySelector('[data-act="one"]');
+
+      function paint() {
+        window.applyArcanaBacks(document.querySelector(".content"), slug);
+        var hidden = backHidden(slug);
+        one.textContent = UI(hidden ? "arcana_reveal" : "arcana_hide");
+        one.setAttribute("aria-pressed", hidden ? "true" : "false");
+      }
+      function setOne(hide) {
+        var st = backsState();
+        var rule = st.all === "hide";
+        if (hide === rule) delete st.cards[slug]; // back in step with the rule
+        else st.cards[slug] = hide ? "hide" : "reveal";
+        backsSave(st);
+        paint();
+      }
+      function setAll(hide) {
+        var st = { cards: {} };
+        if (hide) st.all = "hide";
+        backsSave(st);
+        paint();
+      }
+      tools.addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-act]");
+        if (!b) return;
+        var act = b.getAttribute("data-act");
+        if (act === "one") setOne(!backHidden(slug));
+        else setAll(act === "hide-all");
+      });
+      cover.querySelector("button").addEventListener("click", function () {
+        setOne(false);
+      });
+      /* Another tab hid or revealed something: follow it. */
+      window.addEventListener("storage", function (e) {
+        if (e.key === BACKS_KEY) paint();
+      });
+      paint();
+    })();
 
     (function () {
       var cards = document.querySelectorAll(".content .arcana-card");

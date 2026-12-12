@@ -151,24 +151,11 @@ NAV_EXTRA = {"playing-the-game": [
 
 
 def arcana_back_html(art: dict, ui: dict | None = None) -> str:
-    """The link an arcanum's page opens with, back to its hub, and the
-    number printed on the card — in the page's language when ``ui`` has it."""
-    words = ((ui or {}).get("sheet") or {}).get("arcana") or {}
-    minor = art.get("arcana_type") == "minor"
-    hub_title = words.get("minor" if minor else "major") or (
-        "Minor Arcana" if minor else "Major Arcana"
-    )
-    back = words.get("all_minor" if minor else "all_major") or f"All {hub_title}"
-    hub = art["hub_slug"]
-    card_no = (
-        f'<span class="arcana-card-no">{html.escape(hub_title)} {art["number"]}</span>'
-        if art.get("number")
-        else ""
-    )
-    return (
-        f'<p class="arcana-back"><a class="wiki-link" href="{hub}.html" '
-        f'data-slug="{hub}">← {html.escape(back)}</a>{card_no}</p>\n'
-    )
+    """Nothing, since 2026-12-12: an arcanum's page used to open with a link
+    back to its index and the card's number. The number is on the card now
+    (in the ring at its foot, under the kind of arcanum set into its frame),
+    and the sidebar leads back to the index."""
+    return ""
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:

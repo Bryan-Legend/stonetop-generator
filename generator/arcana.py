@@ -28,6 +28,7 @@ from .text import (
     M_VT,
     strip_tags,
     M_FACE,
+    M_HR,
     BOLD_PREFIX_RE,
     DICE_RE,
     HP_LINE_RE,
@@ -846,16 +847,21 @@ def structure_minor_arcana_html(
         i += 1
 
     hid = anchors.add(power)
-    parts = [f'<div class="arcana-card" id="{html.escape(hid)}">']
+    number = _arcana_number(articles, current_slug)
+    parts = [f'<div class="arcana-card arcana-minor" id="{html.escape(hid)}">']
     parts.append('<div class="arcana-face arcana-front">')
+    parts.append(_arcana_kind_html(False))
     parts.extend(fparts)
+    parts.append(_arcana_foot_html(UI("arcana/front", "Front"), number))
     parts.append("</div>")
     if bparts:
         parts.append('<div class="arcana-face arcana-back-face">')
-        parts.append(_arcana_title_line(power, UI("arcana/reverse", "Reverse"), tag="h2"))
+        parts.append(_arcana_kind_html(False))
+        parts.append(_arcana_title_line(power, tag="h2"))
         if power_tags:
             parts.append(_arcana_tags_html(power_tags, power_slots, link))
         parts.extend(bparts)
+        parts.append(_arcana_foot_html(UI("arcana/reverse", "Back"), number))
         parts.append("</div>")
     parts.append("</div>")
     return "\n".join(parts), anchors.sections
@@ -1007,27 +1013,82 @@ def _arcana_follower_block(
 
 def _arcana_title_line(
     name: str,
-    face_label: str,
+    face_label: str = "",
     *,
     tag: str = "h2",
     hid: str | None = None,
+    cls: str = "",
 ) -> str:
-    """Single-line arcana header: ``Name — FRONT/REVERSE`` (sans-serif via CSS).
-
-    If *name* is empty, only the face label is shown (major reverse side).
-    """
+    """A face's centered name. (The face's own label — Front / Reverse — is
+    printed at the card's foot, as on the handouts: ``_arcana_foot_html``.)"""
     id_attr = f' id="{html.escape(hid)}"' if hid else ""
     shown = T(name) if name else ""
     name = titlecase_name(name or "") if shown == name else shown
-    face = f'<span class="arcana-title-face">{html.escape(face_label)}</span>'
-    if not (name or "").strip():
-        return f"<{tag}{id_attr} class=\"arcana-title-line\">{face}</{tag}>"
+    klass = "arcana-title-line" + (f" {cls}" if cls else "")
     return (
-        f"<{tag}{id_attr} class=\"arcana-title-line\">"
+        f'<{tag}{id_attr} class="{klass}">'
         f'<span class="arcana-title-name">{html.escape(name)}</span>'
-        f'<span class="arcana-title-sep" aria-hidden="true"> — </span>'
-        f"{face}"
         f"</{tag}>"
+    )
+
+
+def _arcana_number(articles: list[dict], current_slug: str | None) -> str:
+    """The number printed on the physical card (its place in the deck)."""
+    for art in articles or []:
+        if art.get("slug") == current_slug:
+            return str(art.get("number") or "")
+    return ""
+
+
+def _arcana_kind_html(major: bool) -> str:
+    """The label set into the top of each face's border: MAJOR ARCANUM."""
+    word = (
+        UI("arcana/major", "Major Arcanum")
+        if major
+        else UI("arcana/minor", "Minor Arcanum")
+    )
+    return f'<div class="arcana-kind"><span>{html.escape(word)}</span></div>'
+
+
+def _arcana_foot_html(side: str, number: str) -> str:
+    """FRONT / BACK and the card's number, set into the foot of the border."""
+    no = f'<span class="arcana-no">{html.escape(number)}</span>' if number else ""
+    return (
+        f'<div class="arcana-foot"><span class="arcana-side">{html.escape(side)}'
+        f"</span>{no}</div>"
+    )
+
+
+def _arcana_art_html(current_slug: str | None) -> str:
+    """A major arcanum's emblem, where the handout prints its illustration:
+    ``images/icons/arcana/<slug>.svg`` (game-icons.net, CC BY 3.0 — the
+    books' own drawings are not ours to publish). The icon's outline is set
+    into the page itself, filled with the headings' gradient (its three
+    stops are coloured in CSS, per theme) — an ``<img>`` can only be tinted
+    flat, and a CSS mask is refused when the wiki is opened off a disk."""
+    from . import REPO_ROOT
+
+    if not current_slug:
+        return ""
+    path = REPO_ROOT / "site" / "images" / "icons" / "arcana" / f"{current_slug}.svg"
+    try:
+        svg = path.read_text(encoding="utf-8")
+    except OSError:
+        return ""
+    box = re.search(r'viewBox="([^"]+)"', svg)
+    shapes = re.findall(r'<path[^>]*\sd="([^"]+)"', svg)
+    if not shapes:
+        return ""
+    gid = html.escape(f"ag-{current_slug}")
+    paths = "".join(f'<path fill="url(#{gid})" d="{html.escape(d)}"/>' for d in shapes)
+    return (
+        '<div class="arcana-art">'
+        f'<svg class="arcana-icon" viewBox="{html.escape(box.group(1) if box else "0 0 512 512")}" '
+        'aria-hidden="true" focusable="false">'
+        f'<defs><linearGradient id="{gid}" x1="0" y1="0" x2="0" y2="1">'
+        '<stop class="ag-top" offset="0"/><stop class="ag-mid" offset=".48"/>'
+        '<stop class="ag-foot" offset="1"/></linearGradient></defs>'
+        f"{paths}</svg></div>"
     )
 
 
@@ -1144,8 +1205,15 @@ def structure_major_arcana_html(
         cons_tables: dict[int, str] = {}
         cons_levels: list[int] = []
         section = "moves"
+        mysteries = ""
+        lists = 0
         i = 0
         n = len(fl)
+        RULE = '<hr class="arcana-rule">'
+
+        def drop_rule() -> None:
+            while out and out[-1] == RULE:
+                out.pop()
 
         def dl(s: str) -> str:
             return _defmt(strip_markers(s)).strip()
@@ -1157,6 +1225,8 @@ def structure_major_arcana_html(
             while j < n:
                 r = fl[j]
                 l = dl(r)
+                if r.startswith(M_HR):
+                    break  # the rule under the move is the face's to draw
                 if not l or l.lower() in ("front", "back"):
                     j += 1
                     continue
@@ -1174,9 +1244,8 @@ def structure_major_arcana_html(
                     j += 1
                     continue
                 if seen_pick:
-                    picks.append(_arcana_content(r))
-                else:
-                    body.append(_arcana_content(r))
+                    break  # the paragraph after the list is not one of its items
+                body.append(_arcana_content(r))
                 j += 1
             block = f'<div class="arcana-move"><p>{link(" ".join(body))}</p>'
             if picks:
@@ -1190,6 +1259,16 @@ def structure_major_arcana_html(
         while i < n:
             raw = fl[i]
             L = dl(raw)
+            if raw.startswith(M_HR) and section != "consequences":
+                # The handout rules a face into its parts; a rule beside a
+                # section head is the head's own (CSS), and none opens or
+                # closes a face.
+                if out and out[-1] != RULE and not out[-1].startswith(
+                    '<h3 class="arcana-section"'
+                ):
+                    out.append(RULE)
+                i += 1
+                continue
             if not L:
                 i += 1
                 continue
@@ -1208,11 +1287,18 @@ def structure_major_arcana_html(
                     i += 1
                 continue
             if raw.startswith("\x02H2") and L.lower() == "moves":
+                drop_rule()
+                out.append(
+                    '<h3 class="arcana-section">'
+                    + html.escape(UI("arcana/moves", "Moves"))
+                    + "</h3>"
+                )
                 i += 1
                 continue
             if raw.startswith(("\x02H2", "\x02H3")) and re.match(
                 r"^Mysteries of\b", L, re.I
             ):
+                mysteries = L
                 i += 1
                 continue
             if raw.startswith(("\x02H2", "\x02H3")) and normalize_section_key(
@@ -1222,6 +1308,7 @@ def structure_major_arcana_html(
                 continue
             if raw.startswith("\x02H2") and re.match(r"^Consequences\b", L, re.I):
                 section = "consequences"
+                drop_rule()
                 i += 1
                 continue
             if section == "consequences":
@@ -1277,6 +1364,13 @@ def structure_major_arcana_html(
                         f' <span class="arcana-sub-tags">'
                         f"({html.escape(T(mtags))})</span>"
                     )
+                if raw.startswith(M_C):
+                    # The handout prints a box before a move you unlock.
+                    cid = html.escape(f"mv-{hid}")
+                    label = (
+                        f'<label for="{cid}"><input type="checkbox" class="wiki-check" '
+                        f'id="{cid}" data-check-id="{cid}"> {label}</label>'
+                    )
                 out.append(
                     f'<h3 id="{html.escape(hid)}" class="arcana-sub">{label}</h3>'
                 )
@@ -1288,6 +1382,32 @@ def structure_major_arcana_html(
                     out.append(block)
                 elif trigger:
                     out.append(f"<p>{link(trigger)}</p>")
+                continue
+            if raw.startswith((M_B, M_B2)):
+                # Bullets standing on their own (the choices under an
+                # "On a 6-, choose 1:" paragraph).
+                out.append('<ul class="arcana-picks">')
+                while i < n and fl[i].startswith((M_B, M_B2)):
+                    out.append(f"<li>{link(_arcana_content(fl[i]))}</li>")
+                    i += 1
+                out.append("</ul>")
+                continue
+            if raw.startswith((M_C, M_C2)):
+                # A run of boxes with no names: tasks to complete, effects
+                # to mark (the Twisted Spear's five tasks, the Lidless
+                # Orb's four effects).
+                items: list[str] = []
+                levels: list[int] = []
+                while i < n and fl[i].startswith((M_C, M_C2)) and not _arcana_named_move(
+                    _arcana_content(fl[i])
+                ):
+                    items.append(_arcana_content(fl[i]))
+                    levels.append(2 if fl[i].startswith(M_C2) else 1)
+                    i += 1
+                lists += 1
+                out.append(
+                    _consequence_list(items, levels, {}, link, f"{face}-list-{lists}")
+                )
                 continue
             if re.match(r"^(When you|During this battle)\b", L, re.I):
                 block, i = collect_move(_arcana_content(raw), i + 1)
@@ -1313,39 +1433,53 @@ def structure_major_arcana_html(
             out.append(f"<p>{link(_arcana_content(raw))}</p>")
             i += 1
 
+        drop_rule()
         if cons_items:
             lid = "cons"
-            out.append('<div class="arcana-unlock arcana-consequences">')
-            out.append(f'<p class="si-requires">{html.escape(T("Consequences"))}</p>')
+            out.append('<div class="arcana-consequences">')
+            out.append(
+                f'<h3 class="arcana-section">{html.escape(T("Consequences"))}</h3>'
+            )
             out.append(
                 _consequence_list(cons_items, cons_levels, cons_tables, link, lid)
             )
-            out.append(
-                '<p class="arcana-note"><em>'
-                + html.escape(UI("arcana/consequences_note", "Mark consequences as they apply."))
-                + "</em></p>"
-            )
             out.append("</div>")
-        return "\n".join(out), (tags, slots)
+        return "\n".join(out), (tags, slots, mysteries)
 
-    front_html, (tags, slots) = render_face(faces.get("front", []), "front", True)
-    back_html, _ = render_face(faces.get("back", []), "back", False)
+    front_html, (tags, slots, _m) = render_face(faces.get("front", []), "front", True)
+    back_html, (_t, _s, mysteries) = render_face(faces.get("back", []), "back", False)
 
     hid = anchors.add(power)
+    number = _arcana_number(articles, current_slug)
     parts = [
         f'<div class="arcana-card arcana-major" id="{html.escape(hid)}">',
         '<div class="arcana-face arcana-front">',
-        _arcana_title_line(power, UI("arcana/front", "Front"), tag="h2"),
+        _arcana_kind_html(True),
+        _arcana_art_html(current_slug),
+        _arcana_title_line(power, tag="h2"),
     ]
     if tags:
         parts.append(_arcana_tags_html(tags, slots, link))
     parts.append(front_html)
+    parts.append(_arcana_foot_html(UI("arcana/front", "Front"), number))
     parts.append("</div>")
     if back_html.strip():
         parts.append('<div class="arcana-face arcana-back-face">')
-        # Majors have no alternate reverse name — face label only
-        parts.append(_arcana_title_line("", UI("arcana/reverse", "Reverse"), tag="h2"))
+        parts.append(_arcana_kind_html(True))
+        # The back opens "Mysteries of the <name>", as printed; a translation
+        # that left the line out (the card never used to show it) shows the
+        # arcanum's name alone rather than the English.
+        head = T(mysteries) if mysteries else ""
+        localized = bool(UI("arcana/front", ""))
+        if not head or (localized and head == mysteries):
+            parts.append(_arcana_title_line(power, tag="h2", cls="arcana-mysteries"))
+        else:
+            parts.append(
+                '<h2 class="arcana-title-line arcana-mysteries">'
+                f'<span class="arcana-title-name">{html.escape(head)}</span></h2>'
+            )
         parts.append(back_html)
+        parts.append(_arcana_foot_html(UI("arcana/reverse", "Back"), number))
         parts.append("</div>")
     parts.append("</div>")
     return "\n".join(parts), anchors.sections

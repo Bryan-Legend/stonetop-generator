@@ -970,9 +970,12 @@ def arcana_hub_html(
     English page and is marked ``EN``, exactly as the sidebar does — the point
     of the hub is that every card is reachable, not that every card is done.
     """
+    from .arcana import _arcana_art_html
+
     kids = art.get("children") or []
     words = arcana_hub_strings(art, ui)
     items = []
+    emblems = False
     for c in kids:
         slug = c["slug"]
         done = translated is None or slug in translated
@@ -985,15 +988,29 @@ def arcana_hub_html(
             if english_only:
                 mark = f' title="{html.escape(english_only)}"' + mark
         cls = "wiki-link" if done else "wiki-link nav-en"
+        art_html = _arcana_art_html(slug)
+        if art_html:
+            # A major: its emblem over its number and name, the whole tile
+            # the link (hover shows the card).
+            emblems = True
+            no = c.get("number") or len(items) + 1
+            items.append(
+                f'<li><a class="{cls} arcana-tile" href="{html.escape(href)}"'
+                f'{mark} data-slug="{html.escape(slug)}">{art_html}'
+                f'<span class="arcana-tile-no">{no}</span>'
+                f'<span class="arcana-tile-name">{html.escape(title)}</span></a></li>'
+            )
+            continue
         items.append(
             f'<li><a class="{cls}" href="{html.escape(href)}"'
             f'{mark} data-slug="{html.escape(slug)}">'
             f"{html.escape(title)}</a></li>"
         )
+    tiles = ' class="arcana-tiles"' if emblems else ""
     return (
         f"<p>{html.escape(words['lede'])}</p>"
         f'<div class="arcana-index"><h2>{html.escape(words["all"])}</h2>'
-        f"<ol>{''.join(items)}</ol></div>"
+        f"<ol{tiles}>{''.join(items)}</ol></div>"
     )
 
 
@@ -1220,6 +1237,23 @@ def ui_script_html(locale: dict | None) -> str:
     return "  <script>window.WIKI_UI=" + blob + ";</script>\n"
 
 
+def sidebar_title_html(ui: dict | None) -> str:
+    """The sidebar's title as two lines beside the stone: the game's name,
+    then the edition ("Stonetop" / "Web Edition"), in the page's language —
+    the home page's own wordmark and edition line (``home`` → ``wordmark``,
+    ``edition_sub``). A language with neither keeps its one-line edition."""
+    home = (ui or {}).get("home") or {}
+    english = not ui or ui is UI_FALLBACK
+    if not english and not (home.get("wordmark") and home.get("edition_sub")):
+        return html.escape(ui.get("edition") or EDITION_NAME)
+    name = home.get("wordmark") or HOME_HERO["wordmark"]
+    sub = home.get("edition_sub") or HOME_HERO["edition_sub"]
+    return (
+        f'<span class="wt-lines"><span class="wt-name">{html.escape(name)}</span>'
+        f'<span class="wt-edition">{html.escape(sub)}</span></span>'
+    )
+
+
 def page_shell(
     title: str,
     slug: str,
@@ -1339,7 +1373,7 @@ def page_shell(
   <div class="layout">
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-head">
-        <a class="wiki-title" href="{home_href}">{e(edition)}</a>
+        <a class="wiki-title" href="{home_href}" aria-label="{e(edition)}">{sidebar_title_html(ui)}</a>
         <input type="search" id="nav-filter" class="nav-filter" placeholder="{e(ui["search_placeholder"])}" autocomplete="off" aria-label="{e(ui["search_label"])}">
         <div id="search-results" class="search-results" hidden></div>
       </div>
@@ -2440,7 +2474,8 @@ def maps_stub_html(articles: list[dict]) -> str:
     ]
     for spread in MAPS_SPREADS:
         links = [
-            f'<li><a href="{html.escape(slug)}.html">{html.escape(label)}</a></li>'
+            f'<li><a class="wiki-link" href="{html.escape(slug)}.html" '
+            f'data-slug="{html.escape(slug)}">{html.escape(label)}</a></li>'
             for slug, label in spread["places"]
             if slug in have
         ]
@@ -2846,7 +2881,7 @@ def write_index_custom(
   <div class="layout">
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-head">
-        <a class="wiki-title" href="./">{html.escape(EDITION_NAME)}</a>
+        <a class="wiki-title" href="./" aria-label="{html.escape(EDITION_NAME)}">{sidebar_title_html(None)}</a>
         <input type="search" id="nav-filter" class="nav-filter" placeholder="Search…" autocomplete="off" aria-label="Search">
         <div id="search-results" class="search-results" hidden></div>
       </div>

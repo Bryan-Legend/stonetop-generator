@@ -59,7 +59,7 @@
   <div class="layout">
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-head">
-        <a class="wiki-title" href="./">石頂網頁版</a>
+        <a class="wiki-title" href="./" aria-label="石頂網頁版"><span class="wt-lines"><span class="wt-name">石頂</span><span class="wt-edition">網頁版</span></span></a>
         <input type="search" id="nav-filter" class="nav-filter" placeholder="搜尋…" autocomplete="off" aria-label="搜尋">
         <div id="search-results" class="search-results" hidden></div>
       </div>
@@ -235,21 +235,24 @@
     <div class="main-wrap">
       <div class="content-scroll" id="main">
         <main class="content">
-          <p class="arcana-back"><a class="wiki-link" href="appendix-c-minor-arcana.html" data-slug="appendix-c-minor-arcana">← 全部小祕寶</a><span class="arcana-card-no">小祕寶 30</span></p>
-<div class="arcana-card" id="satchel-of-plenty">
+          <div class="arcana-card arcana-minor" id="satchel-of-plenty">
 <div class="arcana-face arcana-front">
-<h3 id="a-beaded-satchel" class="arcana-title-line"><span class="arcana-title-name">一隻珠飾挎包</span><span class="arcana-title-sep" aria-hidden="true"> — </span><span class="arcana-title-face">正面</span></h3>
+<div class="arcana-kind"><span>小祕寶</span></div>
+<h3 id="a-beaded-satchel" class="arcana-title-line"><span class="arcana-title-name">一隻珠飾挎包</span></h3>
 <p class="arcana-tags"><span class="arcana-slots">◇</span> 魔法</p>
 <p>厚而硬的皮革做成，飾著精細得不可思議的珠工。圖案是一棵掛滿果實的樹，廕庇著各種獵物、出產與穀物。你不看時細節常常會變。</p>
 <div class="arcana-unlock">
 <p class="arcana-unlock-intro">挎包住著若干秋與豐饒的精魂。要解開挎包的祕密並獲得精魂的幫助，你必須……</p>
 <ul class="check-list" data-check-list="unlock-0"><li class="check-item"><label for="unlock-0-0"><input type="checkbox" class="wiki-check" id="unlock-0-0" data-check-id="unlock-0-0"> <span>喝下驚人、危險的大量酒。</span></label></li><li class="check-item"><label for="unlock-0-1"><input type="checkbox" class="wiki-check" id="unlock-0-1" data-check-id="unlock-0-1"> <span>在徹底喝醉時，與被系的精魂交感（<strong>本能</strong> 真誠而笨拙地關心與給予）並贏得它們的友誼。</span></label></li><li class="check-item"><label for="unlock-0-2"><input type="checkbox" class="wiki-check" id="unlock-0-2" data-check-id="unlock-0-2"> <span>餵給挎包1點盈餘的新鮮收穫食物（本不該裝得下，卻裝得下）。</span></label></li></ul>
 </div>
+<div class="arcana-foot"><span class="arcana-side">正面</span><span class="arcana-no">30</span></div>
 </div>
 <div class="arcana-face arcana-back-face">
-<h2 class="arcana-title-line"><span class="arcana-title-name">豐饒挎包</span><span class="arcana-title-sep" aria-hidden="true"> — </span><span class="arcana-title-face">背面</span></h2>
+<div class="arcana-kind"><span>小祕寶</span></div>
+<h2 class="arcana-title-line"><span class="arcana-title-name">豐饒挎包</span></h2>
 <div class="arcana-move"><p>當你<strong><em>餵給挎包1點盈餘的新鮮 收穫食物</em></strong>時，它裝得下，儘管本不該。直到明年秋收，挎包每天會提供1次口糧。它們新鮮而有營養，但每次不同（而且完全不是你喂進去的東西）。 <strong><button type="button" class="dice-roll" data-dice="1d6" title="點選擲 1d6 — Shift: 優勢 · Ctrl: 劣勢">1d6</button></strong> 今天的食物是…… 1 主動讓人難受，需要烹飪 2 平淡但可吃，需要烹飪 3 美味，需要烹飪 4 主動讓人難受，即食 5 平淡但可吃，即食 6 美味，即食</p></div>
 <div class="arcana-move"><p>當你<strong><em>在同一天從挎包取出超過1次口糧 </em></strong>時，它最多提供10次，但直到明年秋天你再餵它之前不會再產出。</p></div>
+<div class="arcana-foot"><span class="arcana-side">背面</span><span class="arcana-no">30</span></div>
 </div>
 </div>
         </main>
@@ -258,7 +261,7 @@
   </div>
   <div id="wiki-preview" class="wiki-preview" hidden></div>
   <div id="dice-toast" class="dice-toast" hidden></div>
-  <script>window.WIKI_UI={"books": {"book1": "第一卷", "book2": "第二卷", "sites": "冒險場景"}, "english_only": "僅有英文版", "js": {"feedback_link": "就本頁提交回饋", "feedback_head": "提交回饋", "feedback_about": "關於", "feedback_what": "哪裡需要修改？", "feedback_placeholder": "錯誤的數字、缺漏的動作、排亂的表格……", "feedback_email": "電子郵件（選填，用於回覆）", "feedback_send": "送出", "feedback_cancel": "取消", "feedback_close": "關閉", "feedback_sending": "送出中……", "feedback_sent": "回饋已送出，謝謝。", "feedback_failed": "送出失敗（{error}）。請再試一次。", "feedback_network": "網路錯誤", "search_empty": "沒有頁面符合「{query}」。", "search_pages_one": "1 個頁面", "search_pages_many": "{n} 個頁面", "search_showing": "（顯示 {n} 個）", "search_in_title_text": "標題 + 內文", "search_in_title": "標題", "search_in_text": "內文", "preview_no_summary": "暫無摘要。", "preview_missing": "此連結沒有預覽。", "location_label": "所在", "location_who": "持有者", "location_unknown": "— 未知 —", "location_other": "其他地方 / 其他人……", "location_placeholder": "它在哪裡，或由誰持有", "arcana_head": "祕寶", "arcana_none": "尚無。把某件祕寶的所在設為「{title}」，它就會列在這裡。", "sync_label": "戰役", "sync_copied": "已複製{what}", "sync_copy_this": "複製此連結", "sync_nothing_export": "還沒有可匯出的內容", "sync_saved": "已將 {n} 項儲存到 {file}", "sync_not_json": "那個檔案不是 JSON", "sync_not_export": "那不是戰役匯出檔", "sync_data": "戰役資料", "sync_export": "匯出", "sync_export_title": "把這個戰役的狀態儲存到檔案", "sync_import": "匯入", "sync_import_title": "把儲存的檔案合併到這個戰役", "sync_nothing_import": "那個檔案裡沒有可匯入的內容", "sync_imported": "已匯入 {n} 項到 {stores} 個儲存區", "sync_skipped": " · 已略過：{names}", "sync_read_failed": "無法讀取那個檔案", "sync_sharing_gm": "以 GM 身分共享中", "sync_sharing_table": "與桌面共享中", "sync_copy_player": "複製玩家連結", "sync_copy_gm": "複製 GM 連結", "sync_copy_mine": "複製我的連結", "sync_player_link": "玩家連結", "sync_gm_link": "GM 連結", "sync_link": "連結", "sync_no_player_token": "此瀏覽器透過 GM 連結加入，因此沒有玩家權杖。請從建立戰役的瀏覽器複製玩家連結。", "sync_stop": "停止共享", "sync_stopped": "已停止共享——此瀏覽器保留自己的副本", "sync_what_shared": "勾選的改良、危險時鐘、答案、角色卡和角色的 HP 會與所有人共享。敵人的 HP 只有 GM 能看到。", "sync_share_head": "共享這個戰役", "sync_worker": "同步伺服器", "sync_create": "建立戰役", "sync_creating": "建立中……", "sync_enter_endpoint": "請先輸入同步伺服器的位址", "sync_unreachable": "無法連線到同步伺服器", "sync_paste": "或者貼上 GM 傳給你的連結：", "sync_join_link": "加入連結", "sync_join": "加入", "sync_bad_link": "這看起來不像加入連結", "sync_joined": "已加入{campaign}", "sync_the_campaign": "戰役", "sync_status_on": "正在與桌面共享這個戰役", "sync_status_offline": "同步伺服器無法連線——變更會儲存在這裡，稍後補上", "sync_status_local": "此瀏覽器保留自己的副本", "tv_close": "關閉", "tv_full": "全螢幕", "tv_prev": "上一個", "tv_next": "下一個", "tv_open": "點擊放大"}, "playbooks": {"the-blessed": "蒙福者", "the-fox": "狐狸", "the-heavy": "壯漢", "the-judge": "裁判官", "the-lightbearer": "持光者", "the-marshal": "統帥", "the-ranger": "遊俠", "the-seeker": "探尋者", "the-would-be-hero": "準英雄"}};</script>
+  <script>window.WIKI_UI={"books": {"book1": "第一卷", "book2": "第二卷", "sites": "冒險場景"}, "english_only": "僅有英文版", "js": {"feedback_link": "就本頁提交回饋", "feedback_head": "提交回饋", "feedback_about": "關於", "feedback_what": "哪裡需要修改？", "feedback_placeholder": "錯誤的數字、缺漏的動作、排亂的表格……", "feedback_email": "電子郵件（選填，用於回覆）", "feedback_send": "送出", "feedback_cancel": "取消", "feedback_close": "關閉", "feedback_sending": "送出中……", "feedback_sent": "回饋已送出，謝謝。", "feedback_failed": "送出失敗（{error}）。請再試一次。", "feedback_network": "網路錯誤", "search_empty": "沒有頁面符合「{query}」。", "search_pages_one": "1 個頁面", "search_pages_many": "{n} 個頁面", "search_showing": "（顯示 {n} 個）", "search_in_title_text": "標題 + 內文", "search_in_title": "標題", "search_in_text": "內文", "preview_no_summary": "暫無摘要。", "preview_missing": "此連結沒有預覽。", "location_label": "所在", "location_who": "持有者", "location_unknown": "— 未知 —", "location_other": "其他地方 / 其他人……", "location_placeholder": "它在哪裡，或由誰持有", "arcana_head": "祕寶", "arcana_none": "尚無。把某件祕寶的所在設為「{title}」，它就會列在這裡。", "sync_label": "戰役", "sync_copied": "已複製{what}", "sync_copy_this": "複製此連結", "sync_nothing_export": "還沒有可匯出的內容", "sync_saved": "已將 {n} 項儲存到 {file}", "sync_not_json": "那個檔案不是 JSON", "sync_not_export": "那不是戰役匯出檔", "sync_data": "戰役資料", "sync_export": "匯出", "sync_export_title": "把這個戰役的狀態儲存到檔案", "sync_import": "匯入", "sync_import_title": "把儲存的檔案合併到這個戰役", "sync_nothing_import": "那個檔案裡沒有可匯入的內容", "sync_imported": "已匯入 {n} 項到 {stores} 個儲存區", "sync_skipped": " · 已略過：{names}", "sync_read_failed": "無法讀取那個檔案", "sync_sharing_gm": "以 GM 身分共享中", "sync_sharing_table": "與桌面共享中", "sync_copy_player": "複製玩家連結", "sync_copy_gm": "複製 GM 連結", "sync_copy_mine": "複製我的連結", "sync_player_link": "玩家連結", "sync_gm_link": "GM 連結", "sync_link": "連結", "sync_no_player_token": "此瀏覽器透過 GM 連結加入，因此沒有玩家權杖。請從建立戰役的瀏覽器複製玩家連結。", "sync_stop": "停止共享", "sync_stopped": "已停止共享——此瀏覽器保留自己的副本", "sync_what_shared": "勾選的改良、危險時鐘、答案、角色卡和角色的 HP 會與所有人共享。敵人的 HP 只有 GM 能看到。", "sync_share_head": "共享這個戰役", "sync_worker": "同步伺服器", "sync_create": "建立戰役", "sync_creating": "建立中……", "sync_enter_endpoint": "請先輸入同步伺服器的位址", "sync_unreachable": "無法連線到同步伺服器", "sync_paste": "或者貼上 GM 傳給你的連結：", "sync_join_link": "加入連結", "sync_join": "加入", "sync_bad_link": "這看起來不像加入連結", "sync_joined": "已加入{campaign}", "sync_the_campaign": "戰役", "sync_status_on": "正在與桌面共享這個戰役", "sync_status_offline": "同步伺服器無法連線——變更會儲存在這裡，稍後補上", "sync_status_local": "此瀏覽器保留自己的副本", "tv_close": "關閉", "tv_full": "全螢幕", "tv_prev": "上一個", "tv_next": "下一個", "tv_open": "點擊放大", "arcana_hide": "隱藏背面", "arcana_reveal": "顯示背面", "arcana_hide_all": "隱藏全部背面", "arcana_reveal_all": "顯示全部背面", "arcana_hidden": "背面已隱藏"}, "playbooks": {"the-blessed": "蒙福者", "the-fox": "狐狸", "the-heavy": "壯漢", "the-judge": "裁判官", "the-lightbearer": "持光者", "the-marshal": "統帥", "the-ranger": "遊俠", "the-seeker": "探尋者", "the-would-be-hero": "準英雄"}};</script>
   <script src="../js/wiki.js"></script>
 </body>
 </html>
