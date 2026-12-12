@@ -3939,3 +3939,253 @@ html.tv-open { overflow: hidden; }
   .token-viewer .tv-figure { padding: 3.5rem 1rem 1.5rem; }
   .token-viewer .tv-prev, .token-viewer .tv-next { font-size: 3rem; padding: .5rem; }
 }
+
+
+/* ---------- Home page: hero, doorways, contents (2026-12-12) ----------
+   Built by home_body_html() in generator/chrome.py. The hero is always dark,
+   whatever the theme: its type sits on a painting (Church, Heart of the
+   Andes, the Met — public domain), under a scrim that is solid where the
+   words are and clear where the picture is. */
+body:has(.content.home) .content { padding: 0 0 2rem; }
+.content.home { --home-w: 70rem; --home-pad: max(1.5rem, calc((100% - var(--home-w)) / 2)); }
+.content.home > :not(.home-hero) { margin-left: var(--home-pad); margin-right: var(--home-pad); }
+.home-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: min(34rem, 78vh);
+  padding: 3rem var(--home-pad) 3.2rem;
+  color: #eee8df;
+  background:
+    linear-gradient(90deg, rgba(14,12,12,.96) 0%, rgba(14,12,12,.88) 30%, rgba(14,12,12,.45) 58%, rgba(14,12,12,.05) 100%),
+    linear-gradient(0deg, rgba(14,12,12,.9) 0%, rgba(14,12,12,0) 28%),
+    #0e0c0c url("../images/art/heart-of-the-andes.jpg") right center / cover no-repeat;
+  border-bottom: 1px solid var(--rule);
+}
+.home-hero-text { max-width: 36rem; }
+main.content.home h1.home-wordmark {
+  margin: 0 0 .9rem;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(3rem, 7vw, 5.2rem);
+  line-height: .95;
+  letter-spacing: .02em;
+  color: #e6d6b8;
+  text-shadow: 0 2px 18px rgba(0,0,0,.6);
+}
+/* The name stays on one line; kana and hangul set it in more, wider glyphs. */
+main.content.home h1.home-wordmark { white-space: nowrap; }
+main.content.home h1.home-wordmark:lang(ja),
+main.content.home h1.home-wordmark:lang(ko) { font-size: clamp(2.1rem, 5.2vw, 4rem); line-height: 1.1; }
+.home-wordmark .home-edition { white-space: normal; }
+.home-wordmark .home-edition {
+  display: block;
+  margin-top: .55rem;
+  font-size: 1.15rem;
+  letter-spacing: .32em;
+  color: #b9a48a;
+}
+.home-pitch {
+  margin: 0 0 .6rem;
+  font-family: var(--font-quote);
+  font-size: 1.28rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #f1ebe2;
+  text-shadow: 0 1px 10px rgba(0,0,0,.7);
+}
+.home-sub {
+  margin: 0 0 1.3rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #c9b9a6;
+}
+.home-search { max-width: 30rem; margin: 0 0 1.2rem; }
+.home-search input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: .75rem 1rem .75rem 2.6rem;
+  font: 1.08rem var(--font-sans);
+  color: #f1ebe2;
+  background: rgba(14,12,12,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cfbea2' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.6-3.6'/%3E%3C/svg%3E") .8rem center / 1.15rem no-repeat;
+  border: 1px solid #7a6650;
+  border-radius: 8px;
+  backdrop-filter: blur(4px);
+}
+.home-search input::placeholder { color: #a8957f; }
+.home-search input:focus {
+  outline: none;
+  border-color: #e6d6b8;
+  box-shadow: 0 0 0 3px rgba(207,190,162,.22);
+}
+.home-tries {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+  margin: .55rem 0 0;
+  font-size: .86rem;
+  color: #a8957f;
+}
+.home-tries span { margin-right: .15rem; }
+.home-try {
+  font: inherit;
+  color: #d9c9ae;
+  background: rgba(14,12,12,.55);
+  border: 1px solid #5a4a3c;
+  border-radius: 999px;
+  padding: .1rem .65rem;
+  cursor: pointer;
+}
+.home-try:hover { border-color: #e6d6b8; color: #fff; }
+.home-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .7rem 1rem;
+  margin: 0;
+}
+.content .home-cta a { text-decoration: none; }
+.home-btn {
+  display: inline-block;
+  padding: .6rem 1.25rem;
+  font: 600 1rem var(--font-sans);
+  color: #e6d6b8;
+  border: 1px solid #e6d6b8;
+  border-radius: 6px;
+  background: rgba(14,12,12,.45);
+}
+.home-btn:hover { background: rgba(230,214,184,.14); color: #fff; }
+.home-btn.primary { color: #1a1412; background: #e6d6b8; }
+.home-btn.primary:hover { background: #f4e8d0; color: #1a1412; }
+.home-art-credit {
+  position: absolute;
+  right: .9rem;
+  bottom: .5rem;
+  margin: 0;
+  font-size: .72rem;
+  color: rgba(238,232,223,.6);
+  text-shadow: 0 1px 4px #000;
+}
+
+/* Doorways */
+.index-grid.home-doors {
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1.4rem 1.6rem;
+  margin-top: 1.7rem;
+  margin-bottom: 2rem;
+}
+.home-door {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: .4rem 0;
+}
+.content .home-door:hover h2.door-title a { color: var(--link-hover); }
+.content .home-door img.door-icon {
+  display: block;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin: .1rem 0 .7rem;
+}
+.door-tokens {
+  display: flex;
+  align-items: center;
+  height: 2.8rem;
+  margin: 0 0 .7rem;
+}
+.door-tokens .door-token { position: relative; z-index: 1; flex: 0 1 2.8rem; min-width: 0; margin-right: -.75rem; line-height: 0; }
+.door-tokens { padding-right: .75rem; }
+.door-tokens .door-token img { width: 2.8rem; height: 2.8rem; object-fit: contain; transition: transform .12s ease; }
+.door-tokens .door-token:hover { z-index: 2; }
+.door-tokens .door-token:hover img { transform: scale(1.25); }
+.content .home-door h2.door-title {
+  margin: 0 0 .3rem;
+  padding: 0;
+  border: 0;
+  font-size: 1.3rem;
+}
+.content .home-door h2.door-title a { color: var(--head); text-decoration: none; }
+/* The whole door is its title's link; the tokens and the links under it sit
+   above that. */
+.home-door h2.door-title a::after { content: ""; position: absolute; inset: 0; }
+.door-blurb {
+  margin: 0 0 .6rem;
+  color: var(--ink);
+  font-size: .97rem;
+  line-height: 1.45;
+}
+.door-more {
+  position: relative;
+  z-index: 1;
+  margin: auto 0 0;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.6;
+}
+.content .door-more a { color: var(--link); text-decoration: none; }
+.content .door-more a:hover { color: var(--link-hover); text-decoration: underline; }
+
+/* Contents */
+.content.home h2.home-h { margin-top: 1.6rem; }
+.home-contents { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 0 2.5rem; margin-bottom: 1.5rem; }
+.content.home .home-book h3 { margin: .6rem 0 .5rem; font-size: 1.05rem; color: var(--muted); }
+.home-toc { list-style: none; margin: 0; padding: 0; columns: 11rem; column-gap: 1.5rem; }
+.home-toc li { margin: 0; padding: .12rem 0; break-inside: avoid; }
+.content .home-toc a { color: var(--ink); text-decoration: none; }
+.content .home-toc a:hover { color: var(--link-hover); text-decoration: underline; }
+/* The page's last line: one quiet request, not a banner. */
+.content.home p.home-stars {
+  margin-top: 1.6rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.content.home p.home-stars::before { content: "★ "; color: var(--head); }
+.content.home p.home-stars a { color: var(--link); }
+.content.home p.home-stars a:hover { color: var(--link-hover); }
+
+/* The sidebar's tools: four icons on one line — campaign, theme, sound,
+   language. Each keeps its name in a title and for screen readers. */
+.sidebar-tools { justify-content: space-between; }
+.sidebar-tools .sync-toggle { flex: 0 0 auto; gap: .3rem; padding: .25rem .35rem; }
+.sidebar-tools .sync-icon { font-size: .95rem; line-height: 1; }
+.sidebar-tools .sync-toggle .sync-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.theme-toggle {
+  flex: 0 0 auto;
+  padding: .25rem .35rem;
+  font-size: .95rem;
+  line-height: 1;
+  color: var(--muted);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--rule); }
+
+@media (max-width: 860px) {
+  body:has(.content.home) .content { padding-top: 0; }
+  .content.home { --home-pad: 1rem; }
+  .home-hero {
+    min-height: 0;
+    padding: 3.6rem var(--home-pad) 2.4rem;
+    background:
+      linear-gradient(180deg, rgba(14,12,12,.78) 0%, rgba(14,12,12,.9) 100%),
+      #0e0c0c url("../images/art/heart-of-the-andes-1000.jpg") center / cover no-repeat;
+  }
+  .home-pitch { font-size: 1.12rem; }
+  .home-contents { grid-template-columns: 1fr; }
+}

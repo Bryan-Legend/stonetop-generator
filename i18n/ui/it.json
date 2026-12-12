@@ -164,7 +164,58 @@
     "doc_title": "Stonetop, edizione web",
     "and": "e",
     "intro_html": "<p><strong>Stonetop</strong> è un gioco di ruolo da tavolo di fantasy domestica, di Jeremy Strandberg, ambientato in un'età del ferro che non è mai esistita. Vi sedete in tre-cinque — uno fa da GM, gli altri giocano gli eroi di un unico piccolo villaggio isolato alla fine del mondo. Lì avete parenti, un mestiere, vicini che vi hanno conosciuti da bambini, e i pericoli che affrontate minacciano casa — così, tra un'avventura e l'altra, il gioco si volta verso il <a href=\"{homefront}\">Fronte interno</a>, dove il villaggio ha un libretto suo e cresce, soffre e cambia insieme ai personaggi. È questo che distingue questo TTRPG dai GdR di fantasy da dungeon: il luogo che difendete è il luogo in cui vivete.</p><p>Sotto è un gioco Powered by the Apocalypse costruito sulle ossa di <em>Dungeon World</em>: tira 2d6 più una caratteristica — con 10+ va come vuoi, con 7-9 ti costa qualcosa, con 6- il GM fa una mossa. Questo wiki è un'edizione web gratuita e consultabile dei due regolamenti del TTRPG: ogni mossa, libretto, mostro, pericolo, insediamento, divinità e arcano del gioco. Se il gioco è nuovo per te, inizia da <a href=\"{welcome}\">Benvenuti a Stonetop</a>, poi <a href=\"{playing}\">Giocare</a> — oppure sfoglia gli argomenti qui sotto.</p>",
-    "stars_html": "Ti è utile? <a href=\"{repo}\">Lasciale una stella su GitHub</a>: aiuta altri tavoli a trovare l’edizione web."
+    "stars_html": "Ti è utile? <a href=\"{repo}\">Lasciale una stella su GitHub</a>, oppure metti un link là dove il tuo tavolo parla di Stonetop: entrambe le cose aiutano il prossimo gruppo a trovare il gioco.",
+    "wordmark": "Stonetop",
+    "edition_sub": "edizione web",
+    "pitch": "Un gioco di ruolo di fantasy domestica, di Jeremy Strandberg. Giocate gli eroi di un piccolo villaggio alla fine del mondo — il luogo che difendete è il luogo in cui vivete.",
+    "sub": "Entrambi i regolamenti, gratuiti e consultabili: ogni mossa, libretto, mostro, insediamento, divinità e arcano.",
+    "search": "Cerca nei libri…",
+    "try": "Prova",
+    "examples": [
+      "Sfidare il Pericolo",
+      "Crinwin",
+      "Cambio di Stagione",
+      "Lo Scettro Rosso"
+    ],
+    "start": "Inizia da qui",
+    "rules": "Come si gioca",
+    "contents": "Indice",
+    "major_arcana": "Arcani maggiori",
+    "minor_arcana": "Arcani minori",
+    "doors": {
+      "new": [
+        "Nuovi a Stonetop",
+        "Che cos'è il gioco, che cosa vi serve e come va una prima sessione."
+      ],
+      "playbooks": [
+        "Libretti",
+        "Nove eroi del villaggio. Ogni scheda si compila, tira i dadi e ricorda tutto."
+      ],
+      "moves": [
+        "Mosse",
+        "Che cosa si tira, e quando: le mosse base e speciali comuni a tutti i personaggi."
+      ],
+      "gm": [
+        "Condurre il gioco",
+        "L'agenda, i principi e le mosse del GM, e gli strumenti per la preparazione."
+      ],
+      "village": [
+        "Il villaggio",
+        "Casa ha un libretto tutto suo: cresce, soffre e cambia insieme a voi."
+      ],
+      "world": [
+        "La Fine del Mondo",
+        "Luoghi, popoli, dèi e gli antichi poteri oltre il villaggio."
+      ],
+      "bestiary": [
+        "Bestiario",
+        "Ogni mostro dei due libri, per il luogo in cui vive e dalla A alla Z."
+      ],
+      "arcana": [
+        "Arcani",
+        "Diciotto arcani maggiori e sessantaquattro minori, numerati come le carte."
+      ]
+    }
   },
   "edition": "Stonetop, edizione web",
   "book_titles": {

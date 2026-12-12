@@ -164,7 +164,58 @@
     "doc_title": "Stonetop, wydanie internetowe",
     "and": "i",
     "intro_html": "<p><strong>Stonetop</strong> to stołowe RPG fantasy domowego ogniska Jeremy'ego Strandberga, osadzone w epoce żelaza, której nigdy nie było. Siadacie w trzy do pięciu osób — jedna jako MG, reszta gra bohaterów jednej małej, odciętej osady na krańcu świata. Macie tam krewnych, rzemiosło, sąsiadów, którzy znali was jako dzieci, a niebezpieczeństwa, którym stawiacie czoła, grożą domowi — dlatego między przygodami gra schodzi na <a href=\"{homefront}\">front domowy</a>, gdzie osada ma własny playbook i rośnie, cierpi i zmienia się razem z postaciami. Tym ten TTRPG różni się od lochowych fantasy RPG: miejsce, którego bronicie, jest miejscem, w którym żyjecie.</p><p>Pod spodem to gra Powered by the Apocalypse zbudowana na kościach <em>Dungeon World</em>: rzuć 2d6 plus cechę — 10+ i idzie po waszemu, 7-9 i kosztuje was coś, 6- i MG wykonuje ruch. To wiki to darmowe, przeszukiwalne wydanie internetowe dwóch podręczników TTRPG: każdy ruch, playbook, potwór, niebezpieczeństwo, osada, bóstwo i arkanum w grze. Jeśli gra jest dla ciebie nowa, zacznij od <a href=\"{welcome}\">Witajcie w Stonetop</a>, potem <a href=\"{playing}\">Rozgrywka</a> — albo przejrzyj tematy poniżej.</p>",
-    "stars_html": "Przydaje się? <a href=\"{repo}\">Daj gwiazdkę na GitHubie</a> — dzięki temu inne drużyny łatwiej znajdą wydanie sieciowe."
+    "stars_html": "Przydaje się? <a href=\"{repo}\">Daj gwiazdkę na GitHubie</a> albo podlinkuj je tam, gdzie twoja drużyna rozmawia o Stonetop — jedno i drugie pomoże następnej ekipie znaleźć tę grę.",
+    "wordmark": "Stonetop",
+    "edition_sub": "wydanie internetowe",
+    "pitch": "Stołowe RPG fantasy domowego ogniska Jeremy'ego Strandberga. Gracie bohaterów jednej małej wioski na krańcu świata — miejsce, którego bronicie, to miejsce, w którym żyjecie.",
+    "sub": "Oba podręczniki, za darmo i z wyszukiwarką: każdy ruch, playbook, potwór, osada, bóstwo i arkanum.",
+    "search": "Szukaj w księgach…",
+    "try": "Spróbuj",
+    "examples": [
+      "Stawić Czoła Niebezpieczeństwu",
+      "Crinwin",
+      "Zmiana Pór Roku",
+      "Czerwone Berło"
+    ],
+    "start": "Zacznij tutaj",
+    "rules": "Jak grać",
+    "contents": "Spis treści",
+    "major_arcana": "Wielkie arkana",
+    "minor_arcana": "Mniejsze arkana",
+    "doors": {
+      "new": [
+        "Pierwszy raz w Stonetop",
+        "Czym jest ta gra, czego potrzebujecie i jak przebiega pierwsza sesja."
+      ],
+      "playbooks": [
+        "Playbooki",
+        "Dziewięcioro bohaterów wioski. Każdą kartę można wypełnić, rzuca kośćmi i wszystko pamięta."
+      ],
+      "moves": [
+        "Ruchy",
+        "Czym się rzuca i kiedy: ruchy podstawowe i specjalne, wspólne dla wszystkich postaci."
+      ],
+      "gm": [
+        "Prowadzenie gry",
+        "Cele, zasady i ruchy MG oraz narzędzia do przygotowań."
+      ],
+      "village": [
+        "Wioska",
+        "Dom ma własny playbook: rośnie, cierpi i zmienia się razem z wami."
+      ],
+      "world": [
+        "Kraniec Świata",
+        "Miejsca, ludy, bogowie i dawne potęgi poza wioską."
+      ],
+      "bestiary": [
+        "Bestiariusz",
+        "Każdy potwór z obu ksiąg, według miejsca, w którym żyje, i od A do Z."
+      ],
+      "arcana": [
+        "Arkana",
+        "Osiemnaście wielkich i sześćdziesiąt cztery mniejsze arkana, ponumerowane jak karty."
+      ]
+    }
   },
   "edition": "Stonetop, wydanie internetowe",
   "book_titles": {

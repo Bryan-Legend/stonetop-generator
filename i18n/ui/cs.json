@@ -164,7 +164,58 @@
     "doc_title": "Stonetop, webové vydání",
     "and": "a",
     "intro_html": "<p><strong>Stonetop</strong> je stolní hra na hrdiny, fantasy domácího krbu, od Jeremyho Strandberga, zasazená do doby železné, která nikdy nebyla. Sednete si ve třech až pěti — jeden jako PJ, ostatní hrají hrdiny jediné malé, odlehlé vesnice na konci světa. Máte tam příbuzné, řemeslo, sousedy, kteří vás znali jako děti, a nebezpečí, jimž čelíte, ohrožují domov — mezi výpravami se proto hra obrací k <a href=\"{homefront}\">domácí frontě</a>, kde má vesnice vlastní deník a roste, trpí a mění se spolu s postavami. Tím se tahle TTRPG liší od dungeonové fantasy: místo, které bráníte, je místo, kde žijete.</p><p>Pod kapotou je to hra Powered by the Apocalypse postavená na kostře <em>Dungeon World</em>: hoď 2d6 plus vlastnost — na 10+ to jde po vašem, na 7-9 vás to něco stojí, na 6- udělá PJ tah. Tahle wiki je volné, prohledávatelné webové vydání dvou pravidel TTRPG: každý tah, deník, příšera, nebezpečí, osada, božstvo a arkánum ve hře. Je-li pro tebe hra nová, začni u <a href=\"{welcome}\">Vítejte ve Stonetop</a>, pak <a href=\"{playing}\">Jak se hraje</a> — nebo projdi témata níže.</p>",
-    "stars_html": "Hodí se vám? <a href=\"{repo}\">Dejte jí hvězdičku na GitHubu</a> — pomůžete tak dalším skupinám webovou edici najít."
+    "stars_html": "Hodí se vám? <a href=\"{repo}\">Dejte jí hvězdičku na GitHubu</a>, nebo na ni odkažte tam, kde se vaše skupina o Stonetopu baví — obojí pomůže další družině hru najít.",
+    "wordmark": "Stonetop",
+    "edition_sub": "webové vydání",
+    "pitch": "Stolní hra na hrdiny ve stylu fantasy domácího krbu od Jeremyho Strandberga. Hrajete hrdiny jedné malé vesnice na konci světa — místo, které bráníte, je místo, kde žijete.",
+    "sub": "Obě knihy pravidel, zdarma a s vyhledáváním: každý tah, deník, příšera, osada, božstvo i arkánum.",
+    "search": "Hledat v knihách…",
+    "try": "Zkuste",
+    "examples": [
+      "Vzdorovat Nebezpečí",
+      "Crinwin",
+      "Střídání Ročních Dob",
+      "Rudé žezlo"
+    ],
+    "start": "Začněte tady",
+    "rules": "Jak se hraje",
+    "contents": "Obsah",
+    "major_arcana": "Velká arkána",
+    "minor_arcana": "Malá arkána",
+    "doors": {
+      "new": [
+        "Poprvé ve Stonetopu",
+        "Co je to za hru, co k ní potřebujete a jak vypadá první sezení."
+      ],
+      "playbooks": [
+        "Deníky",
+        "Devět hrdinů vesnice. Každý deník se dá vyplnit, hází kostkami a pamatuje si."
+      ],
+      "moves": [
+        "Tahy",
+        "Čím se hází a kdy: základní a zvláštní tahy společné všem postavám."
+      ],
+      "gm": [
+        "Vedení hry",
+        "Agenda, zásady a tahy PJ a nástroje pro přípravu."
+      ],
+      "village": [
+        "Vesnice",
+        "Domov má vlastní deník: roste, trpí a mění se spolu s vámi."
+      ],
+      "world": [
+        "Konec světa",
+        "Místa, národy, bohové a staré síly za hranicemi vesnice."
+      ],
+      "bestiary": [
+        "Bestiář",
+        "Každá příšera z obou knih, podle místa, kde žije, i od A do Z."
+      ],
+      "arcana": [
+        "Arkána",
+        "Osmnáct velkých a čtyřiašedesát malých arkán, číslovaných jako karty."
+      ]
+    }
   },
   "edition": "Stonetop, webové vydání",
   "book_titles": {

@@ -164,7 +164,58 @@
     "doc_title": "Stonetop, verkkoversio",
     "and": "ja",
     "intro_html": "<p><strong>Stonetop</strong> on Jeremy Strandbergin pöytäroolipeli, kotilieden fantasiaa, sijoitettuna rautakauteen jota ei koskaan ollut. Istutte kolmesta viiteen — yksi pelinjohtajana, muut pelaavat yhden pienen, eristyneen kylän sankareita maailman äärellä. Teillä on siellä sukua, ammatti, naapureita jotka tunsivat teidät lapsina, ja kohtaamanne vaarat uhkaavat kotia — siksi seikkailujen välillä peli kääntyy <a href=\"{homefront}\">kotirintamaan</a>, jossa kylällä on oma pelikirja ja se kasvaa, kärsii ja muuttuu hahmojen rinnalla. Se erottaa tämän TTRPG:n luolastoseikkailun roolipeleistä: paikka jota puolustatte on paikka jossa asutte.</p><p>Pinnan alla se on Powered by the Apocalypse -peli <em>Dungeon World</em>in luilla: heitä 2d6 plus kyky — 10+ ja se menee teidän tavallanne, 7-9 ja se maksaa teille jotain, 6- ja PJ tekee siirron. Tämä wiki on ilmainen, haettava verkkoversio TTRPG:n kahdesta sääntökirjasta: jokainen siirto, pelikirja, hirviö, vaara, asutus, jumaluus ja arkaani pelissä. Jos peli on sinulle uusi, aloita sivulta <a href=\"{welcome}\">Tervetuloa Stonetopiin</a>, sitten <a href=\"{playing}\">Pelaaminen</a> — tai selaa aiheita alta.</p>",
-    "stars_html": "Onko siitä hyötyä? <a href=\"{repo}\">Anna sille tähti GitHubissa</a> — niin muutkin peliporukat löytävät verkkoversion."
+    "stars_html": "Onko siitä hyötyä? <a href=\"{repo}\">Anna sille tähti GitHubissa</a> tai jätä linkki sinne, missä porukkasi puhuu Stonetopista — kumpikin auttaa seuraavaa peliporukkaa löytämään pelin.",
+    "wordmark": "Stonetop",
+    "edition_sub": "verkkoversio",
+    "pitch": "Jeremy Strandbergin pöytäroolipeli, kotilieden fantasiaa. Pelaatte yhden pienen kylän sankareita maailman äärellä — paikka, jota puolustatte, on paikka, jossa elätte.",
+    "sub": "Molemmat sääntökirjat, ilmaiseksi ja haettavina: jokainen siirto, pelikirja, hirviö, asutus, jumaluus ja arkaani.",
+    "search": "Hae kirjoista…",
+    "try": "Kokeile",
+    "examples": [
+      "Uhmaa Vaaraa",
+      "Crinwin",
+      "Vuodenajat Vaihtuvat",
+      "Punainen Valtikka"
+    ],
+    "start": "Aloita tästä",
+    "rules": "Näin pelataan",
+    "contents": "Sisältö",
+    "major_arcana": "Suuret arkanat",
+    "minor_arcana": "Pienet arkanat",
+    "doors": {
+      "new": [
+        "Uusi Stonetopissa",
+        "Mikä peli on, mitä tarvitsette ja miten ensimmäinen pelikerta etenee."
+      ],
+      "playbooks": [
+        "Pelikirjat",
+        "Yhdeksän kylän sankaria. Jokaisen lomakkeen voi täyttää, se heittää nopat ja muistaa."
+      ],
+      "moves": [
+        "Siirrot",
+        "Mitä heitetään ja milloin: perus- ja erikoissiirrot, jotka ovat kaikille hahmoille yhteisiä."
+      ],
+      "gm": [
+        "Pelin johtaminen",
+        "PJ:n agenda, periaatteet ja siirrot sekä valmistelun työkalut."
+      ],
+      "village": [
+        "Kylä",
+        "Kodilla on oma pelikirjansa: se kasvaa, kärsii ja muuttuu teidän kanssanne."
+      ],
+      "world": [
+        "Maailman ääri",
+        "Paikat, kansat, jumalat ja vanhat mahdit kylän tuolla puolen."
+      ],
+      "bestiary": [
+        "Bestiaario",
+        "Jokainen hirviö molemmista kirjoista, elinpaikan mukaan ja A:sta Ö:hön."
+      ],
+      "arcana": [
+        "Arkanat",
+        "Kahdeksantoista suurta ja kuusikymmentäneljä pientä arkanaa, numeroituina kuten kortit."
+      ]
+    }
   },
   "edition": "Stonetop, verkkoversio",
   "book_titles": {

@@ -164,7 +164,58 @@
     "doc_title": "Stonetop, nettutgave",
     "and": "og",
     "intro_html": "<p><strong>Stonetop</strong> er et bordrollespill i arnefantasy av Jeremy Strandberg, lagt til en jernalder som aldri fantes. Dere setter dere tre til fem — én som SL, de andre spiller heltene i én liten, isolert by ved verdens ende. Dere har slekt der, et håndverk, naboer som kjente dere som barn, og farene dere møter truer hjemmet — så mellom eventyrene vender spillet seg mot <a href=\"{homefront}\">hjemmefronten</a>, der bygda har sin egen playbook og vokser, lider og forandrer seg sammen med rollene. Det er det som skiller denne TTRPG-en fra fangehullsfantasy-rollespill: stedet dere forsvarer er stedet dere bor.</p><p>Under det er det et Powered by the Apocalypse-spill bygget på <em>Dungeon World</em>s knokler: slå 2d6 pluss en egenskap — 10+ og det går deres vei, 7-9 og det koster dere noe, 6- og SL gjør et trekk. Denne wikien er en fri, søkbar nettutgave av TTRPG-ens to regelbøker: hvert trekk, hver playbook, hvert monster, hver fare, hver bygd, hver guddom og hvert arkanum i spillet. Hvis spillet er nytt for deg, begynn med <a href=\"{welcome}\">Velkommen til Stonetop</a>, deretter <a href=\"{playing}\">Å spille</a> — eller bla i emnene nedenfor.</p>",
-    "stars_html": "Har du nytte av den? <a href=\"{repo}\">Gi den en stjerne på GitHub</a> — da finner andre spillgrupper lettere nettutgaven."
+    "stars_html": "Har du nytte av den? <a href=\"{repo}\">Gi den en stjerne på GitHub</a>, eller legg igjen en lenke der gruppa di snakker om Stonetop — begge deler hjelper neste spillgruppe å finne spillet.",
+    "wordmark": "Stonetop",
+    "edition_sub": "nettutgave",
+    "pitch": "Et bordrollespill i arnefantasy av Jeremy Strandberg. Dere spiller heltene i én liten landsby ved verdens ende — stedet dere forsvarer, er stedet dere bor.",
+    "sub": "Begge regelbøkene, gratis og søkbare: hvert trekk, hver playbook, hvert monster, hver bygd, hver guddom og hvert arkanum.",
+    "search": "Søk i bøkene…",
+    "try": "Prøv",
+    "examples": [
+      "Trosse Faren",
+      "Crinwin",
+      "Årstidene Skifter",
+      "Det Røde Septeret"
+    ],
+    "start": "Start her",
+    "rules": "Slik spiller man",
+    "contents": "Innhold",
+    "major_arcana": "Store arkana",
+    "minor_arcana": "Små arkana",
+    "doors": {
+      "new": [
+        "Ny i Stonetop",
+        "Hva spillet er, hva dere trenger, og hvordan en første spilløkt forløper."
+      ],
+      "playbooks": [
+        "Playbooks",
+        "Ni av landsbyens helter. Hvert ark kan fylles ut, slår terninger og husker."
+      ],
+      "moves": [
+        "Trekk",
+        "Hva man slår, og når: de grunnleggende og spesielle trekkene alle rollefigurer deler."
+      ],
+      "gm": [
+        "Å lede spillet",
+        "SLs agenda, prinsipper og trekk — og verktøyene til forberedelsene."
+      ],
+      "village": [
+        "Landsbyen",
+        "Hjemmet har sin egen playbook: det vokser, lider og forandrer seg sammen med dere."
+      ],
+      "world": [
+        "Verdens Ende",
+        "Steder, folk, guder og de gamle maktene utenfor landsbyen."
+      ],
+      "bestiary": [
+        "Bestiarium",
+        "Hvert monster i begge bøkene, etter hvor det lever og fra A til Å."
+      ],
+      "arcana": [
+        "Arkana",
+        "Atten store og sekstifire små arkana, nummerert som kortene."
+      ]
+    }
   },
   "edition": "Stonetop, nettutgave",
   "book_titles": {

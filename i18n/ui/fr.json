@@ -164,7 +164,58 @@
     "doc_title": "Stonetop, édition web",
     "and": "et",
     "intro_html": "<p><strong>Stonetop</strong> est un jeu de rôle sur table de fantasy du foyer, par Jeremy Strandberg, situé dans un âge du fer qui n'a jamais existé. Vous êtes trois à cinq autour de la table — une personne comme MJ, les autres jouant les héros d'un seul petit village isolé au bout du monde. Vous y avez de la parenté, un métier, des voisins qui vous ont connus enfants, et les dangers que vous affrontez menacent le foyer — entre les aventures, le jeu se tourne donc vers <a href=\"{homefront}\">l'Arrière</a>, où le village a son propre livret et grandit, souffre et change en même temps que les personnages. C'est ce qui distingue ce TTRPG des jeux de rôle de fantasy de donjon : l'endroit que vous défendez est celui où vous vivez.</p><p>En dessous, c'est un jeu Powered by the Apocalypse bâti sur l'ossature de <em>Dungeon World</em> : lancez 2d6 plus une caractéristique — 10+ et ça tourne comme vous voulez, 7-9 et ça vous coûte quelque chose, 6- et le MJ fait une manœuvre. Ce wiki est une édition web gratuite et consultable des deux livres de règles du TTRPG : chaque manœuvre, livret, monstre, danger, bourgade, divinité et arcane du jeu. Si le jeu est nouveau pour vous, commencez par <a href=\"{welcome}\">Bienvenue à Stonetop</a>, puis <a href=\"{playing}\">Jouer la partie</a> — ou parcourez les sujets ci-dessous.</p>",
-    "stars_html": "Elle vous est utile ? <a href=\"{repo}\">Donnez-lui une étoile sur GitHub</a> : cela aide d’autres tables à trouver l’édition web."
+    "stars_html": "Elle vous est utile ? <a href=\"{repo}\">Donnez-lui une étoile sur GitHub</a>, ou glissez un lien là où votre table parle de Stonetop : l’un comme l’autre aide le prochain groupe à trouver le jeu.",
+    "wordmark": "Stonetop",
+    "edition_sub": "édition web",
+    "pitch": "Un jeu de rôle de fantasy du foyer, par Jeremy Strandberg. Vous jouez les héros d'un petit village au bout du monde — le lieu que vous défendez est celui où vous vivez.",
+    "sub": "Les deux livres de règles, gratuits et consultables : chaque manœuvre, livret, monstre, bourgade, divinité et arcane.",
+    "search": "Chercher dans les livres…",
+    "try": "Essayez",
+    "examples": [
+      "Défier le Danger",
+      "Crinwin",
+      "Les Saisons Tournent",
+      "Sceptre rouge"
+    ],
+    "start": "Commencer ici",
+    "rules": "Comment jouer",
+    "contents": "Sommaire",
+    "major_arcana": "Arcanes majeurs",
+    "minor_arcana": "Arcanes mineurs",
+    "doors": {
+      "new": [
+        "Découvrir Stonetop",
+        "Ce qu'est le jeu, ce qu'il vous faut, et comment se passe une première séance."
+      ],
+      "playbooks": [
+        "Livrets",
+        "Neuf héros du village. Chaque feuille se remplit, lance les dés et se souvient de tout."
+      ],
+      "moves": [
+        "Manœuvres",
+        "Ce qu'on lance, et quand : les manœuvres de base et spéciales communes à tous les personnages."
+      ],
+      "gm": [
+        "Mener la partie",
+        "Les objectifs, les principes et les manœuvres du MJ, et les outils de préparation."
+      ],
+      "village": [
+        "Le village",
+        "Le foyer a son propre livret : il grandit, souffre et change avec vous."
+      ],
+      "world": [
+        "Le Bout du Monde",
+        "Lieux, peuples, dieux et anciennes puissances au-delà du village."
+      ],
+      "bestiary": [
+        "Bestiaire",
+        "Tous les monstres des deux livres, selon l'endroit où ils vivent et de A à Z."
+      ],
+      "arcana": [
+        "Arcanes",
+        "Dix-huit arcanes majeurs et soixante-quatre mineurs, numérotés comme les cartes."
+      ]
+    }
   },
   "edition": "Stonetop, édition web",
   "book_titles": {

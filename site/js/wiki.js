@@ -165,42 +165,39 @@
     });
   }
 
-  /* The home page's theme picker, under its introduction. */
+  /* The theme switch: one icon in the sidebar's tools row, beside the
+     campaign, sound and language icons, on every page. It shows the theme
+     in use (moon: dark, book: the printed books' look) and a click moves to
+     the next. Mounted after the rest of the script has run, since the tools
+     row is built further down. */
+  var THEME_ICONS = { "default": "\uD83C\uDF19", book: "\uD83D\uDCD6" };
   function mountThemePicker() {
-    var intro = document.querySelector(".content .index-intro");
-    if (!intro || document.querySelector(".theme-picker")) return;
-    var box = document.createElement("div");
-    box.className = "theme-picker";
-    box.setAttribute("role", "radiogroup");
-    box.setAttribute("aria-label", UI("theme_label"));
-    var label = document.createElement("span");
-    label.className = "theme-picker-label";
-    label.textContent = UI("theme_label");
-    box.appendChild(label);
-    THEMES.forEach(function (t) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "theme-option theme-option-" + t;
-      b.setAttribute("role", "radio");
-      b.setAttribute("data-theme", t);
-      b.textContent = UI("theme_" + t);
-      b.addEventListener("click", function () {
-        setTheme(t, true);
-        sync();
-      });
-      box.appendChild(b);
-    });
+    var host = document.querySelector(".sidebar .sidebar-tools") ||
+      document.querySelector(".sidebar .sidebar-head");
+    if (!host || document.querySelector(".theme-toggle")) return;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "theme-toggle";
+    b.id = "theme-toggle";
     function sync() {
       var cur = currentTheme();
-      box.querySelectorAll(".theme-option").forEach(function (b) {
-        b.setAttribute("aria-checked",
-          b.getAttribute("data-theme") === cur ? "true" : "false");
-      });
+      if (THEMES.indexOf(cur) < 0) cur = "default";
+      var name = UI("theme_label") + ": " + UI("theme_" + cur);
+      b.textContent = THEME_ICONS[cur] || THEME_ICONS["default"];
+      b.title = name;
+      b.setAttribute("aria-label", name);
     }
+    b.addEventListener("click", function () {
+      var at = THEMES.indexOf(currentTheme());
+      setTheme(THEMES[(at + 1) % THEMES.length], true);
+      sync();
+    });
     sync();
-    intro.parentNode.insertBefore(box, intro.nextSibling);
+    var sound = host.querySelector(".sound-toggle");
+    if (sound) host.insertBefore(b, sound);
+    else host.appendChild(b);
   }
-  mountThemePicker();
+  setTimeout(mountThemePicker, 0);
 
   /* The book labels the sidebar already carries, for the search results. */
   function bookLabel(book) {
@@ -1850,8 +1847,10 @@
     btn.id = "sync-toggle";
     btn.setAttribute("aria-expanded", "false");
     btn.innerHTML =
+      '<span class="sync-icon" aria-hidden="true">\uD83D\uDC65</span>' +
       '<span class="sync-dot" aria-hidden="true"></span>' +
       '<span class="sync-label">' + escapeHtml(UI("sync_label")) + "</span>";
+    btn.title = UI("sync_label");
     tools.appendChild(btn);
 
     /* The dice-sound toggle is generated into the sidebar footer, where it sat
@@ -2699,6 +2698,8 @@
   const searchResults = document.getElementById("search-results");
   let searchIndex = null;
   let searchIndexPromise = null;
+  /* The box the results hang under: the sidebar's, or the home page's own. */
+  let searchAnchor = null;
 
   function loadSearchIndex() {
     if (searchIndex) return Promise.resolve(searchIndex);
@@ -2833,7 +2834,7 @@
   function positionSearchResults() {
     var resultsEl = searchResults;
     if (!resultsEl || resultsEl.hidden || !filter) return;
-    var r = filter.getBoundingClientRect();
+    var r = (searchAnchor || filter).getBoundingClientRect();
     var gap = 6;
     var maxW = Math.min(36 * 16, window.innerWidth - 20);
     var width = Math.max(r.width, maxW);
@@ -3110,6 +3111,41 @@
     if (asked) {
       filter.value = asked;
       runSearch(asked);
+    }
+
+    /* The home page's own search box (generator/chrome.py, home_body_html):
+       the same search, its results hung under this box instead of the
+       sidebar's — which on a phone is off screen. */
+    var homeSearch = document.getElementById("home-search");
+    if (homeSearch) {
+      var homeTimer = null;
+      var homeRun = function () {
+        searchAnchor = homeSearch;
+        filter.value = homeSearch.value;
+        runSearch(homeSearch.value.trim());
+      };
+      homeSearch.addEventListener("input", function () {
+        clearTimeout(homeTimer);
+        homeTimer = setTimeout(homeRun, 120);
+      });
+      homeSearch.addEventListener("focus", function () {
+        if (homeSearch.value.trim()) homeRun();
+      });
+      filter.addEventListener("input", function () {
+        searchAnchor = null;
+        homeSearch.value = "";
+      });
+      document.querySelectorAll(".home-try").forEach(function (b) {
+        b.addEventListener("click", function () {
+          homeSearch.value = b.getAttribute("data-q") || "";
+          homeSearch.focus();
+          homeRun();
+        });
+      });
+      if (asked) {
+        homeSearch.value = asked;
+        searchAnchor = homeSearch;
+      }
     }
   }
 

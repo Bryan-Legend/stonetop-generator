@@ -1652,8 +1652,7 @@ HOME_INTRO_HTML = (
     "rulebooks: every move, playbook, monster, danger, steading, deity and "
     "arcanum in the game. If the game is new to you, start with "
     '<a href="{welcome}">Welcome to Stonetop</a>, then '
-    '<a href="{playing}">Playing the Game</a> — or '
-    "browse the topics below.</p>"
+    '<a href="{playing}">Playing the Game</a>.</p>'
 )
 
 
@@ -1728,8 +1727,9 @@ HOME_FALLBACK = {
     ),
     # Last line of the home page: stars are how other tables find the repo.
     "stars_html": (
-        'Find it useful? <a href="{repo}">Give it a star on GitHub</a> — '
-        "it helps other tables find the Web Edition."
+        'Find it useful? <a href="{repo}">Give it a star on GitHub</a>, '
+        "or drop a link wherever your table talks about Stonetop — either "
+        "one helps the next group find the game."
     ),
 }
 
@@ -1896,80 +1896,37 @@ def write_localized_index(
                 books_present.append(key)
         multi_book = len(books_present) > 1
 
-        sections: list[str] = []
-        for book, label in books_present:
-            cards = []
-            for art in articles:
-                if (
-                    art.get("book") != book
-                    or art.get("kind") == "arcana"
-                    or art.get("hub_slug")
-                ):
-                    continue
-                slug = art["slug"]
-                page = locale["pages"].get(slug) or {}
-                title = titles.get(slug) or art["title"]
-                excerpt = page.get("description") or strip_page_refs(
-                    (previews.get(slug, {}) or {}).get("excerpt") or ""
-                )
-                if art.get("kind") == "arcana-hub":
-                    # A generated index: its words are the language's own
-                    # (ui → arcana_hub), the same as on the page itself.
-                    words = arcana_hub_strings(art, ui)
-                    title, excerpt = words["title"], words["lede"]
-                elif art.get("kind") == "bestiary":
-                    count = re.search(r"\d+", excerpt or "")
-                    words = bestiary_strings(ui, int(count.group()) if count else 0)
-                    title, excerpt = words["title"], words["excerpt"]
-                href = f"{slug}.html" if slug in translated else f"../{slug}.html"
-                cards.append(
-                    f'<a class="index-card" href="{html.escape(href)}">'
-                    f'<p class="card-title">{html.escape(title)}</p>'
-                    f'<p class="card-excerpt">{html.escape(excerpt)}</p></a>'
-                )
-            if not cards:
-                continue
-            # The English index heads each book with its full title
-            # ("Book II — The Wider World"), not the short sidebar label.
-            heading = book_titles.get(book) or label
-            if not multi_book:
-                heading = ui.get("nav_label") or home["topics"]
-            sections.append(
-                f"<h2>{html.escape(heading)}</h2>"
-                f'<div class="index-grid">{"".join(cards)}</div>'
-            )
+        def here(slug: str) -> str:
+            return f"{slug}.html" if slug in translated else f"../{slug}.html"
 
-        labels = [
-            f"<strong>{html.escape(book_titles.get(b) or lab)}</strong>"
-            for b, lab in books_present
-        ]
-        lede_books = join_book_labels(labels, home.get("and") or "and")
-        hero = (
-            '<div class="index-hero">'
-            f'<p class="lede">{home["lede_html"].format(books=lede_books)}</p>'
-            f'<p class="index-vtt">{home["remembers_html"]}</p>'
-            f'<p class="index-note">'
-            f'{home["defects_html"].format(issues=html.escape(ISSUES_URL))}</p>'
-            f'<p class="index-license">'
-            f'{home["license_html"].format(license=html.escape(LICENSE_URL))}'
-            "</p>"
-            f'<p class="index-stars">'
-            f'{home["stars_html"].format(repo=html.escape(GITHUB_PROJECT_URL))}'
-            "</p></div>"
-        )
-        intro = home_intro_html(
-            home["intro_html"],
-            lambda slug: (
-                f"{slug}.html" if slug in translated else f"../{slug}.html"
-            ),
-            (ui.get("sheet") or {}).get("dice_title") or DICE_TITLE,
-        )
+        by_slug = {a["slug"]: a for a in articles}
+
+        def name(slug: str) -> str:
+            # As the sidebar names it: the page's own short label in this
+            # language, the generated indexes' own words, else the English.
+            art = by_slug[slug]
+            if art.get("kind") == "arcana-hub":
+                return arcana_hub_strings(art, ui)["title"]
+            if art.get("kind") == "bestiary":
+                return bestiary_strings(ui)["title"]
+            page = locale["pages"].get(slug) or {}
+            return page.get("nav_label") or titles.get(slug) or nav_label(art)
+
         title = ui.get("edition") or home["title"]
-        body = (
-            f'<h1 class="page-title">{html.escape(title)}</h1>'
-            f'<div class="index-intro">{intro}</div>'
-            + "".join(sections)
-            + hero
+        body = home_body_html(
+            articles,
+            words=ui.get("home") or {},
+            href=here,
+            label=name,
+            book_heading=lambda book, lab: (
+                (book_titles.get(book) or lab)
+                if multi_book
+                else (ui.get("nav_label") or home["topics"])
+            ),
+            prefix="../",
+            stars_html=home["stars_html"].format(
+                repo=html.escape(GITHUB_PROJECT_URL)
+            ),
         )
         html_out = page_shell(
             title,
@@ -1977,6 +1934,7 @@ def write_localized_index(
             body,
             articles,
             rel_prefix="../",
+            content_class="content home",
             description=strip_page_refs(home["lede_html"]).replace(
                 "{books}", ""
             ),
@@ -2557,6 +2515,258 @@ def ensure_wiki_chrome(out: Path) -> None:
         )
     print("  wiki chrome: css/, js/wiki.js, images/icons/ (in place)")
 
+# ---------------------------------------------------------------------------
+# The home page's hero and doorways (English; 2026-12-12).
+#
+# The page opens on the wordmark, one sentence of pitch, the search box and
+# three ways in, over a public-domain painting (Church's Heart of the Andes,
+# the Met, 1859: site/images/art/). Under it, eight doorways by what a reader
+# came for, each with a few links of its own; the full contents follow as
+# plain lists, since the sidebar already carries every page.
+# ---------------------------------------------------------------------------
+# The page's own words, English. A language overrides any of them in
+# ``i18n/ui/<code>.json`` → ``home`` (same keys); ``examples`` must be names
+# as that language's pages print them, or the chips find nothing.
+HOME_HERO = {
+    "wordmark": "Stonetop",
+    "edition_sub": "Web Edition",
+    "pitch": (
+        "A hearth fantasy roleplaying game by Jeremy Strandberg. You play "
+        "the heroes of one small village at the world's end — the place "
+        "you defend is the place you live."
+    ),
+    "sub": (
+        "Both rulebooks, free and searchable: every move, playbook, "
+        "monster, steading, deity and arcanum."
+    ),
+    "search": "Search the books…",
+    "try": "Try",
+    "examples": ["Defy Danger", "Crinwin", "Seasons Change", "Red Scepter"],
+    "start": "Start here",
+    "rules": "How to play",
+    "contents": "Contents",
+    "major_arcana": "Major Arcana",
+    "minor_arcana": "Minor Arcana",
+    "doors": {
+        "new": ["New to Stonetop",
+                "What the game is, what you need, and how a first session goes."],
+        "playbooks": ["Playbooks",
+                      "Nine heroes of the village. Each sheet fills in, rolls and remembers."],
+        "moves": ["Moves",
+                  "What you roll, and when: the basic and special moves every character shares."],
+        "gm": ["Running the Game",
+               "The GM's agenda, principles and moves, and the tools for prep."],
+        "village": ["The Village",
+                    "Home has a playbook of its own: it grows, suffers and changes with you."],
+        "world": ["The World's End",
+                  "Places, peoples, gods and the old powers beyond the village."],
+        "bestiary": ["Bestiary",
+                     "Every stat block in both books, by where it lives and from A to Z."],
+        "arcana": ["Arcana",
+                   "Eighteen major and sixty-four minor arcana, numbered as the cards are."],
+    },
+}
+# The painting's credit is the same in every language.
+HOME_ART_CREDIT = (
+    "Frederic Edwin Church, <em>Heart of the Andes</em>, 1859 · The Met"
+)
+
+CLASS_SLUGS = (
+    "the-blessed", "the-fox", "the-heavy", "the-judge", "the-lightbearer",
+    "the-marshal", "the-ranger", "the-seeker", "the-would-be-hero",
+)
+
+# (page, block) of the creatures on the Bestiary's door.
+HOME_BEASTS = (
+    ("crinwin", "crinwin"),
+    ("the-pale-hunter", "the-pale-hunter"),
+    ("the-great-wood", "hagr"),
+    ("the-great-wood", "cave-bear"),
+    ("ferriers-fen", "fen-troll"),
+    ("barrow-builders", "barrow-wight"),
+    ("the-great-wood", "feathered-drake"),
+)
+
+# key (→ HOME_HERO["doors"]), icon (images/icons/<name>.svg) or a token row,
+# page, links under the blurb: a slug, or (slug, key of the label's words).
+HOME_DOORS = (
+    ("new", "spring", "welcome-to-stonetop",
+     ("getting-started", "playing-the-game", "first-adventure")),
+    ("playbooks", "@classes", "playbooks-inserts",
+     ("inserts", "inventory", "followers")),
+    ("moves", "hunter", "player-moves",
+     ("harm-healing", "expeditions", "homefront")),
+    ("gm", "threat", "running-the-game",
+     ("threats", "dangers", "discoveries", "sites", "npcs-followers")),
+    ("village", "institution", "the-village-of-stonetop",
+     ("steading-playbook", "homefront")),
+    ("world", "site", "welcome-to-the-worlds-end",
+     ("maps", "marshedge", "gordins-delve", "barrier-pass", "gods-and-religion")),
+    ("bestiary", "@beasts", "bestiary",
+     ("the-makers", "the-things-below", "fae", "spirits-of-the-wild",
+      "primordial-powers")),
+    ("arcana", "arcana", "appendix-d-major-arcana",
+     (("appendix-d-major-arcana", "major_arcana"),
+      ("appendix-c-minor-arcana", "minor_arcana"))),
+)
+
+
+def home_body_html(
+    articles: list[dict],
+    *,
+    words: dict | None = None,
+    href=None,
+    label=None,
+    book_heading=None,
+    prefix: str = "",
+    stars_html: str = "",
+) -> str:
+    """The home page's article, in any language: hero, doorways, contents.
+
+    ``words`` overrides ``HOME_HERO`` (a language's ``home`` strings);
+    ``href`` takes a slug to its path from this page, ``label`` to its name
+    in this language, ``book_heading`` a (book, English label) to the
+    heading its list stands under; ``prefix`` leads back to the wiki root
+    (the images), ``stars_html`` is the page's closing line.
+    """
+    from .tokens import choices, out_name
+
+    esc = html.escape
+    H = {**HOME_HERO, **(words or {})}
+    H["doors"] = {**HOME_HERO["doors"], **((words or {}).get("doors") or {})}
+    by_slug = {a["slug"]: a for a in articles}
+    href = href or (lambda slug: f"{slug}.html")
+    label = label or (lambda slug: nav_label(by_slug[slug]))
+    book_heading = book_heading or (lambda book, lab: lab)
+
+    def link(slug: str, text: str | None = None) -> str:
+        if slug not in by_slug:
+            return ""
+        return (
+            f'<a class="wiki-link" href="{esc(href(slug))}" '
+            f'data-slug="{esc(slug)}">{esc(text or label(slug))}</a>'
+        )
+
+    picked = choices()
+
+    def token(key: str, slug: str, frag: str, name: str) -> str:
+        toks = picked.get(key)
+        if not toks:
+            return ""
+        to = href(slug) + (f"#{frag}" if frag else "")
+        frag_attr = f' data-fragment="{esc(frag)}"' if frag else ""
+        return (
+            f'<a class="wiki-link door-token" href="{esc(to)}" '
+            f'data-slug="{esc(slug)}"{frag_attr} aria-label="{esc(name)}">'
+            f'<img src="{prefix}images/tokens/{esc(out_name(toks[0]))}" alt="" '
+            f'width="64" height="64" loading="lazy"></a>'
+        )
+
+    def figure(icon: str) -> str:
+        if icon == "@classes":
+            row = [
+                token(f"{s}#class", s, "", label(s))
+                for s in CLASS_SLUGS
+                if s in by_slug
+            ]
+            return f'<div class="door-tokens">{"".join(row)}</div>'
+        if icon == "@beasts":
+            row = [
+                token(f"{s}#{b}", s, b, b.replace("-", " ").title())
+                for s, b in HOME_BEASTS
+                if s in by_slug
+            ]
+            return f'<div class="door-tokens">{"".join(row)}</div>'
+        return (
+            f'<img class="book-icon door-icon" '
+            f'src="{prefix}images/icons/{esc(icon)}.svg" '
+            'alt="" width="42" height="42">'
+        )
+
+    doors = []
+    for key, icon, slug, more in HOME_DOORS:
+        if slug not in by_slug:
+            continue
+        title, blurb = H["doors"][key]
+        links = [
+            l
+            for l in (
+                link(m[0], H[m[1]]) if isinstance(m, tuple) else link(m)
+                for m in more
+            )
+            if l
+        ]
+        more_html = (
+            f'<p class="door-more">{" · ".join(links)}</p>' if links else ""
+        )
+        doors.append(
+            f'<div class="home-door door-{key}">'
+            f"{figure(icon)}"
+            f'<h2 class="door-title"><a href="{esc(href(slug))}">{esc(title)}</a></h2>'
+            f'<p class="door-blurb">{esc(blurb)}</p>'
+            f"{more_html}</div>"
+        )
+
+    chips = "".join(
+        f'<button type="button" class="home-try" data-q="{esc(q)}">{esc(q)}</button>'
+        for q in H["examples"]
+    )
+    hero = (
+        '<section class="home-hero">'
+        '<div class="home-hero-text">'
+        f'<h1 class="page-title home-wordmark">{esc(H["wordmark"])} '
+        f'<span class="home-edition">{esc(H["edition_sub"])}</span></h1>'
+        f'<p class="home-pitch">{esc(H["pitch"])}</p>'
+        f'<p class="home-sub">{esc(H["sub"])}</p>'
+        '<div class="home-search">'
+        f'<input type="search" id="home-search" placeholder="{esc(H["search"])}" '
+        f'autocomplete="off" aria-label="{esc(H["search"])}">'
+        f'<p class="home-tries"><span>{esc(H["try"])}</span>{chips}</p>'
+        "</div>"
+        '<p class="home-cta">'
+        f'<a class="home-btn primary" href="{esc(href("welcome-to-stonetop"))}">{esc(H["start"])}</a>'
+        f'<a class="home-btn" href="{esc(href("playing-the-game"))}">{esc(H["rules"])}</a>'
+        "</p></div>"
+        f'<p class="home-art-credit">{HOME_ART_CREDIT}</p>'
+        "</section>"
+    )
+
+    # Contents: every page but the arcana cards and the hubs' children, as
+    # plain lists under each book.
+    books: list[tuple] = []
+    for art in articles:
+        key = (
+            art.get("book"),
+            art.get("book_title") or art.get("book_label") or art.get("book") or "",
+        )
+        if key not in books:
+            books.append(key)
+    lists = []
+    for book, lab in books:
+        items = [
+            f"<li>{link(a['slug'])}</li>"
+            for a in articles
+            if a.get("book") == book
+            and a.get("kind") != "arcana"
+            and not a.get("hub_slug")
+        ]
+        if items:
+            lists.append(
+                f'<section class="home-book"><h3>{esc(book_heading(book, lab))}</h3>'
+                f'<ul class="home-toc">{"".join(items)}</ul></section>'
+            )
+    contents = (
+        f'<h2 class="home-h" id="contents">{esc(H["contents"])}</h2>'
+        f'<div class="home-contents">{"".join(lists)}</div>'
+    )
+    return (
+        hero
+        + f'<div class="index-grid home-doors">{"".join(doors)}</div>'
+        + contents
+        + f'<p class="home-stars">{stars_html}</p>'
+    )
+
+
 def write_index_custom(
     articles: list[dict],
     previews: dict,
@@ -2580,43 +2790,12 @@ def write_index_custom(
         )
         if key not in books_present:
             books_present.append(key)
-    multi_book = len(books_present) > 1
-
-    sections: list[str] = []
-    for book, label in books_present:
-        cards = []
-        for art in articles:
-            if (
-                art.get("book") != book
-                or art.get("kind") == "arcana"
-                or art.get("hub_slug")
-            ):
-                continue
-            pv = previews.get(art["slug"], {})
-            excerpt = strip_page_refs(pv.get("excerpt") or "")
-            href = f'{art["slug"]}.html'
-            cards.append(
-                f'<a class="index-card" href="{html.escape(href)}">'
-                f'<p class="card-title">{html.escape(art["title"])}</p>'
-                f'<p class="card-excerpt">{html.escape(excerpt)}</p></a>'
-            )
-        if not cards:
-            continue
-        heading = html.escape(label) if multi_book else "Topics"
-        sections.append(
-            f"<h2>{heading}</h2>\n"
-            f'<div class="index-grid">{"".join(cards)}</div>'
-        )
-    cards_html = "\n".join(sections)
-
-    labels = [
-        f"<strong>{html.escape(label)}</strong>"
-        for _b, label in books_present
-    ]
-    lede_books = join_book_labels(labels, HOME_FALLBACK["and"])
-    issues_url = html.escape(ISSUES_URL)
-    license_url = html.escape(LICENSE_URL)
-    intro_html = home_intro_html(HOME_INTRO_HTML, lambda slug: f"{slug}.html")
+    home_html = home_body_html(
+        articles,
+        stars_html=HOME_FALLBACK["stars_html"].format(
+            repo=html.escape(GITHUB_PROJECT_URL)
+        ),
+    )
     home_meta = social_meta_html(
         "Stonetop",
         "Stonetop is a hearth fantasy tabletop RPG by Jeremy Strandberg. A "
@@ -2676,16 +2855,7 @@ def write_index_custom(
     </aside>
     <div class="main-wrap">
       <div class="content-scroll" id="main">
-        <main class="content"><h1 class="page-title">{html.escape(EDITION_NAME)}</h1>
-        <div class="index-intro">{intro_html}</div>
-        {cards_html}
-        <div class="index-hero">
-          <p class="lede">{HOME_FALLBACK["lede_html"].format(books=lede_books)}</p>
-          <p class="index-vtt">{HOME_FALLBACK["remembers_html"]}</p>
-          <p class="index-note">{HOME_FALLBACK["defects_html"].format(issues=issues_url)}</p>
-          <p class="index-license">{HOME_FALLBACK["license_html"].format(license=license_url)}</p>
-          <p class="index-stars">{HOME_FALLBACK["stars_html"].format(repo=html.escape(GITHUB_PROJECT_URL))}</p>
-        </div>
+        <main class="content home">{home_html}
         </main>
       </div>
     </div>

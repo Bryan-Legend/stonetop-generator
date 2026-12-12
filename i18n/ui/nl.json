@@ -164,7 +164,58 @@
     "doc_title": "Stonetop-webeditie",
     "and": "en",
     "intro_html": "<p><strong>Stonetop</strong> is een tafelrollenspel van haardfantasie door Jeremy Strandberg, gesitueerd in een ijzertijd die nooit heeft bestaan. Jullie gaan met z'n drieën tot vijven zitten — één als SL, de rest speelt de helden van één klein, afgelegen dorp aan het einde van de wereld. Je hebt er verwanten, een ambacht, buren die je als kind kenden, en de gevaren die je treft bedreigen thuis — dus tussen avonturen keert het spel zich naar het <a href=\"{homefront}\">thuisfront</a>, waar het dorp een eigen playbook heeft en groeit, lijdt en verandert naast de personages. Dat onderscheidt deze TTRPG van kerkerfantasie-rollenspellen: de plek die je verdedigt is de plek waar je woont.</p><p>Eronder is het een Powered by the Apocalypse-spel gebouwd op het geraamte van <em>Dungeon World</em>: gooi 2d6 plus een waarde — 10+ en het gaat jouw kant op, 7-9 en het kost je iets, 6- en de SL doet een zet. Deze wiki is een gratis, doorzoekbare webeditie van de twee regelboeken van de TTRPG: elke zet, elk playbook, elk monster, elk gevaar, elke nederzetting, elke godheid en elk arcanum in het spel. Als het spel nieuw voor je is, begin bij <a href=\"{welcome}\">Welkom in Stonetop</a>, dan <a href=\"{playing}\">Het spel spelen</a> — of blader door de onderwerpen hieronder.</p>",
-    "stars_html": "Heb je er iets aan? <a href=\"{repo}\">Geef hem een ster op GitHub</a> — zo vinden andere spelgroepen de webeditie ook."
+    "stars_html": "Heb je er iets aan? <a href=\"{repo}\">Geef hem een ster op GitHub</a>, of zet een link op de plek waar jouw groep over Stonetop praat — allebei helpen ze de volgende groep het spel te vinden.",
+    "wordmark": "Stonetop",
+    "edition_sub": "webeditie",
+    "pitch": "Een tafelrollenspel van haardfantasie door Jeremy Strandberg. Jullie spelen de helden van één klein dorp aan het einde van de wereld — de plek die je verdedigt, is de plek waar je woont.",
+    "sub": "Beide regelboeken, gratis en doorzoekbaar: elke zet, elk playbook, elk monster, elke nederzetting, elke godheid en elk arcanum.",
+    "search": "Zoek in de boeken…",
+    "try": "Probeer",
+    "examples": [
+      "Gevaar Trotseren",
+      "Crinwin",
+      "Seizoenswisseling",
+      "De Rode Scepter"
+    ],
+    "start": "Begin hier",
+    "rules": "Zo speel je",
+    "contents": "Inhoud",
+    "major_arcana": "Grote arcana",
+    "minor_arcana": "Kleine arcana",
+    "doors": {
+      "new": [
+        "Nieuw in Stonetop",
+        "Wat het spel is, wat je nodig hebt en hoe een eerste sessie verloopt."
+      ],
+      "playbooks": [
+        "Playbooks",
+        "Negen helden van het dorp. Elk vel kun je invullen, het dobbelt en het onthoudt."
+      ],
+      "moves": [
+        "Zetten",
+        "Wat je gooit, en wanneer: de basis- en speciale zetten die elk personage deelt."
+      ],
+      "gm": [
+        "Het spel leiden",
+        "De agenda, principes en zetten van de SL, en het gereedschap voor de voorbereiding."
+      ],
+      "village": [
+        "Het dorp",
+        "Thuis heeft een eigen playbook: het groeit, lijdt en verandert met jullie mee."
+      ],
+      "world": [
+        "Het Einde van de Wereld",
+        "Plaatsen, volken, goden en de oude machten buiten het dorp."
+      ],
+      "bestiary": [
+        "Bestiarium",
+        "Elk monster uit beide boeken, naar waar het leeft en van A tot Z."
+      ],
+      "arcana": [
+        "Arcana",
+        "Achttien grote en vierenzestig kleine arcana, genummerd zoals de kaarten."
+      ]
+    }
   },
   "edition": "Stonetop-webeditie",
   "book_titles": {

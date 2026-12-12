@@ -164,7 +164,58 @@
     "doc_title": "Stonetop, webes kiadás",
     "and": "és",
     "intro_html": "<p>A <strong>Stonetop</strong> Jeremy Strandberg asztali szerepjátéka, otthoni fantasy, egy sosemvolt vaskorban. Hárman-öten ültök le — egy KM, a többiek egy etlen kis, elzárt falu hőseit játsszák a világ végén. Ott van rokonotok, mesterségetek, szomszédaitok, akik gyerekként ismertek, és a veszélyek, amelyekkel szembenéztek, az otthont fenyegetik — kalandok között a játék ezért a <a href=\"{homefront}\">hátország</a> felé fordul, ahol a falunak saját karakterfüzete van, és a szereplőkkel együtt nő, szenved és változik. Ez választja el ezt a TTRPG-t a kazamata-fantasy szerepjátékoktól: a hely, amit védtek, az a hely, ahol éltek.</p><p>Alatta Powered by the Apocalypse játék, a <em>Dungeon World</em> csontjaira építve: dobj 2d6-ot plusz egy tulajdonságot — 10+ és a tiétek az út, 7-9 és kerül valamibe, 6- és a KM húz. Ez a wiki a TTRPG két szabálykönyvének ingyenes, kereshető webes kiadása: minden húzás, karakterfüzet, szörny, veszély, település, istenség és arkánum a játékban. Ha új neked a játék, kezdd itt: <a href=\"{welcome}\">Üdvözöl a Stonetop</a>, aztán <a href=\"{playing}\">A játék menete</a> — vagy nézd át a témákat lent.</p>",
-    "stars_html": "Hasznosnak találod? <a href=\"{repo}\">Adj neki egy csillagot a GitHubon</a> — így más asztaltársaságok is rátalálnak a webes kiadásra."
+    "stars_html": "Hasznosnak találod? <a href=\"{repo}\">Adj neki egy csillagot a GitHubon</a>, vagy linkeld be ott, ahol a társaságod a Stonetopról beszélget — mindkettő segít, hogy a következő csapat is rátaláljon a játékra.",
+    "wordmark": "Stonetop",
+    "edition_sub": "webes kiadás",
+    "pitch": "Jeremy Strandberg asztali szerepjátéka, otthoni fantasy. Egy kis falu hőseit játsszátok a világ végén — a hely, amelyet védtek, az a hely, ahol éltek.",
+    "sub": "Mindkét szabálykönyv, ingyen és kereshetően: minden húzás, karakterfüzet, szörny, település, istenség és arkánum.",
+    "search": "Keresés a könyvekben…",
+    "try": "Próbáld ki",
+    "examples": [
+      "Dacolj a Veszéllyel",
+      "Crinwin",
+      "Évszakváltás",
+      "A Vörös Jogar"
+    ],
+    "start": "Kezdd itt",
+    "rules": "Így kell játszani",
+    "contents": "Tartalom",
+    "major_arcana": "Nagy arkánumok",
+    "minor_arcana": "Kis arkánumok",
+    "doors": {
+      "new": [
+        "Új vagy Stonetopban?",
+        "Mi ez a játék, mi kell hozzá, és hogyan zajlik egy első alkalom."
+      ],
+      "playbooks": [
+        "Karakterfüzetek",
+        "A falu kilenc hőse. Minden lap kitölthető, dob és emlékszik."
+      ],
+      "moves": [
+        "Húzások",
+        "Mit dobsz és mikor: az alap- és különleges húzások, amelyek minden karakternél közösek."
+      ],
+      "gm": [
+        "A játék vezetése",
+        "A KM céljai, elvei és húzásai, meg az előkészület eszközei."
+      ],
+      "village": [
+        "A falu",
+        "Az otthonnak saját füzete van: veletek együtt nő, szenved és változik."
+      ],
+      "world": [
+        "A Világ Vége",
+        "Helyek, népek, istenek és a régi hatalmak a falun túl."
+      ],
+      "bestiary": [
+        "Bestiárium",
+        "Mindkét könyv minden szörnye, élőhely szerint és A-tól Z-ig."
+      ],
+      "arcana": [
+        "Arkánumok",
+        "Tizennyolc nagy és hatvannégy kis arkánum, a kártyák számozása szerint."
+      ]
+    }
   },
   "edition": "Stonetop, webes kiadás",
   "book_titles": {

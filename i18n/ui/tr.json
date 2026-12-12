@@ -164,7 +164,58 @@
     "doc_title": "Stonetop web sürümü",
     "and": "ve",
     "intro_html": "<p><strong>Stonetop</strong>, Jeremy Strandberg'in ocak başı fantezisi türünde bir masaüstü rol yapma oyunu; hiç var olmamış bir demir çağında geçer. Üç ila beş kişi oturursunuz — biri GM, geri kalanlar dünyanın sonundaki tek bir küçük, yalıtık köyün kahramanlarını oynar. Orada akrabanız, bir zanaatınız, sizi çocukken tanıyan komşularınız vardır ve karşılaştığınız tehlikeler yurdu tehdit eder — bu yüzden maceralar arasında oyun <a href=\"{homefront}\">yurt cephesine</a> döner; köyün kendi kitapçığı vardır ve karakterlerle birlikte büyür, acı çeker, değişir. Bu TTRPG'yi zindan fantezisi RPG'lerinden ayıran budur: savunduğunuz yer, yaşadığınız yerdir.</p><p>Altında, <em>Dungeon World</em>'ün iskeleti üzerine kurulu bir Powered by the Apocalypse oyunudur: 2d6 artı bir nitelik at — 10+ ise sizin istediğiniz gibi gider, 7-9 ise size bir şey mal olur, 6- ise GM bir hamle yapar. Bu wiki, TTRPG'nin iki kural kitabının ücretsiz, aranabilir web sürümüdür: oyundaki her hamle, kitapçık, canavar, tehlike, yerleşke, tanrı ve arkanum. Oyun size yeniyse <a href=\"{welcome}\">Stonetop'a hoş geldiniz</a> ile başlayın, sonra <a href=\"{playing}\">Oyunu oynamak</a> — ya da aşağıdaki konulara göz atın.</p>",
-    "stars_html": "İşine yaradı mı? <a href=\"{repo}\">GitHub’da bir yıldız ver</a>; böylece başka masalar da web sürümünü bulabilir."
+    "stars_html": "İşine yaradı mı? <a href=\"{repo}\">GitHub’da bir yıldız ver</a> ya da masanın Stonetop'u konuştuğu yere bir bağlantı bırak; ikisi de bir sonraki grubun oyunu bulmasına yardım eder.",
+    "wordmark": "Stonetop",
+    "edition_sub": "web sürümü",
+    "pitch": "Jeremy Strandberg'in ocak başı fantezisi türünde masaüstü rol yapma oyunu. Dünyanın sonundaki küçük bir köyün kahramanlarını oynarsınız — savunduğunuz yer, yaşadığınız yerdir.",
+    "sub": "İki kural kitabı da ücretsiz ve aranabilir: her hamle, kitapçık, canavar, yerleşke, tanrı ve arkanum.",
+    "search": "Kitaplarda ara…",
+    "try": "Deneyin",
+    "examples": [
+      "Tehlikeye Meydan Oku",
+      "Crinwin",
+      "Mevsimler Döner",
+      "Kızıl Asa"
+    ],
+    "start": "Buradan başlayın",
+    "rules": "Nasıl oynanır",
+    "contents": "İçindekiler",
+    "major_arcana": "Büyük arkanalar",
+    "minor_arcana": "Küçük arkanalar",
+    "doors": {
+      "new": [
+        "Stonetop'ta yeni misiniz?",
+        "Oyun nedir, neye ihtiyacınız var ve ilk oturum nasıl geçer."
+      ],
+      "playbooks": [
+        "Kitapçıklar",
+        "Köyün dokuz kahramanı. Her sayfa doldurulur, zar atar ve yazdıklarınızı hatırlar."
+      ],
+      "moves": [
+        "Hamleler",
+        "Neyi ne zaman atarsınız: bütün karakterlerin paylaştığı temel ve özel hamleler."
+      ],
+      "gm": [
+        "Oyunu Yönetmek",
+        "GM'in gündemi, ilkeleri ve hamleleri ile hazırlık araçları."
+      ],
+      "village": [
+        "Köy",
+        "Yuvanın kendi kitapçığı vardır: sizinle birlikte büyür, acı çeker ve değişir."
+      ],
+      "world": [
+        "Dünyanın Sonu",
+        "Köyün ötesindeki yerler, halklar, tanrılar ve eski güçler."
+      ],
+      "bestiary": [
+        "Canavar Kitabı",
+        "İki kitaptaki her canavar, yaşadığı yere göre ve A'dan Z'ye."
+      ],
+      "arcana": [
+        "Arkanalar",
+        "On sekiz büyük ve altmış dört küçük arkana, kartlardaki gibi numaralı."
+      ]
+    }
   },
   "edition": "Stonetop web sürümü",
   "book_titles": {
