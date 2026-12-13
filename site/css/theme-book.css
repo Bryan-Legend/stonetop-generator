@@ -276,6 +276,12 @@ main.content > h1.page-title:first-child { font-size: 1.6875rem; }   /* 27px */
 /* The taller line would spread a head's own margins; take the difference
    back so the page keeps its rhythm. */
 .content h1, .content h2, .content h3 { margin-top: .45rem; margin-bottom: .3rem; }
+/* …but a section head keeps the dark theme's air above it, over its top
+   rule, and a clear step down to the text (playbook stat blocks, sheets and
+   cards set their own heads and are left as they were). */
+.content h2 { margin-top: 1.6rem; margin-bottom: .55rem; }
+.content h3 { margin-top: 1rem; margin-bottom: .35rem; }
+.content > h2:first-child, .content > h3:first-child, .pb-stats > h2, .follower-sheet > h2 { margin-top: 0; }
 .content .home-door h2.door-title { margin: 0 0 .15rem; }
 /* Caslon at this size wants more air between its lines than the dark
    theme's sans: body and blocks alike. */
