@@ -13,4 +13,4 @@ H3	Thunderous Bellow
 P	When you <b><i>channel the storm primeval and utter</i></b> <b><i>a thunderous bellow</i></b>, take 1d6 damage (ignores armor) and roll +CON: <b>on a 10+</b>, everyone nearby (except you) must choose 2; <b>on a 7-9</b>, everyone nearby (except you) must choose 1.
 B	Drop what they're carrying and cover their ears
 B	Be deafened and disoriented for a few moments
-B	Stagger a few steps away from you 6
+B	Stagger a few steps away from you

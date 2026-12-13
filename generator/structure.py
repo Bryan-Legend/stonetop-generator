@@ -2644,6 +2644,26 @@ def _join_wrapped_stat_heads(lines: list[str]) -> list[str]:
     return out
 
 
+_CLASS_PLAYBOOKS = frozenset((
+    "the-blessed", "the-fox", "the-heavy", "the-judge", "the-lightbearer",
+    "the-marshal", "the-ranger", "the-seeker", "the-would-be-hero",
+))
+_PICKS_LEAD_RE = re.compile(r"\b1 on each line\b", re.I)
+
+
+def _picks_row(kept: list[str]) -> bool:
+    """True when the boxes ending ``kept`` stand under a "Choose 1 on each
+    line" paragraph — rows the reader picks one from, set along the line."""
+    k = len(kept) - 1
+    while k >= 0 and (kept[k].startswith(M_C) or kept[k] == M_CR):
+        # …or are the words a move offers, printed as a grid inside its card
+        # (the Would-Be Hero's Destined).
+        if kept[k].startswith(M_C) and _is_named_move(kept[k]):
+            return True
+        k -= 1
+    return k >= 0 and bool(_PICKS_LEAD_RE.search(_defmt(strip_markers(kept[k]))))
+
+
 def structure_html(
     lines: list[str],
     article_title: str,
@@ -2682,6 +2702,11 @@ def structure_html(
                 continue
             if kept:
                 para_ends.add(len(kept) - 1)
+            continue
+        if ln == M_CR and current_slug in _CLASS_PLAYBOOKS and not _picks_row(kept):
+            # A class playbook's row break counts only under "Choose 1 on
+            # each line" (Appearance): elsewhere the boxes are one list
+            # (the Destined's words, a sacred pouch's contents).
             continue
         kept.append(ln)
     lines = kept
@@ -3340,14 +3365,25 @@ def structure_html(
                     ):
                         if _is_named_move(lines[i]):
                             break
+                        if lines[i] == M_CR:
+                            i += 1  # a grid's first row follows
+                            continue
                         if lines[i].startswith(_CHECK_MARKS):
                             flush_seg()
                             opts: list[str] = []
-                            while (
-                                i < n
-                                and lines[i].startswith(_CHECK_MARKS)
-                                and not _is_named_move(lines[i])
+                            rows: list[list[str]] = [opts]  # a grid's printed rows
+                            while i < n and (
+                                lines[i] == M_CR
+                                or (
+                                    lines[i].startswith(_CHECK_MARKS)
+                                    and not _is_named_move(lines[i])
+                                )
                             ):
+                                if lines[i] == M_CR:
+                                    opts = []
+                                    rows.append(opts)
+                                    i += 1
+                                    continue
                                 n_opts += 1
                                 oid = html.escape(f"mv-{hid}-pick-{n_opts}")
                                 otext = lines[i].split(" ", 1)[1].strip()
@@ -3359,11 +3395,15 @@ def structure_html(
                                     "</label></li>"
                                 )
                                 i += 1
-                            body_parts.append(
-                                '<ul class="check-list sheet-checks">'
-                                + "".join(opts)
-                                + "</ul>"
-                            )
+                            # (a grid's words run along the line, a row a list)
+                            grid = " fs-picks" if len(rows) > 1 else ""
+                            for row in rows:
+                                if row:
+                                    body_parts.append(
+                                        f'<ul class="check-list sheet-checks{grid}">'
+                                        + "".join(row)
+                                        + "</ul>"
+                                    )
                             continue
                         seg.append(lines[i])
                         i += 1
@@ -3412,8 +3452,16 @@ def structure_html(
                 # indent (a move that hangs under another) and a printed tick
                 # (a move you start with).
                 sheet_items: list[dict] = []
-                while i < n and lines[i].startswith((M_C, M_C2, M_CX, M_CX2)):
+                row_breaks: list[int] = []  # item counts at which a printed row ends
+                while i < n and (
+                    lines[i].startswith((M_C, M_C2, M_CX, M_CX2))
+                    or (lines[i] == M_CR and i + 1 < n and lines[i + 1].startswith(M_C))
+                ):
                     cur = lines[i]
+                    if cur == M_CR:
+                        row_breaks.append(len(sheet_items))
+                        i += 1
+                        continue
                     for marker, sub, fixed in (
                         (M_CX2, True, True),
                         (M_CX, False, True),
@@ -3447,6 +3495,21 @@ def structure_html(
                             next_check_id(current_slug or "chk"),
                         )
                     )
+                elif row_breaks:
+                    # One list a printed row, its boxes along the line; the
+                    # ids run on, so they are what they were as one list.
+                    lid = next_check_id(current_slug or "chk")
+                    texts = [it["text"] for it in sheet_items]
+                    for a, b in zip([0] + row_breaks, row_breaks + [len(texts)]):
+                        out.append(
+                            render_check_list(
+                                texts[a:b],
+                                lambda t: render_rich_text(t, link),
+                                lid,
+                                start=a,
+                                cls="check-list fs-picks",
+                            )
+                        )
                 else:
                     out.append(
                         render_check_list(

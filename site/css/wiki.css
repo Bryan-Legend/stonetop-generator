@@ -72,6 +72,11 @@
   font-weight: 400;
   font-display: swap;
   src: url("fonts/architext.woff2") format("woff2");
+  /* The file sets its baseline high (ascent .71, descent .42 of the em), so
+     a line of it rode in the top of a write-in box. Same line height, the
+     baseline .13em lower. */
+  ascent-override: 84%;
+  descent-override: 29%;
 }
 @font-face {
   font-family: "Oooh Baby";
@@ -1137,6 +1142,13 @@ h3 .book-icon,
 .class-tokens.many .stat-token + .stat-token { margin-left: -16px; }
 p:has(> .class-tokens) { display: flow-root; }
 p > .class-tokens { float: right; margin: 0 -0.15rem 0.15rem 0.5rem; }
+/* …and before a heading that names a class (Getting Started's questions for
+   each class): the figure stands on the heading's line, the name beside it. */
+.content h3.class-head { display: flex; align-items: flex-end; gap: .55rem; margin-top: 1.4rem; }
+h3.class-head > .class-tokens { flex: none; }
+h3.class-head > .class-tokens .stat-token { height: 56px; }
+h3.class-head > a.wiki-link { font: inherit; letter-spacing: inherit; color: inherit; text-decoration: none; padding-bottom: .1rem; }
+h3.class-head > a.wiki-link:hover { text-decoration: underline; }
 h1.page-title:has(> .class-tokens) {
   display: flex;
   flex-direction: row-reverse;
@@ -1899,7 +1911,7 @@ h3.arcana-title-line,
 /* Arcana pages: normal vertical flow, left-aligned (not multi-column).
    Must target .content (not body:has) so hover previews that inject
    .arcana-card into #wiki-preview do not reflow gazetteer pages. */
-.content:has(.arcana-card) {
+.content:has(> .arcana-card) {
   columns: 1;
   column-count: 1;
   column-width: auto;
@@ -1912,13 +1924,13 @@ h3.arcana-title-line,
   margin: 0;
   box-sizing: border-box;
 }
-.content:has(.arcana-card) .arcana-card {
+.content:has(> .arcana-card) > .arcana-card {
   break-inside: auto;
   margin-left: 0;
   margin-right: 0;
   max-width: none;
 }
-.content-scroll:has(.arcana-card) {
+.content-scroll:has(> .content > .arcana-card) {
   overflow-x: hidden;
   overflow-y: auto;
 }
@@ -2874,9 +2886,17 @@ li.check-item input.wiki-check:checked + span {
 
 /* ----- the stat block ----- */
 .pb-stats {
-  margin: .6rem 0 .8rem;
-  /* may span columns: a tall block that refuses to break leaves the column before it empty */
-  break-inside: auto;
+  /* no top margin: a forced break keeps it, and the block would open its
+     column lower than the columns beside it */
+  margin: 0 0 .8rem;
+  /* Kept whole: the scores, debilities, damage and HP are read together, so
+     the block is never split, and always opens a column of its own
+     (Bryan, 2026-12-12) — except where the page is one column (phones). */
+  break-inside: avoid;
+  break-before: column;
+}
+@media (max-width: 700px) {
+  .pb-stats { break-before: auto; margin-top: .6rem; }
 }
 .pb-stats > h2 { margin-top: 0; }
 .pb-stats-gloss {
@@ -3749,15 +3769,16 @@ main.content > h1.page-title:first-child {
 
 /* ----- follower sheets (the Followers, Crew and Animal Companion inserts;
    hand-authored in pages/, see the generator's page_override) ----- */
-.follower-sheet {
+/* No box round the sheet: it is the page, set straight on its ground like
+   the rest (the people, types, improvements and move cards inside keep
+   theirs). `main.content` outranks the book theme's boxed-blocks rule. */
+.follower-sheet, main.content .follower-sheet {
   margin: .6rem 0 .9rem;
-  padding: .55rem .65rem .6rem;
-  background: var(--panel);
-  background-image: var(--card-wash);
-  border: 1px solid var(--rule);
-  border-left: 3px solid var(--accent);
-  border-radius: var(--radius-panel);
-  box-shadow: var(--shadow-panel);
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
   /* may span columns: a tall block that refuses to break leaves the column before it empty */
   break-inside: auto;
 }
@@ -4393,12 +4414,12 @@ main.content.home .home-wordmark .home-edition {
   --arcana-frame-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='none' stroke='%23a8946f'%3E%3Cpath d='M12 3H78V12H87V78H78V87H12V78H3V12H12Z' stroke-width='2'/%3E%3Cpath d='M16.5 7.5H73.5V16.5H82.5V73.5H73.5V82.5H16.5V73.5H7.5V16.5H16.5Z' stroke-width='.8'/%3E%3C/g%3E%3Cg fill='%23a8946f'%3E%3Ccircle cx='7.5' cy='7.5' r='1.7'/%3E%3Ccircle cx='82.5' cy='7.5' r='1.7'/%3E%3Ccircle cx='7.5' cy='82.5' r='1.7'/%3E%3Ccircle cx='82.5' cy='82.5' r='1.7'/%3E%3C/g%3E%3C/svg%3E");
   --arcana-frame-w: 20px;
 }
-.content:has(.arcana-card) {
+.content:has(> .arcana-card) {
   max-width: none;
 }
 .arcana-card,
 .arcana-card.arcana-major,
-.content:has(.arcana-card) .arcana-card {
+.content:has(> .arcana-card) > .arcana-card {
   display: flex;
   flex-wrap: wrap;
   align-items: stretch;
@@ -4629,7 +4650,7 @@ main.content.home .home-wordmark .home-edition {
    page. */
 .arcana-card,
 .arcana-card.arcana-major,
-.content:has(.arcana-card) .arcana-card { justify-content: center; }
+.content:has(> .arcana-card) > .arcana-card { justify-content: center; }
 .arcana-location { margin: .5rem auto 0; }
 .arcana-location .fs-field { justify-content: center; }
 .wiki-preview .pv-full .arcana-card { justify-content: normal; }
@@ -4784,3 +4805,33 @@ a.arcana-tile .arcana-art svg.arcana-icon { width: 4.6rem; height: 4.6rem; }
   letter-spacing: .1em;
 }
 .arcana-tile-name { font-family: var(--font-serif); color: var(--head); }
+
+/* An arcanum shown inside a chapter (Playing the Game's example, filled in
+   by js/wiki.js): the card as on its own page, one face above the other in
+   the chapter's column, each face kept whole. */
+.arcana-embed { margin: 1.6rem 0; }
+.arcana-embed .arcana-card {
+  display: block;
+  margin: 0;
+  max-width: none;
+  break-inside: auto;
+}
+.arcana-embed .arcana-card .arcana-face {
+  width: auto;
+  max-width: none;
+  margin: 0 0 2.2rem;
+  break-inside: avoid;
+}
+/* A face that breaks across two columns is not one box, and a ring placed
+   off the face's bottom edge lands under the frame. In the chapter the ring
+   stays in the flow, as the foot's last line, and is let down onto the rule
+   from there. */
+.arcana-embed .arcana-card .arcana-no {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  transform: none;
+  z-index: 1;
+  width: fit-content;
+  margin: .35rem auto calc(-1 * (.3rem + var(--arcana-frame-w) - 3px + .875rem));
+}

@@ -31,12 +31,15 @@ P	Choose 1 on each line, or make something up:
 C	upstart youth
 C	experienced & sober
 C	grizzled
+CR
 C	clear voice
 C	resonant voice
 C	rumbling voice
+CR
 C	stern frown
 C	grim-set jaw
 C	knowing smirk
+CR
 C	badge of office
 C	spit & polish
 C	timeworn gear

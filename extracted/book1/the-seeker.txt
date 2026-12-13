@@ -38,12 +38,15 @@ P	Choose 1 on each line, or make something up:
 C	curiously young
 C	world-weary
 C	bent with years
+CR
 C	haunted voice
 C	rich voice
 C	whispery
+CR
 C	ink-stained fingers
 C	sinewy hands
 C	soft hands
+CR
 C	bony limbed
 C	lean & lanky
 C	short

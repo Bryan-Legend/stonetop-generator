@@ -18,29 +18,35 @@ C	You stumbled upon a dark mystery
 C	You must make amends for a terrible mistake You always have the option of Burning Brightly; you can spend 2 XP after you roll to add +1, even if you don't have enough XP to level.
 HR
 C	<b>DESTINED</b> ◇◇◇ Fate has laid her hand upon you. Choose 3-4 of the items below to describe your destiny:
+CR
 C	anointed
 C	marked at birth
 C	your coming foretold
+CR
 C	destroy
 C	discover
 C	free
 C	protect
 C	restore
+CR
 C	unify
 C	blood
 C	civilization
 C	darkness
+CR
 C	earth & stone
 C	fire
 C	ice
 C	light
 C	life
 C	storms
+CR
 C	war
 C	water
 C	the Fae
 C	the gods
 C	the Makers
+CR
 C	the Stone
 C	the Things Below
 PB
@@ -63,14 +69,17 @@ P	Choose 1 on each line, or make something up:
 C	still a child
 C	young & beautiful
 C	all grown up
+CR
 C	confident voice
 C	earnest voice
 C	quiet voice
+CR
 C	big
 C	scrawny
 C	sinewy
 C	slender
 C	thick
+CR
 C	back unbowed
 C	jaw firmly set
 C	soulful eyes

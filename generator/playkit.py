@@ -275,6 +275,103 @@ def link_classes(body: str, slug: str, code: str | None = None) -> str:
     return body
 
 
+# Pages whose sections are headed by a class's name (Getting Started's
+# questions for each background and each special possession): the heading
+# takes the class's token and links to its playbook. Told by the heading's
+# id, which stays English in every language ("the-blessed", "the-blessed-2").
+CLASS_HEAD_PAGES = {"getting-started"}
+_CLASS_HEAD_RE = re.compile(
+    r'<h3 id="(the-[a-z-]+?)(-\d+)?">((?:(?!</?h3)[\s\S])*?)</h3>')
+
+
+def token_class_heads(body: str) -> str:
+    from .tokens import token_html
+
+    def head(m):
+        target = m.group(1)
+        if target not in CLASSES or "<a " in m.group(3):
+            return m.group(0)
+        return (f'<h3 id="{target}{m.group(2) or ""}" class="class-head">'
+                + token_html(target, "class", "class-tokens")
+                + f'<a class="wiki-link" href="{target}.html"'
+                f' data-slug="{target}">{m.group(3)}</a></h3>')
+    return _CLASS_HEAD_RE.sub(head, body)
+
+
+# A chapter that reprints an arcanum as its example: the book sets the card
+# across two pages with callouts round it, which no extraction reads as a
+# card. The reprint is cut out of the page and the arcanum's own card shown
+# in its place — filled in by js/wiki.js from the preview data, like a hover
+# popup, so it is the real card in the reader's language, sharing its ticks.
+# ``{page: (id of the heading inside the reprint, id of the heading after it,
+# paragraphs of the reprint before the rule that precedes the first, arcanum)}``
+ARCANA_EMBEDS = {
+    "playing-the-game": ("norubas-ice-sphere", "sharing-major-arcana", 4,
+                         "major-norubas-ice-sphere"),
+}
+
+
+def embed_arcana(body: str, slug: str) -> str:
+    inside, after, lead, target = ARCANA_EMBEDS[slug]
+    mid = re.search(r'<h2 id="' + re.escape(inside) + r'"[^>]*>(.*?)</h2>', body, re.S)
+    end = re.search(r'<h[1-6] id="' + re.escape(after) + '"', body)
+    if not mid or not end or end.start() < mid.start():
+        print(f"  WARNING: {slug}: arcanum reprint not found; left as extracted")
+        return body
+    start = body.rfind("<hr>", 0, mid.start())
+    for _ in range(lead if start >= 0 else 0):
+        start = body.rfind("<p>", 0, start)
+    if start < 0:
+        print(f"  WARNING: {slug}: arcanum reprint has no opening; left as extracted")
+        return body
+    return (body[:start]
+            + f'<div class="arcana-embed" id="{inside}" data-arcana-embed="{target}">'
+            f'<p><a class="wiki-link" href="{target}.html" data-slug="{target}">'
+            f"{mid.group(1)}</a></p></div>\n" + body[end.start():])
+
+
+def _embed_div(anchor: str, target: str, label: str) -> str:
+    return (f'<div class="arcana-embed" id="{anchor}" data-arcana-embed="{target}">'
+            f'<p><a class="wiki-link" href="{target}.html" data-slug="{target}">'
+            f"{label}</a></p></div>\n")
+
+
+def embed_plaque(body: str, slug: str) -> str:
+    """Discoveries prints the Thunderous Bellow card in two pieces — its front
+    ("A half-buried plaque") above a worked example, its back below — with
+    the example's last lines run into the back's final bullet. The card is
+    shown whole where the front stood; the example reads on unbroken."""
+    target = "minor-thunderous-bellow"
+    front = re.search(
+        r'<div class="discovery-block" id="a-half-buried-plaque">.*?</div>\s*'
+        r'<ul class="check-list"[^>]*>.*?</ul>\s*', body, re.S)
+    back = re.search(
+        r'(?:<hr>\s*)?<h3 id="thunderous-bellow">.*?<ul class="bullets">(.*?)</ul>\s*',
+        body, re.S)
+    if not front or not back or back.start() < front.end():
+        print(f"  WARNING: {slug}: arcanum reprint not found; left as extracted")
+        return body
+    name = re.search(r'<h3 class="discovery-name">(?:<img[^>]*>)?(.*?)</h3>', front.group(0), re.S)
+    # The example's lines that the extraction ran into the last bullet.
+    last = back.group(1).rsplit("<li>", 1)[-1]
+    tail = re.search(r"<em>.*</em>", last, re.S)
+    rescued = f"<p>{tail.group(0)}</p>" if tail else ""
+    rest = body[back.end():]
+    if rescued and rest.startswith("<blockquote>"):
+        rest = "<blockquote>" + rescued + rest[len("<blockquote>"):]
+    elif rescued:
+        rest = f"<blockquote>{rescued}</blockquote>\n" + rest
+    # The example's two halves, no longer parted by the card's back, are one.
+    mid = body[front.end():back.start()].rstrip()
+    if mid.endswith("</blockquote>") and rest.startswith("<blockquote>"):
+        mid, rest = mid[:-len("</blockquote>")], rest[len("<blockquote>"):]
+    else:
+        mid += "\n"
+    return (body[:front.start()]
+            + _embed_div("a-half-buried-plaque", target, name.group(1) if name else target)
+            + mid + rest)
+
+
 def add_playkit(body: str, slug: str, code: str | None = None) -> str:
     """``body`` with the site, the publisher and the handouts linked, and
     the page's PDFs added — at the end, or before the heading
@@ -282,6 +379,12 @@ def add_playkit(body: str, slug: str, code: str | None = None) -> str:
     body = link_mentions(body, code)
     if slug in CLASS_LIST_PAGES:
         body = link_classes(body, slug, code)
+    if slug in CLASS_HEAD_PAGES:
+        body = token_class_heads(body)
+    if slug in ARCANA_EMBEDS:
+        body = embed_arcana(body, slug)
+    if slug == "discoveries":
+        body = embed_plaque(body, slug)
     section = playkit_html(slug, code)
     if not section:
         return body

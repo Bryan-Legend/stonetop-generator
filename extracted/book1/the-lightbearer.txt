@@ -35,14 +35,17 @@ P	Choose 1 on each line, or make something up:
 C	a youthful glow
 C	well-weathered
 C	old & merry
+CR
 C	a lilting voice
 C	a melodious voice
 C	a soft voice
+CR
 C	beatific
 C	ethereal
 C	intense
 C	jovial
 C	serene
+CR
 C	fine robes
 C	threadbare cloak
 C	working clothes

@@ -1728,8 +1728,10 @@ def extract_page_rich(
                 if playbook and rec.get("check_n", 1) > 1:
                     out.append(M_TAKES + str(rec["check_n"]))
                 if rec.get("grid_n", 1) > 1 and len(grid_cells) == rec["grid_n"]:
-                    # (each printed row is a pick of its own)
-                    if not playbook and out and out[-1].startswith(M_C):
+                    # (each printed row is a pick of its own; on a playbook
+                    # the renderer keeps the break only under "Choose 1 on
+                    # each line" — the Appearance rows)
+                    if out and out[-1].startswith(M_C):
                         out.append(M_CR)
                     for cell in grid_cells:
                         out.append(M_C + cell)
@@ -3226,6 +3228,15 @@ def extract_minor_arcana_rich(
             continue
         if _defmt(strip_markers(l)).strip():
             cleaned.append(l)
+    # The number sits on the baseline of a short card's last line and is read
+    # as its last word ("Stagger a few steps away from you 6", Thunderous
+    # Bellow). Only off words: "Starts at 13" on card 13 is the card's text.
+    if cleaned and card_nos:
+        m = re.search(r"(?<=[a-z]) (\d+)$", cleaned[-1])
+        if m and m.group(1) in card_nos and not re.search(
+            r"\b(?:at|to|of|by|is|for|than|HP|armor|level)$", cleaned[-1][:m.start()], re.I
+        ):
+            cleaned[-1] = cleaned[-1][:m.start()]
     if pages_out is not None:
         pages_out.extend([page_1based] * len(cleaned))
     return cleaned

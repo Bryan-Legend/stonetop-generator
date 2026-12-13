@@ -35,13 +35,16 @@ P	Choose 1 on each line, or make something up:
 C	young & brash
 C	in my prime
 C	old & leathery
+CR
 C	gravelly voice
 C	hearty voice
 C	soft-spoken
+CR
 C	giant frame
 C	just ripped
 C	stocky
 C	wiry
+CR
 C	distinctive scars
 C	oft-broken nose
 C	missing bits

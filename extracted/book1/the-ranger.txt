@@ -41,12 +41,15 @@ P	Choose 1 on each line, or make something up:
 C	fledgling
 C	prime specimen
 C	long in the tooth
+CR
 C	barking voice
 C	growling voice
 C	sing-song voice
+CR
 C	compact & sturdy
 C	long & lean
 C	wolfish
+CR
 C	shaggy
 C	threadbare
 C	well-groomed

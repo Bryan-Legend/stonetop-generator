@@ -2621,6 +2621,43 @@
     bubble.classList.add("visible");
   }
 
+  /* ---------- An arcanum shown in a chapter ----------
+     Playing the Game reprints Noruba's Ice Sphere as its example of a major
+     arcanum. The build leaves a .arcana-embed where the reprint stood; this
+     fills it with the arcanum's own card out of the preview data — the same
+     HTML a hover popup shows — bound to the arcanum's slug, so a tick made
+     here is the tick on its page. Without the data the link the build wrote
+     stays. */
+  (function () {
+    var holes = document.querySelectorAll(".arcana-embed[data-arcana-embed]");
+    if (!holes.length) return;
+    loadPreviews()
+      .then(function (data) {
+        holes.forEach(function (el) {
+          var slug = el.getAttribute("data-arcana-embed");
+          var card = data && data[slug] && data[slug].html;
+          if (!card || card.indexOf("arcana-card") === -1) return;
+          el.innerHTML = card;
+          // The card's own id would repeat the hole's.
+          el.querySelectorAll("[id]").forEach(function (n) {
+            if (n.id === el.id) n.removeAttribute("id");
+          });
+          el.querySelectorAll("img[src]").forEach(function (img) {
+            var s = img.getAttribute("src");
+            if (!/^([a-z]+:|\/|\.\.\/)/i.test(s)) img.src = SCRIPT_BASE + s;
+          });
+          el.classList.add("filled");
+          if (typeof window.bindWikiChecks === "function") window.bindWikiChecks(el, slug);
+          if (typeof window.bindHpTrackers === "function") window.bindHpTrackers(el, slug);
+          if (window.applyArcanaBacks) window.applyArcanaBacks(el, slug);
+          noteRollKeys(el);
+        });
+        // The page is longer now: have the columns counted again.
+        window.dispatchEvent(new Event("resize"));
+      })
+      .catch(function () {});
+  })();
+
   document.addEventListener("mouseover", function (e) {
     // Ignore links inside the preview bubble for *switching* target,
     // but still cancel hide so the bubble stays interactive.
@@ -4613,7 +4650,11 @@
     if (!main || main.classList.contains("maps-page")) return;
     // The home page flows down its own grid, and an arcanum is one card at a
     // fixed size. Neither is an article set to a measure.
-    if (main.querySelector(".index-hero, .arcana-card")) return;
+    // (a card a chapter shows as an example, .arcana-embed, does not count)
+    var own = main.querySelectorAll(".index-hero, .arcana-card");
+    for (var k = 0; k < own.length; k++) {
+      if (!own[k].closest(".arcana-embed")) return;
+    }
 
     function fit() {
       var cs = window.getComputedStyle(main);

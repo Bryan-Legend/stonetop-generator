@@ -37,13 +37,16 @@ P	Choose 1 on each line, or make something up:
 C	eager youth
 C	in my prime
 C	showing my years
+CR
 C	calm voice
 C	booming voice
 C	a voice that carries
+CR
 C	hard body
 C	powerful frame
 C	slim
 C	well-fed
+CR
 C	polished gear
 C	robes of office
 C	modest clothes

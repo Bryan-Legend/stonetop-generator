@@ -37,14 +37,17 @@ P	Choose 1 on each line, or make something up:
 C	fresh-faced
 C	hale & hearty
 C	gray & wizened
+CR
 C	imperious voice
 C	raspy voice
 C	soothing voice
+CR
 C	curvy
 C	strapping
 C	rail-thin
 C	solid
 C	willowy
+CR
 C	ceremonial robes
 C	furs, leather
 C	work clothes
@@ -137,11 +140,13 @@ P	Your sacred pouch is... (choose 1 on each line)
 C	an heirloom
 C	made just for you
 C	your own work
+CR
 C	fur
 C	drakescale
 C	leather
 C	woven
 C	demonflesh
+CR
 C	unadorned
 C	beadwork
 C	rich dyes
@@ -163,10 +168,13 @@ P	What do the folk of Stonetop leave as offerings?
 P	(choose 2-3)
 C	fruits of harvest
 C	figurines/effigies
+CR
 C	whisky/spirits
 C	salt/crystals
+CR
 C	pure rain water
 C	metal nails/tools
+CR
 C	blood/burnt flesh
 C	incense/sage bark
 H2	Introductions
