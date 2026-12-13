@@ -297,6 +297,12 @@ def book_icon_img_html(rel_path: str, *, rel_prefix: str = "") -> str:
     )
 
 
+# The books print no category icon on a discovery or a move; the wiki gives
+# each kind one of its own (images/icons/README.md), where a hazard's stands.
+DISCOVERY_ICON_HTML = book_icon_img_html("icons/discovery.svg")
+MOVE_ICON_HTML = book_icon_img_html("icons/move.svg")
+
+
 def dice_button(expr: str) -> str:
     # Normalize en/em dashes to ASCII for the roller; keep display as written
     e = expr.lower().replace("–", "-").replace("—", "-")
@@ -2333,7 +2339,7 @@ def _render_artifact_block_rich(
     disc_shown = T(disc_name + "".join(TAG_RE.findall(title)))
     parts = [
         f'<div class="discovery-block" id="{html.escape(hid)}">',
-        f'<h3 class="discovery-name">{html.escape(disc_shown)}</h3>',
+        f'<h3 class="discovery-name">{DISCOVERY_ICON_HTML}{html.escape(disc_shown)}</h3>',
     ]
     if tags:
         parts.append(f'<p class="discovery-tags">{link_fn(tags)}</p>')
@@ -2933,7 +2939,12 @@ def structure_html(
                     block_html, i = _render_artifact_block_rich(
                         lines, i, bare, link, anchors
                     )
-                    if ic and block_html.startswith("<"):
+                    if ic and DISCOVERY_ICON_HTML in block_html:
+                        # The book's own icon takes the place of the stock one
+                        block_html = block_html.replace(
+                            DISCOVERY_ICON_HTML, ic, 1
+                        )
+                    elif ic and block_html.startswith("<"):
                         # Prefixed title inside the artifact card if present
                         block_html = block_html.replace(
                             f">{html.escape(strip_tags(bare))}",
@@ -4360,7 +4371,7 @@ def structure_html(
             )
             block = (
                 f'<div class="move-block" id="{html.escape(hid)}">'
-                f'<h3 class="move-name">{html.escape(shown)}</h3>'
+                f'<h3 class="move-name">{MOVE_ICON_HTML}{html.escape(shown)}</h3>'
             )
             if trigger:
                 block += f'<p class="move-trigger">{link(trigger)}</p>'
@@ -4806,6 +4817,15 @@ def extract_section_html_blocks(body: str, section_meta: list[dict]) -> dict[str
         end_rel = len(rest)
         for hm in re.finditer(r"<h([1-6])\b", rest, re.I):
             if int(hm.group(1)) <= level:
+                # A heading inside a block the section opened (a stat block's
+                # name, a discovery's) is that block's title, not the next
+                # section: cutting there left the block's opening <div> and
+                # its token dangling at the foot of the popup.
+                depth = 0
+                for t in _DIV_TAG_RE.finditer(rest, 0, hm.start()):
+                    depth += -1 if t.group(1) else 1
+                if depth > 0:
+                    continue
                 end_rel = hm.start()
                 break
         # Also stop before image gallery

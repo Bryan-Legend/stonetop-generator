@@ -24,6 +24,18 @@ placeholder exports empty. These stand in for it:
 | `villain.svg` | Lorc, *cowled* |
 | `wildcard.svg` | Delapouite, *card-joker* |
 
+## Block-title icons
+
+The books print no icon on a discovery or a move; the build sets these
+before the title (`DISCOVERY_ICON_HTML` / `MOVE_ICON_HTML` in
+`generator/structure.py`), where a hazard's icon stands. A playbook sheet's
+move cards carry none.
+
+| File | game-icons.net source |
+|---|---|
+| `discovery.svg` | Lorc, *swap-bag* |
+| `move.svg` | Delapouite, *rolling-dices* |
+
 ## Major arcana emblems (`arcana/`)
 
 The handouts print a drawing on the front of each major arcanum; those are

@@ -631,13 +631,14 @@ html, body {
   --col-w: 420px;
   --text: var(--content);
   font-size: var(--text);
-  line-height: 1.45;
+  line-height: 1.5;
   height: 100%;
   box-sizing: border-box;
-  padding: 0.85rem 1rem 1rem;
+  padding: 1.25rem 1.75rem 1.25rem;
   column-width: var(--col-w);
-  column-gap: 1.35rem;
-  column-rule: 1px solid color-mix(in srgb, var(--rule) 80%, transparent);
+  /* No rule between columns: the gutter alone keeps them apart. */
+  column-gap: 2.75rem;
+  column-rule: none;
   column-fill: auto; /* fill first column, then next — enables horizontal growth */
   /* width grows with number of columns */
   width: max-content;
@@ -663,12 +664,15 @@ html, body {
 
 .content h2 {
   font-family: var(--font-serif);
-  font-size: 1.24rem;
+  font-size: 1.45rem;
   font-weight: 400;
   letter-spacing: var(--track-display);
   line-height: var(--lh-display);
   color: var(--head);
-  margin: 0.95rem 0 0.45rem;
+  margin: 1.8rem 0 0.6rem;
+  /* The book rules a section head above (heavy) and below (hair). */
+  border-top: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  padding-top: .45rem;
   /* Same rule as <hr>: full-width hairline in --rule at 90% */
   border-bottom: 1px solid color-mix(in srgb, var(--rule) 90%, transparent);
   padding-bottom: .32rem;
@@ -725,7 +729,7 @@ html, body {
   letter-spacing: var(--track-display);
   line-height: var(--lh-display);
   color: var(--head);
-  margin: 0.7rem 0 0.32rem;
+  margin: 1.15rem 0 0.4rem;
   break-after: avoid;
   break-inside: avoid;
 }
@@ -762,13 +766,13 @@ h3 .book-icon,
   margin: 0.55rem 0 0.25rem;
 }
 
-.content p { margin: 0.35rem 0; orphans: 3; widows: 3; }
+.content p { margin: 0.55rem 0; orphans: 3; widows: 3; }
 
 .content ul, .content ol {
-  margin: 0.3rem 0 0.45rem;
-  padding-left: 1.1rem;
+  margin: 0.45rem 0 0.65rem;
+  padding-left: 1.25rem;
 }
-.content li { margin: 0.12rem 0; break-inside: avoid; }
+.content li { margin: 0.22rem 0; break-inside: avoid; }
 
 .content blockquote {
   margin: 0.5rem 0;
@@ -830,7 +834,7 @@ h3 .book-icon,
 .value-table {
   /* may span columns: a tall block that refuses to break leaves the column before it empty */
   break-inside: auto;
-  margin: 0.45rem 0 0.65rem;
+  margin: 1.6rem 0;
   background: var(--panel);
   background-image: var(--card-wash);
   border: 1px solid var(--rule);
@@ -929,7 +933,7 @@ h3 .book-icon,
 .infobox {
   /* may span columns: a tall block that refuses to break leaves the column before it empty */
   break-inside: auto;
-  margin: 0.35rem 0 0.85rem;
+  margin: 1.6rem 0;
   padding: 0.55rem 0.7rem 0.6rem;
   border: 1px solid var(--rule);
   border-top: 3px solid var(--accent);
@@ -960,7 +964,7 @@ h3 .book-icon,
 .roll-table {
   /* may span columns: a tall block that refuses to break leaves the column before it empty */
   break-inside: auto;
-  margin: 0.45rem 0 0.65rem;
+  margin: 1.6rem 0;
   background: var(--panel);
   background-image: var(--card-wash);
   border: 1px solid var(--rule);
@@ -986,6 +990,14 @@ h3 .book-icon,
 .roll-table th, .roll-table td { border-left: none; border-right: none; }
 .roll-table tr:last-child th,
 .roll-table tr:last-child td { border-bottom: none; }
+/* The result column: one width for every table (room for "11-12"), so the
+   text starts on the same line in all of them; numbers centered in it. */
+.roll-table th[scope="row"] {
+  width: 3.5rem;
+  box-sizing: border-box;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
 
 /* Rolled-result row highlight (set by the dice-roll handler) */
 .roll-table tr.roll-hit > th,
@@ -1019,7 +1031,7 @@ h3 .book-icon,
      the cost of space under the column before. One taller than a column still
      breaks: "avoid" gives way when nothing else fits. */
   break-inside: avoid;
-  margin: 0.4rem 0 0.55rem;
+  margin: 1.6rem 0;
   padding: 0.45rem 0.6rem 0.5rem;
   background: var(--panel);
   background-image: var(--card-wash);
@@ -1028,7 +1040,7 @@ h3 .book-icon,
   border-radius: var(--radius-panel);
   box-shadow: var(--shadow-panel);
   font-size: var(--content);
-  line-height: 1.28;
+  line-height: 1.5;
   width: 100%;
 }
 .hazard-block .stat-name {
@@ -1137,6 +1149,33 @@ h1.page-title > .class-tokens .stat-token { height: 200px; }
   margin: 0.25rem 0 0;
   color: var(--ink);
   font-size: inherit;
+}
+/* On a page a monster, hazard, discovery or move carries no box (a playbook
+   sheet's move cards, [data-move], keep theirs — a ticked one is tinted): its name, a hairline under it, and
+   the block set straight on the page. (Popups flatten it their own way.)
+   The name is its own flow root, so the rule stops short of the token
+   standing at the block's right instead of running behind it. */
+main.content .stat-block,
+main.content .hazard-block,
+main.content .discovery-block,
+main.content .move-block:not([data-move]) {
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+/* The token no longer has a box's padding to lean out into. */
+main.content .stat-block > .stat-tokens,
+main.content .hazard-block > .stat-tokens { margin: 0 0 0.15rem 0.5rem; }
+main.content .stat-block > .stat-name,
+main.content .hazard-block > .stat-name,
+main.content .discovery-block > .discovery-name,
+main.content .move-block:not([data-move]) > .move-name {
+  display: flow-root;
+  margin: 0 0 0.4rem;
+  padding: 0 0 0.3rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--rule) 90%, transparent);
 }
 /* The bestiary: one line per stat block — the name (hover for the block)
    and, muted, the page it lives on. */
@@ -1889,8 +1928,8 @@ h3.arcana-title-line,
 .requirement-block {
   /* may span columns: a tall block that refuses to break leaves the column before it empty */
   break-inside: auto;
-  margin: 0.75rem 0 1rem;
-  padding: 0.55rem 0.8rem 0.75rem; /* same head room as .follower-sheet */
+  margin: 1.6rem 0;
+  padding: 0.75rem 0.9rem 0.85rem;
   border: 1px solid var(--rule);
   border-left: 3px solid var(--accent);
   border-radius: var(--radius-panel);
@@ -1960,15 +1999,23 @@ li.check-item input.wiki-check:checked + span {
   opacity: 0.72;
 }
 .steading-improvement > p {
-  margin: 0.4rem 0 0;
+  margin: 0.5rem 0 0;
   font-size: var(--text);
 }
+/* The card's own lines, qualified so the rule above (and .content p) does
+   not outrank them: kind sits on its title, the title clear of the blurb,
+   the blurb clear of what the improvement requires. */
+.steading-improvement > p.si-kind { margin: 0 0 0.1rem; line-height: 1.3; }
+.steading-improvement > .si-title { margin: 0 0 0.55rem; line-height: 1.3; }
+.steading-improvement > p.si-blurb { margin: 0 0 0.75rem; }
+.steading-improvement > p.si-requires { margin: 0.75rem 0 0.4rem; }
+.steading-improvement > :last-child { margin-bottom: 0; }
 
 /* Artifact / tagged-discovery blocks */
 .discovery-block {
   /* may span columns: a tall block that refuses to break leaves the column before it empty */
   break-inside: auto;
-  margin: 0.5rem 0 0.7rem;
+  margin: 1.6rem 0;
   padding: 0.5rem 0.65rem 0.55rem;
   background: var(--panel);
   background-image: var(--card-wash);
@@ -1978,12 +2025,12 @@ li.check-item input.wiki-check:checked + span {
   box-shadow: var(--shadow-panel);
   width: 100%;
   font-size: var(--text);
-  line-height: 1.35;
+  line-height: 1.5;
 }
 .discovery-block .discovery-name {
   margin: 0 0 0.1rem;
   font-family: var(--font-serif);
-  font-size: 0.98rem;
+  font-size: calc(var(--content) * 1.2); /* the stat block's title size */
   color: var(--link);
   border: none;
   padding: 0;
@@ -2005,7 +2052,7 @@ li.check-item input.wiki-check:checked + span {
 .move-block {
   /* may span columns: a tall block that refuses to break leaves the column before it empty */
   break-inside: auto;
-  margin: 0.6rem 0 0.85rem;
+  margin: 1.6rem 0;
   padding: 0.55rem 0.7rem 0.65rem;
   border: 1px solid var(--rule);
   border-left: 3px solid var(--link);
@@ -2018,7 +2065,7 @@ li.check-item input.wiki-check:checked + span {
 .move-block .move-name {
   margin: 0 0 0.3rem;
   font-family: var(--font-serif);
-  font-size: 1.08rem;
+  font-size: calc(var(--content) * 1.2); /* the stat block's title size */
   font-weight: 400;
   letter-spacing: 0.05em;
   color: var(--head);
@@ -2042,11 +2089,12 @@ li.check-item input.wiki-check:checked + span {
   --text: var(--content);
   position: fixed;
   z-index: 900;
-  width: min(36rem, calc(100vw - 1.5rem));
+  /* The page's own column: the text inside runs to the same measure. */
+  width: min(calc(420px + 1.8rem + 2px), calc(100vw - 1.5rem));
   max-height: min(28rem, calc(100vh - 2rem));
   overflow: auto;
   background: var(--panel);
-  background-image: var(--card-wash-deep);
+  background-image: none;
   border: 1px solid var(--rule);
   border-top: 2px solid var(--accent);
   border-radius: var(--radius-panel);
@@ -2056,9 +2104,10 @@ li.check-item input.wiki-check:checked + span {
   transform: translateY(4px);
   transition: opacity .12s ease, transform .12s ease;
 }
-/* An arcanum's card runs long, so it gets more height — but the same width
-   as every other preview. */
+/* An arcanum's card runs long, so it gets more height, and keeps the width
+   its two faces were set for. */
 .wiki-preview.pv-arcana {
+  width: min(36rem, calc(100vw - 1.5rem));
   max-height: min(80vh, 42rem);
 }
 .wiki-preview.visible {
@@ -2077,11 +2126,14 @@ li.check-item input.wiki-check:checked + span {
 }
 .wiki-preview .pv-title {
   font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   font-weight: 400;
+  line-height: var(--lh-display);
   color: var(--head);
-  padding: .55rem .9rem .3rem;
-  margin: 0;
+  /* the same hairline a deep-linked block's name carries */
+  padding: .65rem 0 .3rem;
+  margin: 0 .9rem .25rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--rule) 90%, transparent);
 }
 .wiki-preview .pv-body {
   display: flex;
@@ -2181,10 +2233,22 @@ li.check-item input.wiki-check:checked + span {
   background: rgba(0, 0, 0, 0.22);
 }
 .wiki-preview .pv-full > :first-child { margin-top: 0; }
+/* A block's name: the page's size, over a hairline that stops short of the
+   token standing at the block's right (the name is its own flow root). */
 .wiki-preview .pv-full .stat-name,
 .wiki-preview .pv-full .discovery-name,
-.wiki-preview .pv-full .move-name {
-  font-size: 1.1rem;
+.wiki-preview .pv-full .move-name,
+.wiki-preview .pv-full .si-title {
+  display: flow-root;
+  margin: 0 0 0.4rem;
+  padding: 0 0 0.3rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--rule) 90%, transparent);
+  font-size: calc(var(--content) * 1.2);
+  line-height: var(--lh-display);
+}
+/* …and the name the popup opens on leads it, like a plain preview's title. */
+.wiki-preview .pv-full > div:first-child > :is(.stat-name, .discovery-name, .move-name, .si-title) {
+  font-size: 1.3rem;
 }
 .wiki-preview .pv-full .value-table-head th,
 .wiki-preview .pv-full .roll-table-head {
@@ -2202,12 +2266,28 @@ li.check-item input.wiki-check:checked + span {
 /* Match .content h2/h3 serif headings (previews are outside .content). */
 .wiki-preview .pv-full h2,
 .wiki-preview .pv-full h3 {
-  margin: 0 0 0.4rem;
+  margin: 0.9rem 0 0.4rem;
   font-family: var(--font-serif);
-  font-size: 1.05rem;
+  font-size: 1.2rem;
+  line-height: var(--lh-display);
   border-bottom: 1px solid color-mix(in srgb, var(--rule) 90%, transparent);
   padding-bottom: 0.3rem;
   color: var(--head);
+}
+/* As on the page: an h3 inside the section carries no rule; the heading the
+   popup opens on is its title. */
+.wiki-preview .pv-full h3 {
+  font-size: 1.1rem;
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0.3rem;
+}
+.wiki-preview .pv-full > :is(h2, h3):first-child {
+  margin-top: 0;
+  font-size: 1.3rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--rule) 90%, transparent);
+  padding-bottom: 0.3rem;
+  margin-bottom: 0.4rem;
 }
 /* Named moves / section heads inside arcana cards — same as page view. */
 .wiki-preview .pv-full h3.arcana-sub {

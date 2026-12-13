@@ -277,6 +277,9 @@ main.content > h1.page-title:first-child { font-size: 1.6875rem; }   /* 27px */
    back so the page keeps its rhythm. */
 .content h1, .content h2, .content h3 { margin-top: .45rem; margin-bottom: .3rem; }
 .content .home-door h2.door-title { margin: 0 0 .15rem; }
+/* Caslon at this size wants more air between its lines than the dark
+   theme's sans: body and blocks alike. */
+.content, .stat-block, .hazard-block, .discovery-block { line-height: 1.65; }
 .stat-block .stat-name, .hazard-block .stat-name, .move-block .move-name, .si-title { line-height: 1.4; }
 
 /* The hero's edition line: Avara letterspaced this wide falls apart, so it
@@ -302,7 +305,8 @@ main.content > h1.page-title:first-child { font-size: 1.6875rem; }   /* 27px */
 
 /* A stat block's or hazard's name: 1.2em of the text in the dark theme (18px);
    here a whole pixel, the section heads' own 17px. */
-.stat-block .stat-name, .hazard-block .stat-name { font-size: 1.0625rem; }
+.stat-block .stat-name, .hazard-block .stat-name,
+.discovery-block .discovery-name, .move-block:not([data-move]) > .move-name { font-size: 1.0625rem; }
 
 /* Arcana cards: the handouts' black frame on white card. */
 :root {
