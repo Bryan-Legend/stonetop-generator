@@ -665,6 +665,15 @@
    "file": "Ice%20Floes%20MET%20DT2158.jpg",
    "museum": "Met",
    "met": "https://www.metmuseum.org/art/collection/search/437123"
+  },
+  {
+   "metid": "Q194137",
+   "title": "The Sea of Ice",
+   "artist": "Caspar David Friedrich",
+   "year": "1823-",
+   "file": "1823%20Friedrich%20Das%20Eismeer%20anagoria.JPG",
+   "museum": "Hamburger Kunsthalle",
+   "met": "http://www.wikidata.org/entity/Q194137"
   }
  ],
  "red-groves": [

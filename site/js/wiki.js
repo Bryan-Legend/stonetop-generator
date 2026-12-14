@@ -5395,7 +5395,9 @@
       prevBtn = overlay.querySelector(".tv-prev");
       nextBtn = overlay.querySelector(".tv-next");
       overlay.addEventListener("click", function (e) {
-        if (e.target === overlay || e.target.classList.contains("tv-figure") || e.target === imgs) close();
+        // The image itself too: its cursor is zoom-out.
+        if (e.target === overlay || e.target.classList.contains("tv-figure") || e.target === imgs ||
+            e.target.classList.contains("tv-img")) close();
       });
       overlay.querySelector(".tv-close").addEventListener("click", close);
       overlay.querySelector(".tv-full").addEventListener("click", toggleFull);

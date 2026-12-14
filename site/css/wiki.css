@@ -343,10 +343,16 @@ html, body {
 }
 .wiki-title::before {
   content: "";
-  width: 0.5rem;
-  height: 1.05rem;
+  /* As tall as the title's two lines, in the favicon's dress: the headings'
+     gradient (off the title's own colour, so it follows a hover) and a soft
+     drop shadow. */
+  height: calc(2em * var(--lh-display));
+  width: calc(2em * var(--lh-display) * 13.89 / 28.99);
   flex-shrink: 0;
-  background: var(--head);
+  /* Air either side (the title's gap adds to the right-hand one). */
+  margin: 0 .3rem 0 .45rem;
+  background: var(--head-gradient);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .55));
   /* Filled menhir — same silhouette as images/favicon.svg; keep the two in sync */
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13.89 28.99'%3E%3Cpath fill='black' d='M3.32 0 10.87 1.09 13.89 26.64 7.25 28.99 0 26.46 1.81 4.53z'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13.89 28.99'%3E%3Cpath fill='black' d='M3.32 0 10.87 1.09 13.89 26.64 7.25 28.99 0 26.46 1.81 4.53z'/%3E%3C/svg%3E") center / contain no-repeat;
@@ -354,7 +360,6 @@ html, body {
 /* Two lines beside the stone: the game's name, then the edition. */
 .wiki-title .wt-lines { display: flex; flex-direction: column; }
 .wiki-title:hover { color: var(--link-hover); }
-.wiki-title:hover::before { background: var(--link-hover); }
 
 .nav-filter {
   width: 100%;
