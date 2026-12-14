@@ -4212,6 +4212,20 @@ main.content.home h1.home-wordmark:lang(ko) { font-size: clamp(2.1rem, 5.2vw, 4r
 .door-tokens .door-token img { width: 2.8rem; height: 2.8rem; object-fit: contain; transition: transform .12s ease; }
 .door-tokens .door-token:hover { z-index: 2; }
 .door-tokens .door-token:hover img { transform: scale(1.25); }
+/* The Arcana door: emblems, overlapping as the tokens do. */
+.door-emblems { padding-right: .45rem; }
+.door-emblems .door-emblem { flex: 0 1 2.5rem; margin-right: -.45rem; }
+/* Each is cut out of the ones under it by an outline and a halo in the
+   page's colour. */
+.door-emblems svg.arcana-icon {
+  overflow: visible;
+  --halo: var(--bg-page, var(--bg));
+  filter: drop-shadow(0 0 1.5px var(--halo)) drop-shadow(0 0 1.5px var(--halo));
+}
+.door-emblems svg.arcana-icon path { stroke: var(--halo); stroke-width: 48; stroke-linejoin: round; paint-order: stroke; }
+.door-emblems .arcana-art { margin: 0; }
+.door-emblems .arcana-art svg.arcana-icon { display: block; width: 100%; height: auto; transition: transform .12s ease; }
+.door-emblems .door-emblem:hover svg.arcana-icon { transform: scale(1.25); }
 .content .home-door h2.door-title {
   margin: 0 0 .3rem;
   padding: 0;
@@ -4294,7 +4308,7 @@ main.content.home h1.home-wordmark:lang(ko) { font-size: clamp(2.1rem, 5.2vw, 4r
     min-height: 0;
     padding: 3.6rem var(--home-pad) 2.4rem;
     background:
-      linear-gradient(180deg, rgba(14,12,12,.78) 0%, rgba(14,12,12,.9) 100%),
+      linear-gradient(180deg, rgba(14,12,12,.66) 0%, rgba(14,12,12,.72) 100%),
       #0e0c0c url("../images/art/heart-of-the-andes-1000.jpg") center / cover no-repeat;
   }
   .home-pitch { font-size: 1.12rem; }
@@ -4642,6 +4656,9 @@ main.content.home .home-wordmark .home-edition {
   height: 8.5rem;
   vertical-align: top;
 }
+/* A minor's card is smaller, and so is its emblem. */
+.arcana-minor .arcana-art { margin: .2rem 0 .4rem; }
+.arcana-minor .arcana-art svg.arcana-icon { width: 5.5rem; height: 5.5rem; }
 .arcana-icon .ag-top { stop-color: var(--emblem-top); }
 .arcana-icon .ag-mid { stop-color: var(--emblem-mid); }
 .arcana-icon .ag-foot { stop-color: var(--emblem-foot); }

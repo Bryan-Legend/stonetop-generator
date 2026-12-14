@@ -851,6 +851,7 @@ def structure_minor_arcana_html(
     parts = [f'<div class="arcana-card arcana-minor" id="{html.escape(hid)}">']
     parts.append('<div class="arcana-face arcana-front">')
     parts.append(_arcana_kind_html(False))
+    parts.append(_arcana_art_html(current_slug))
     parts.extend(fparts)
     parts.append(_arcana_foot_html(UI("arcana/front", "Front"), number))
     parts.append("</div>")

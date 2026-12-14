@@ -2626,6 +2626,14 @@ HOME_BEASTS = (
     ("the-great-wood", "feathered-drake"),
 )
 
+# The arcana whose emblems stand on the Arcana door: majors, then minors.
+HOME_ARCANA = (
+    "major-red-scepter", "major-staff-of-the-lidless-orb", "major-mindgem",
+    "major-blood-quenched-sword", "major-hectumel-codex",
+    "minor-flaming-sword", "minor-witch-bottle", "minor-fetchs-mask",
+    "minor-thunderbolt-bow", "minor-the-green-lords-shade",
+)
+
 # key (→ HOME_HERO["doors"]), icon (images/icons/<name>.svg) or a token row,
 # page, links under the blurb: a slug, or (slug, key of the label's words).
 HOME_DOORS = (
@@ -2644,7 +2652,7 @@ HOME_DOORS = (
     ("bestiary", "@beasts", "bestiary",
      ("the-makers", "the-things-below", "fae", "spirits-of-the-wild",
       "primordial-powers")),
-    ("arcana", "arcana", "appendix-d-major-arcana",
+    ("arcana", "@arcana", "appendix-d-major-arcana",
      (("appendix-d-major-arcana", "major_arcana"),
       ("appendix-c-minor-arcana", "minor_arcana"))),
 )
@@ -2716,6 +2724,21 @@ def home_body_html(
                 if s in by_slug
             ]
             return f'<div class="door-tokens">{"".join(row)}</div>'
+        if icon == "@arcana":
+            from .arcana import _arcana_art_html
+
+            row = []
+            for s in HOME_ARCANA:
+                art = _arcana_art_html(s) if s in by_slug else ""
+                if art:
+                    row.append(
+                        f'<a class="wiki-link door-token door-emblem" '
+                        f'href="{esc(href(s))}" data-slug="{esc(s)}" '
+                        f'aria-label="{esc(label(s))}">{art}</a>'
+                    )
+            if row:
+                return f'<div class="door-tokens door-emblems">{"".join(row)}</div>'
+            icon = "arcana"
         return (
             f'<img class="book-icon door-icon" '
             f'src="{prefix}images/icons/{esc(icon)}.svg" '

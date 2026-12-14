@@ -51,10 +51,10 @@
 :root {
   /* Paper and ink. The books print nothing but black on white; the ground
      is a hair warm so a screen of it is not a lightbox. */
-  --bg: #fefefd;
-  --bg-page: #fefefd;
-  --bg-elev: #f5f4f1;
-  --bg-hover: #ebe9e5;
+  --bg: #fdfcf9;
+  --bg-page: #fdfcf9;
+  --bg-elev: #f3f1ec;
+  --bg-hover: #e9e6df;
   --ink: #111;
   --muted: #5e5852;
   --rule: #b9b4ab;
