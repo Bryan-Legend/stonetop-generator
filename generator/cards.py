@@ -45,7 +45,7 @@ from pathlib import Path
 from . import REPO_ROOT
 
 # Bump when the design changes: every card is redrawn.
-DESIGN_VERSION = 6  # 4: the wide card is the painting under a scrim, a JPEG; 5: the home card's scrim; 6: the square's title in the gradient
+DESIGN_VERSION = 7  # 7: the stone at the foot in the favicon's gradient and shadow; 4: the wide card is the painting under a scrim, a JPEG; 5: the home card's scrim; 6: the square's title in the gradient
 
 CARDS_DIR = "cards"
 MANIFEST = "manifest.json"
@@ -372,6 +372,32 @@ def _stone(d, band: int, top: float, h: float) -> None:
               fill=HEAD)
 
 
+def _paint_stone(img, x: float, top: float, h: float) -> None:
+    """The stone as the favicon wears it — the headings' gold gradient over a
+    soft drop shadow — painted onto a card at (x, top), ``h`` tall (logical
+    px)."""
+    from PIL import Image, ImageChops, ImageDraw, ImageFilter
+
+    pad = round(h * SS * 0.4)
+    W = round(menhir_width(h) * SS) + 2 * pad
+    H = round(h * SS) + 2 * pad
+    shape = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(shape).polygon(
+        [(px * SS + pad, py * SS + pad) for px, py in menhir(0, 0, h)], fill=255)
+    grad = Image.new("RGB", (1, H))
+    for y in range(H):
+        t = min(1.0, max(0.0, (y - pad) / (h * SS)))
+        a, b, u = ((FAV_GRADIENT[0], FAV_GRADIENT[1], t / 0.48) if t < 0.48
+                   else (FAV_GRADIENT[1], FAV_GRADIENT[2], (t - 0.48) / 0.52))
+        grad.putpixel((0, y), tuple(round(a[i] + (b[i] - a[i]) * u) for i in range(3)))
+    stone = grad.resize((W, H))
+    shadow = ImageChops.offset(shape, 0, round(h * SS * 0.04)).filter(
+        ImageFilter.GaussianBlur(h * SS * 0.05))
+    at = (round(x * SS) - pad, round(top * SS) - pad)
+    img.paste((0, 0, 0), at, shadow.point(lambda v: round(v * FAV_SHADOW)))
+    img.paste(stone, at, shape)
+
+
 def _band_label(d, code: str, lines: list[str], band: int, y: float) -> None:
     """The edition's name under the stone: the game's name, then the rest
     smaller, each shrunk to fit the band."""
@@ -552,7 +578,7 @@ def draw_wide(job: dict) -> bytes:
     # The edition, with the stone, along the foot.
     foot = h - margin + 14
     eh = 30
-    d.polygon([(px * SS, py * SS) for px, py in menhir(x, foot - eh + 2, eh)], fill=HOME_EDITION[1])
+    _paint_stone(img, x, foot - eh + 2, eh)
     ed = _chain(code, "title", 26)
     ed.draw(d, x + menhir_width(eh) + 12, foot - 3, _ellipsize_fit(job["edition"], ed, tw - 40), HOME_EDITION[1])
 
