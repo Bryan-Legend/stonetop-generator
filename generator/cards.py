@@ -101,8 +101,10 @@ def page_key(path: str) -> tuple[str, str]:
 
 def card_files(code: str, slug: str) -> dict[str, str]:
     base = f"{CARDS_DIR}/{code}/{slug}"
-    # The wide card is a painting (JPEG); the square is flat colour (PNG).
-    return {"wide": base + ".jpg", "square": base + "-square.png"}
+    # One card a page: the wide one, a painting (JPEG). The square (Google's
+    # 1:1 thumbnail) was dropped 2026-12-14 — a page's key art is offered to
+    # Google instead — and the next --cards run sweeps the old files.
+    return {"wide": base + ".jpg"}
 
 
 def card_urls(path: str, base_url: str) -> dict[str, str] | None:
@@ -796,8 +798,8 @@ def draw_home_square(job: dict) -> bytes:
 
 def render_job(job: dict) -> tuple[str, dict[str, bytes]]:
     if job.get("pitch") and job.get("art"):
-        return job["key"], {"wide": draw_home_wide(job), "square": draw_home_square(job)}
-    return job["key"], {"wide": draw_wide(job), "square": draw_square(job)}
+        return job["key"], {"wide": draw_home_wide(job)}
+    return job["key"], {"wide": draw_wide(job)}
 
 
 # ------------------------------------------------- reading the built pages
@@ -950,13 +952,21 @@ def job_for(path: Path, out: Path, ui_cache: dict) -> dict | None:
     tm = _TOKEN_RE.search(text)
     token = str(out / "images" / "tokens" / tm.group(1)) if tm else ""
     art = str(out / HOME_ART) if (out / HOME_ART).is_file() else ""
+    # A page with key art of its own (generator/keyart.py) is painted with
+    # that; the rest, and the home page, with the home page's painting.
+    if slug != "index":
+        from .keyart import popup_art
+
+        own = popup_art(slug)
+        if own and (out / "images" / own.replace("-800.webp", ".webp")).is_file():
+            art = str(out / "images" / own.replace("-800.webp", ".webp"))
     pitch = ""
     if slug == "index" and art:
         pm = re.search(r'<p class="home-pitch">(.*?)</p>', text, re.S)
         if pm:
             pitch = html.unescape(re.sub(r"<[^>]+>", "", pm.group(1))).strip()
     emblem = None
-    if slug.startswith("major-"):
+    if slug.startswith(("major-", "minor-")):
         mm = _EMBLEM_RE.search(text)
         if mm:
             shapes = re.findall(r'<path[^>]*\sd="([^"]+)"', mm.group(2))

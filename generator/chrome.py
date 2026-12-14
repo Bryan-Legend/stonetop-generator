@@ -143,17 +143,29 @@ def meta_description(text: str, limit: int = 160) -> str:
     return clean[: limit - 1].rsplit(" ", 1)[0].rstrip(",.;:—-") + "…"
 
 
-def card_images(path: str) -> list[str] | None:
-    """The page's cards for its JSON-LD ``image``, square first."""
+def card_images(path: str) -> list[dict] | None:
+    """The page's images for its JSON-LD, the one Google is asked to prefer
+    first: the page's key art (generator/keyart.py) where it has some, then
+    its preview card. Each is ``{url, width, height}``."""
+    from .cards import page_key
+    from .keyart import page_art
+
+    out = []
+    art = page_art(page_key(path)[1]) if path else None
+    if art:
+        out.append({"url": f"{SITE_BASE_URL.rstrip('/')}/{art[0]}", "width": art[1], "height": art[2]})
     card = card_urls(path, SITE_BASE_URL)
-    return [card["square"], card["wide"]] if card else None
+    if card:
+        out.append({"url": card["wide"], "width": 1200, "height": 630})
+    return out or None
 
 
-def _primary_image(images: list[str]) -> dict:
-    """The square card as ``primaryImageOfPage``: Google's named way to prefer
-    an image for a result's thumbnail. ``og:image`` stays the wide card, which
-    is what link previews want. A hint only; Google makes the choice."""
-    return {"@type": "ImageObject", "url": images[0], "width": 800, "height": 800}
+def _primary_image(images: list[dict]) -> dict:
+    """``primaryImageOfPage``: Google's named way to prefer an image for a
+    result's thumbnail — the page's key art, else its preview card.
+    ``og:image`` stays the card, which is what link previews want. A hint
+    only; Google makes the choice."""
+    return {"@type": "ImageObject", **images[0]}
 
 
 def favicon_links_html(rel_prefix: str) -> str:
@@ -438,7 +450,7 @@ def page_structured_data(
             "isAccessibleForFree": True,
         }
         if images:
-            page["image"] = images
+            page["image"] = [i["url"] for i in images]
             page["primaryImageOfPage"] = _primary_image(images)
         graph += [
             _website_entity(base),
@@ -482,7 +494,7 @@ def page_structured_data(
     if description:
         article["description"] = description
     if images:
-        article["image"] = images
+        article["image"] = [i["url"] for i in images]
     if art.get("start_page"):
         # Which printed pages this one is made of, so a citation can name them.
         article["pagination"] = (
@@ -1276,6 +1288,8 @@ def page_shell(
     directory down, so its ``rel_prefix`` walks back up to the shared css/js
     and to every page not yet translated.
     """
+    from .keyart import title_art
+    body_html = title_art(body_html, slug, rel_prefix)
     ui = (locale or {}).get("ui") or UI_FALLBACK
     code = (locale or {}).get("code") or "en"
     edition = ui.get("edition") or EDITION_NAME
@@ -1607,10 +1621,12 @@ def write_localized_pages(
             if covered:
                 local_titles[slug] = title
                 from .tokens import class_token_image
+                from .keyart import popup_art
                 entry = {
                     "title": title,
                     "excerpt": page.get("description") or "",
                     "image": class_token_image(slug),
+                    "art": popup_art(slug),
                     "sections": extract_section_html_blocks(
                         body, (sections_by_slug or {}).get(slug, [])
                     ),
@@ -2638,9 +2654,9 @@ HOME_ARCANA = (
 # page, links under the blurb: a slug, or (slug, key of the label's words).
 HOME_DOORS = (
     ("new", "spring", "welcome-to-stonetop",
-     ("getting-started", "playing-the-game", "first-adventure")),
+     ("playing-the-game", "first-adventure")),
     ("playbooks", "@classes", "playbooks-inserts",
-     ("inserts", "inventory", "followers")),
+     ("inventory", "followers")),
     ("moves", "hunter", "player-moves",
      ("harm-healing", "expeditions", "homefront")),
     ("gm", "threat", "running-the-game",

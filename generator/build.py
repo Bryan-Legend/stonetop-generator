@@ -102,6 +102,7 @@ from .translate import TextMemory, check_alignment, render_translated, tag_lines
 from .reflinks import apply_reference_links
 from .tokens import class_token_image, token_html
 from .playkit import add_playkit
+from .keyart import popup_art
 
 
 class BuildClock:
@@ -1196,6 +1197,8 @@ def main(argv: list[str] | None = None) -> None:
             "book": book_id,
             "sections": section_blocks,
         }
+        if popup_art(slug):
+            previews[slug]["art"] = popup_art(slug)
         if card_preview_html:
             # Card number lives outside the card on full pages (nav chrome);
             # bake it into the preview HTML so hover popups show it too.
@@ -1301,6 +1304,8 @@ def main(argv: list[str] | None = None) -> None:
             "book": bestiary.get("book"),
             "sections": {},
         }
+        if popup_art(BESTIARY_SLUG):
+            previews[BESTIARY_SLUG]["art"] = popup_art(BESTIARY_SLUG)
         search_docs.append(
             {
                 "slug": BESTIARY_SLUG,

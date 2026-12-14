@@ -2592,6 +2592,17 @@
         ) +
         "</p></div>";
     }
+    /* A page with a title painting (generator/keyart.py) has it behind its
+       popups: the page's summary, and a section or block of it (darker
+       there, under more and smaller type). An arcanum's card keeps its own
+       face. */
+    var ofSection = !!(section && section.html);
+    var art = !isArcana && (ofSection || !data.html) && data.art;
+    bubble.classList.toggle("pv-art", !!art);
+    bubble.classList.toggle("pv-art-section", !!art && ofSection);
+    // The scrim over it is the theme's (css: --pv-s1…3).
+    if (art) bubble.style.setProperty("--pv-art-img", 'url("' + SCRIPT_BASE + "images/" + art + '")');
+    else bubble.style.removeProperty("--pv-art-img");
     /* The previews' HTML was built for the wiki root: from a language
        directory (or a sheet on another site) its relative images would miss. */
     bubble.querySelectorAll("img[src]").forEach(function (img) {
@@ -2638,6 +2649,10 @@
           var card = data && data[slug] && data[slug].html;
           if (!card || card.indexOf("arcana-card") === -1) return;
           el.innerHTML = card;
+          // The popup's "Major Arcana 4" label: the chapter needs none.
+          el.querySelectorAll(".arcana-preview-no").forEach(function (n) {
+            n.remove();
+          });
           // The card's own id would repeat the hole's.
           el.querySelectorAll("[id]").forEach(function (n) {
             if (n.id === el.id) n.removeAttribute("id");
@@ -4700,10 +4715,32 @@
     }
 
     fit();
+    // Measuring narrows the article to one column for a moment, and the pane
+    // clamps its scroll to that: a reader sent to #arcana was put back at the
+    // start of the page as soon as anything asked for a re-fit (an embedded
+    // arcanum filling in does). Put the pane back where it was — or, while
+    // the reader has not moved since arriving, back on the fragment, which
+    // the re-fit may have shifted.
+    var moved = false;
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (ev) {
+      window.addEventListener(ev, function () { moved = true; },
+        { capture: true, passive: true });
+    });
+    function refit() {
+      var pane = document.querySelector(".content-scroll");
+      var left = pane ? pane.scrollLeft : 0;
+      var top = pane ? pane.scrollTop : 0;
+      fit();
+      if (pane) {
+        pane.scrollLeft = left;
+        pane.scrollTop = top;
+      }
+      if (!moved && location.hash) scrollToFragment();
+    }
     var t = null;
     window.addEventListener("resize", function () {
       clearTimeout(t);
-      t = setTimeout(fit, 120);
+      t = setTimeout(refit, 120);
     });
   })();
 
@@ -5308,10 +5345,17 @@
      link. Delegated from the document, so popups and pages alike are
      covered without binding. */
   (function tokenViewer() {
-    var SEL = "img.stat-token";
+    // Tokens, and the paintings set into a chapter (img.key-art-img), which
+    // open at full size with their byline.
+    var SEL = "img.stat-token, img.key-art-img";
+    function isArt(t) { return t.classList.contains("key-art-img"); }
     var overlay, imgs, cap, count, prevBtn, nextBtn, list = [], at = 0, lastFocus = null;
 
     function nameOf(t) {
+      if (isArt(t)) {
+        var fc = t.closest("figure") && t.closest("figure").querySelector("figcaption");
+        return fc ? fc.textContent.replace(/\s+/g, " ").trim() : t.alt || "";
+      }
       var block = t.closest(".stat-block, .hazard-block, .move-block");
       var h = block && block.querySelector(".stat-name, h3, h4");
       if (!h) {
@@ -5388,12 +5432,16 @@
       group.forEach(function (t) {
         var i = document.createElement("img");
         i.className = "tv-img";
-        i.src = t.currentSrc || t.src;
+        var big = t.getAttribute("data-full");
+        i.src = big ? (/^([a-z]+:|\/|\.\.\/)/i.test(big) ? big : SCRIPT_BASE + big) : t.currentSrc || t.src;
         i.alt = name;
         imgs.appendChild(i);
       });
-      cap.textContent = name;
+      var fig = isArt(group[0]) && group[0].closest("figure");
+      var fc = fig && fig.querySelector("figcaption");
+      if (fc) cap.innerHTML = fc.innerHTML; else cap.textContent = name;
       cap.hidden = !name;
+      overlay.classList.toggle("tv-art", isArt(group[0]));
       var many = list.length > 1;
       prevBtn.hidden = nextBtn.hidden = count.hidden = !many;
       count.textContent = (at + 1) + " / " + list.length;
@@ -5418,7 +5466,8 @@
       list = [];
       var seen = [];
       Array.prototype.forEach.call(scope.querySelectorAll(SEL), function (n) {
-        if (n.closest("a")) return;
+        // Paintings step through paintings, tokens through tokens.
+        if (n.closest("a") || isArt(n) !== isArt(t)) return;
         var w = wrapOf(n), k = seen.indexOf(w);
         if (k < 0) { seen.push(w); list.push([n]); } else list[k].push(n);
       });

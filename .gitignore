@@ -48,3 +48,6 @@ Thumbs.db
 # <slug>`. The translation itself is i18n/corpus/<code>/…, which is tracked,
 # and the helpers the loop uses live in i18n/tools/, which is tracked too.
 i18n/_work/
+
+# source images the key art is encoded from (generator/keyart.py)
+.cache/

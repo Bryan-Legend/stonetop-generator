@@ -1,0 +1,1100 @@
+{
+ "dangers": [
+  {
+   "metid": "438159",
+   "title": "An Eruption of Vesuvius",
+   "artist": "Johan Christian Dahl",
+   "year": "1824-",
+   "file": "Johan%20Christian%20Dahl%20-%20An%20Eruption%20of%20Vesuvius%20-%202019.167.1%20-%20Metropolitan%20Museum%20of%20Art.jpg",
+   "met": "https://www.metmuseum.org/art/collection/search/438159"
+  }
+ ],
+ "sites": [
+  {
+   "metid": "10482",
+   "title": "The Parthenon",
+   "artist": "Frederic Edwin Church",
+   "year": "1871-",
+   "file": "Parthenon%20%281871%29%20Frederic%20Edwin%20Church.jpg",
+   "met": "https://www.metmuseum.org/art/collection/search/10482"
+  }
+ ],
+ "writing-moves-love-letters": [
+  {
+   "metid": "436162",
+   "title": "Sulking",
+   "artist": "Edgar Degas",
+   "year": "1870-",
+   "file": "Sulking%20MET%20DT1918.jpg",
+   "met": "https://www.metmuseum.org/art/collection/search/436162"
+  }
+ ],
+ "homefront": [
+  {
+   "metid": "435809",
+   "title": "The Harvesters",
+   "artist": "Pieter Bruegel the Elder",
+   "year": "1565-",
+   "file": "Pieter%20Bruegel%20the%20Elder-%20The%20Harvesters%20-%20Google%20Art%20Project.jpg",
+   "met": "https://www.metmuseum.org/art/collection/search/435809"
+  }
+ ],
+ "welcome-to-the-worlds-end": [
+  {
+   "metid": "10154",
+   "title": "The Rocky Mountains, Lander's Peak",
+   "artist": "Albert Bierstadt",
+   "year": "1863-",
+   "file": "1863%20-%20bierstadt%20landers%20peak.jpg",
+   "met": "https://www.metmuseum.org/art/collection/search/10154"
+  }
+ ],
+ "the-stream": [
+  {
+   "metid": "437935",
+   "title": "An Old Bridge at Hendon, Middlesex",
+   "artist": "Frederick W. Watts",
+   "year": "1828-",
+   "file": "An%20Old%20Bridge%20at%20Hendon%2C%20Middlesex%20MET%20DP169650.jpg",
+   "met": "https://www.metmuseum.org/art/collection/search/437935"
+  }
+ ],
+ "tempest-lords": [
+  {
+   "metid": "437975",
+   "title": "Sunset after a Storm on the Coast of Sicily",
+   "artist": "Andreas Achenbach",
+   "year": "1853-",
+   "file": "Andreas%20Achenbach%20-%20Sonnenuntergang%20nach%20einem%20Sturm%20an%20der%20K%C3%BCste%20von%20Sizilien.jpg",
+   "met": "https://www.metmuseum.org/art/collection/search/437975"
+  }
+ ],
+ "the-golden-oak": [
+  {
+   "metid": "438417",
+   "title": "Two men contemplating the Moon",
+   "artist": "Caspar David Friedrich",
+   "year": "1820-",
+   "file": "Friedrich%20-%20Two%20Men%20Contemplating%20the%20Moon.jpg",
+   "met": "https://www.metmuseum.org/art/collection/search/438417"
+  }
+ ],
+ "welcome-to-stonetop": [
+  {
+   "metid": "10586",
+   "title": "The Valley of Wyoming",
+   "artist": "Jasper Francis Cropsey",
+   "year": "1865-",
+   "file": "The%20Valley%20of%20Wyoming%20MET%20DT4598.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/10586"
+  }
+ ],
+ "getting-started": [
+  {
+   "metid": "Q20188398",
+   "title": "Lake Lucerne",
+   "artist": "Albert Bierstadt",
+   "year": "1858-",
+   "file": "Albert%20Bierstadt%20-%20Lake%20Lucerne%20-%20Google%20Art%20Project.jpg",
+   "museum": "National Gallery of Art",
+   "met": "http://www.wikidata.org/entity/Q20188398"
+  },
+  {
+   "metid": "Q55412514",
+   "title": "Mountain Farm in Switzerland",
+   "artist": "Knud Baade",
+   "year": "1850-",
+   "file": "Knud%20Baade%20-%20Mountain%20Farm%20in%20Switzerland%20-%20NG.M.02396%20-%20National%20Museum%20of%20Art%2C%20Architecture%20and%20Design.jpg",
+   "museum": "National Museum, Oslo",
+   "met": "http://www.wikidata.org/entity/Q55412514"
+  }
+ ],
+ "playing-the-game": [
+  {
+   "metid": "Q20427981",
+   "title": "The View from the Temple of Athena on the Acropolis",
+   "artist": "Martinus Rørbye",
+   "year": "1844-",
+   "file": "Martinus%20R%C3%B8rbye%2C%20Udsigt%20fra%20Athenatemplet%20p%C3%A5%20Akropolis%2C%201844%2C%20KMS3769%2C%20Statens%20Museum%20for%20Kunst.jpg",
+   "museum": "National Gallery of Denmark",
+   "met": "http://www.wikidata.org/entity/Q20427981"
+  },
+  {
+   "metid": "Q20487396",
+   "title": "Dutch Tavern Scene",
+   "artist": "Johan Mengels Culverhouse",
+   "year": "1846-",
+   "file": "Johann%20Mongles%20Culverhouse%20-%20Dutch%20Tavern%20Scene%20-%201978.122%20-%20Smithsonian%20American%20Art%20Museum.jpg",
+   "museum": "Smithsonian American Art Museum",
+   "met": "http://www.wikidata.org/entity/Q20487396"
+  },
+  {
+   "metid": "Q18600080",
+   "title": "Resting at a Tavern",
+   "artist": "Jan van Goyen",
+   "year": "1633-",
+   "file": "Resting%20at%20a%20Tavern%20%28Jan%20Josephsz.%20van%20Goyen%29%20-%20Nationalmuseum%20-%2017445.tif",
+   "museum": "Nationalmuseum, Stockholm",
+   "met": "http://www.wikidata.org/entity/Q18600080"
+  },
+  {
+   "metid": "Q20789866",
+   "title": "Winter Landscape: Gathering Wood",
+   "artist": "",
+   "year": "1859-",
+   "file": "George%20Henry%20Durrie%20-%20Winter%20Landscape%2C%20Gathering%20Wood%20-%2046.853%20-%20Museum%20of%20Fine%20Arts.jpg",
+   "museum": "Museum of Fine Arts, Boston",
+   "met": "http://www.wikidata.org/entity/Q20789866"
+  },
+  {
+   "metid": "Q20268563",
+   "title": "River Scene with the \"Swan\" Tavern",
+   "artist": "Jan van Goyen",
+   "year": "1646-",
+   "file": "Jan%20Josefsz%20van%20Goyen%20-%20River%20Scene%20with%20the%20%22Swan%22%20Tavern%20-%20KMS3714%20-%20Statens%20Museum%20for%20Kunst.jpg",
+   "museum": "National Gallery of Denmark",
+   "met": "http://www.wikidata.org/entity/Q20268563"
+  },
+  {
+   "metid": "11309",
+   "title": "Gathering Storm on Long Island Sound",
+   "artist": "John Frederick Kensett",
+   "year": "1872-",
+   "file": "Gathering%20Storm%20on%20Long%20Island%20Sound%20MET%20ap74.39.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/11309"
+  },
+  {
+   "metid": "Q56669241",
+   "title": "Landscape with Figures",
+   "artist": "Nicolaes Pieterszoon Berchem",
+   "year": "1657-",
+   "file": "Nicolaes%20Berchem%20-%20Landscape%20with%20Figures%201855N08712%205YBBF.jpg",
+   "museum": "Getty Museum",
+   "met": "http://www.wikidata.org/entity/Q56669241"
+  }
+ ],
+ "running-the-game": [
+  {
+   "metid": "Q20188398",
+   "title": "Lake Lucerne",
+   "artist": "Albert Bierstadt",
+   "year": "1858-",
+   "file": "Albert%20Bierstadt%20-%20Lake%20Lucerne%20-%20Google%20Art%20Project.jpg",
+   "museum": "National Gallery of Art",
+   "met": "http://www.wikidata.org/entity/Q20188398"
+  },
+  {
+   "metid": "436827",
+   "title": "Sunset on the Rhine",
+   "artist": "Barend Cornelis Koekkoek",
+   "year": "1853-",
+   "file": "Sunset%20on%20the%20Rhine%20MET%20DP143198.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/436827"
+  },
+  {
+   "metid": "Q4292427",
+   "title": "Ruins of the Oybin",
+   "artist": "Caspar David Friedrich",
+   "year": "1835-",
+   "file": "Caspar%20David%20Friedrich%20011.jpg",
+   "museum": "Hermitage",
+   "met": "http://www.wikidata.org/entity/Q4292427"
+  },
+  {
+   "metid": "Q56879420",
+   "title": "Twilight in the Wilderness",
+   "artist": "Frederic Edwin Church",
+   "year": "1860-",
+   "file": "Frederic%20Edwin%20Church%20-%20Twilight%20in%20the%20Wilderness.jpg",
+   "museum": "Cleveland Museum of Art",
+   "met": "http://www.wikidata.org/entity/Q56879420"
+  }
+ ],
+ "player-moves": [
+  {
+   "metid": "Q19636500",
+   "title": "The Combat of the Giaour and Hassan",
+   "artist": "Eugène Delacroix",
+   "year": "1826-",
+   "file": "Eug%C3%A8ne%20Delacroix%20-%20Combat%20du%20Giaour%20et%20Hassan%20%281826%29.jpg",
+   "museum": "Art Institute of Chicago",
+   "met": "http://www.wikidata.org/entity/Q19636500"
+  },
+  {
+   "metid": "Q17493547",
+   "title": "Tombs of the Fallen in the Fight for Independence",
+   "artist": "Caspar David Friedrich",
+   "year": "1812-",
+   "file": "Caspar%20David%20Friedrich%20-%20Grabmale%20alter%20Helden.jpg",
+   "museum": "Hamburger Kunsthalle",
+   "met": "http://www.wikidata.org/entity/Q17493547"
+  },
+  {
+   "metid": "437526",
+   "title": "A Forest at Dawn with a Deer Hunt",
+   "artist": "Peter Paul Rubens",
+   "year": "1635-",
+   "file": "A%20Forest%20at%20Dawn%20with%20a%20Deer%20Hunt%20MET%20DT4532.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/437526"
+  }
+ ],
+ "harm-healing": [
+  {
+   "metid": "Q27971265",
+   "title": "Sick Woman at the Doctor's",
+   "artist": "Gerrit Dou",
+   "year": "1665-",
+   "file": "Gerard%20Dou%20-%20Sick%20Woman%20and%20her%20Physician.jpeg",
+   "museum": "Hermitage",
+   "met": "http://www.wikidata.org/entity/Q27971265"
+  },
+  {
+   "metid": "437776",
+   "title": "The Good Samaritan",
+   "artist": "David Teniers the Younger",
+   "year": "1651-",
+   "file": "%27The%20Good%20Samaritan%27%20by%20David%20Teniers%20the%20younger%20after%20Francesco%20Bassano.JPG",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/437776"
+  }
+ ],
+ "first-adventure": [
+  {
+   "metid": "10796",
+   "title": "River Scene",
+   "artist": "Asher Brown Durand",
+   "year": "1854-",
+   "file": "Durand%20Asher%20B%20River%20Scene.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/10796"
+  },
+  {
+   "metid": "10786",
+   "title": "The Beeches",
+   "artist": "Asher Brown Durand",
+   "year": "1845-",
+   "file": "Asher%20Durand%20-%20The%20Beeches.JPG",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/10786"
+  },
+  {
+   "metid": "Q23758099",
+   "title": "Hadleigh Castle, The Mouth of the Thames--Morning after a Stormy Night",
+   "artist": "John Constable",
+   "year": "1829-",
+   "file": "John%20Constable%20-%20Hadleigh%20Castle%2C%20The%20Mouth%20of%20the%20Thames--Morning%20after%20a%20Stormy%20Night%20-%20Google%20Art%20Project.jpg",
+   "museum": "Yale Center for British Art",
+   "met": "http://www.wikidata.org/entity/Q23758099"
+  }
+ ],
+ "appendix-b-artifact-creation": [
+  {
+   "metid": "Q19935956",
+   "title": "The Alchemist",
+   "artist": "Adriaen van Ostade",
+   "year": "1661-",
+   "file": "Adriaen%20van%20Ostade%20-%20Alchemist%20-%20WGA16738.jpg",
+   "museum": "National Gallery, London",
+   "met": "http://www.wikidata.org/entity/Q19935956"
+  }
+ ],
+ "appendix-a-ages-of-the-world": [
+  {
+   "metid": "Q16934315",
+   "title": "The Destruction of Pompeii and Herculaneum",
+   "artist": "John Martin",
+   "year": "1822-",
+   "file": "Destruction%20of%20Pompeii%20and%20Herculaneum.jpg",
+   "museum": "National Gallery, London",
+   "met": "http://www.wikidata.org/entity/Q16934315"
+  }
+ ],
+ "the-whitefang-mountains": [
+  {
+   "metid": "10158",
+   "title": "Sunrise on the Matterhorn",
+   "artist": "Albert Bierstadt",
+   "year": "1850-",
+   "file": "Bierstadt%20Albert%20Sunrise%20on%20the%20Matterhorn.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/10158"
+  },
+  {
+   "metid": "Q116180643",
+   "title": "Winter",
+   "artist": "Knud Baade",
+   "year": "1834-",
+   "file": "Knud%20Baade%20-%20Winter%20-%20NMK.2022.0384%20-%20National%20Museum%20of%20Art%2C%20Architecture%20and%20Design.jpg",
+   "museum": "National Museum, Oslo",
+   "met": "http://www.wikidata.org/entity/Q116180643"
+  }
+ ],
+ "vor-svetelik": [
+  {
+   "metid": "Q19912601",
+   "title": "Fanciful Landscape",
+   "artist": "Thomas Doughty",
+   "year": "1834-",
+   "file": "Fanciful%20Landscape-1834-Thomas%20Doughty.jpg",
+   "museum": "National Gallery of Art",
+   "met": "http://www.wikidata.org/entity/Q19912601"
+  }
+ ],
+ "titan-bones": [
+  {
+   "metid": "10500",
+   "title": "A View near Tivoli (Morning)",
+   "artist": "Thomas Cole",
+   "year": "1832-",
+   "file": "Cole%20Thomas%20A%20View%20near%20Tivoli%20%28Morning%201832.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/10500"
+  }
+ ],
+ "three-coven-lake": [
+  {
+   "metid": "10945",
+   "title": "Isola Bella In Lago Maggiore",
+   "artist": "Sanford Robinson Gifford",
+   "year": "1871-",
+   "file": "Gifford%20Sanford%20Robinson%20Isola%20Bella%20In%20Lago%20Maggiore.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/10945"
+  }
+ ],
+ "blackwater-lake": [
+  {
+   "metid": "Q55424031",
+   "title": "The Elbe in Moonlight",
+   "artist": "Johan Christian Dahl",
+   "year": "1846-",
+   "file": "Johan%20Christian%20Dahl%20-%20The%20Elbe%20in%20Moonlight%20-%20NG.M.00426-030%20-%20National%20Museum%20of%20Art%2C%20Architecture%20and%20Design.jpg",
+   "museum": "National Museum, Oslo",
+   "met": "http://www.wikidata.org/entity/Q55424031"
+  }
+ ],
+ "gordins-delve": [
+  {
+   "metid": "Q18573424",
+   "title": "In the Quarry. Motif from Switzerland",
+   "artist": "Axel Jungstedt",
+   "year": "1886-",
+   "file": "Axel%20Jungstedt.-%20I%20stenbrottet..jpg",
+   "museum": "Nationalmuseum, Stockholm",
+   "met": "http://www.wikidata.org/entity/Q18573424"
+  },
+  {
+   "metid": "Q18601432",
+   "title": "Copper Foundry at the Falun Mine",
+   "artist": "Pehr Hilleström",
+   "year": "",
+   "file": "Copper%20Foundry%20at%20the%20Falun%20Mine%20%28Pehr%20Hillestr%C3%B6m%20d.%C3%A4.%29%20-%20Nationalmuseum%20-%2023796.tif",
+   "museum": "Nationalmuseum, Stockholm",
+   "met": "http://www.wikidata.org/entity/Q18601432"
+  }
+ ],
+ "the-great-wood": [
+  {
+   "metid": "10790",
+   "title": "In the Woods",
+   "artist": "Asher Brown Durand",
+   "year": "1855-",
+   "file": "Durand%20Asher%20B%20In%20The%20Woods.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/10790"
+  }
+ ],
+ "lygos-and-the-south": [
+  {
+   "metid": "Q20354689",
+   "title": "Ruins of an Ancient City",
+   "artist": "John Martin",
+   "year": "1810-",
+   "file": "John%20Martin%20-%20Ruins%20of%20an%20Ancient%20City%20-%201981.13%20-%20Cleveland%20Museum%20of%20Art.tiff",
+   "museum": "Cleveland Museum of Art",
+   "met": "http://www.wikidata.org/entity/Q20354689"
+  }
+ ],
+ "fae": [
+  {
+   "metid": "Q23738993",
+   "title": "Puck and Fairies, from \"A Midsummer Night's Dream\"",
+   "artist": "Joseph Noel Paton",
+   "year": "1850-",
+   "file": "Joseph%20Noel%20Paton%20-%20Puck%20and%20Fairies%2C%20from%20%22A%20Midsummer%20Night%27s%20Dream%22%20-%20Google%20Art%20Project.jpg",
+   "museum": "Yale Center for British Art",
+   "met": "http://www.wikidata.org/entity/Q23738993"
+  },
+  {
+   "metid": "Q18686639",
+   "title": "Titania and Bottom",
+   "artist": "Henry Fuseli",
+   "year": "1790-",
+   "file": "Henry%20Fuseli%20-%20Titania%20and%20Bottom%20-%20Google%20Art%20Project.jpg",
+   "museum": "National Gallery, London",
+   "met": "http://www.wikidata.org/entity/Q18686639"
+  }
+ ],
+ "death-and-the-undying": [
+  {
+   "metid": "Q27700942",
+   "title": "Emblem of Death",
+   "artist": "Pieter Steenwijck",
+   "year": "1635-",
+   "file": "Steenwijck-emblema%20de%20la%20muerte-prado.jpg",
+   "museum": "Prado",
+   "met": "http://www.wikidata.org/entity/Q27700942"
+  }
+ ],
+ "threats": [
+  {
+   "metid": "Q2666439",
+   "title": "Morning in a Pine Forest",
+   "artist": "Ivan Shishkin",
+   "year": "1889-",
+   "file": "Shishkin%2C%20Ivan%20-%20Morning%20in%20a%20Pine%20Forest.jpg",
+   "museum": "Tretyakov Gallery",
+   "met": "http://www.wikidata.org/entity/Q2666439"
+  }
+ ],
+ "expeditions": [
+  {
+   "metid": "Q19917812",
+   "title": "An Italianate Landscape with Travelers on a Path",
+   "artist": "Jan Both",
+   "year": "1645-",
+   "file": "Both%2C%20Jan%20-%20An%20Italianate%20Landscape%20with%20Travelers%20on%20a%20Path%20-%20Museum%20of%20Fine%20Arts%2C%20Boston.jpg",
+   "museum": "Museum of Fine Arts, Boston",
+   "met": "http://www.wikidata.org/entity/Q19917812"
+  },
+  {
+   "metid": "Q20188717",
+   "title": "Buffalo Trail: The Impending Storm",
+   "artist": "Albert Bierstadt",
+   "year": "1869-",
+   "file": "Albert%20Bierstadt%20-%20Buffalo%20Trail%2C%20The%20Impending%20Storm.jpg",
+   "museum": "National Gallery of Art",
+   "met": "http://www.wikidata.org/entity/Q20188717"
+  },
+  {
+   "metid": "10150",
+   "title": "Merced River, Yosemite Valley",
+   "artist": "Albert Bierstadt",
+   "year": "1866-",
+   "file": "Bierstadt%20Albert%20Merced%20River%20Yosemite%20Valley.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/10150"
+  },
+  {
+   "metid": "10154",
+   "title": "The Rocky Mountains, Lander's Peak",
+   "artist": "Albert Bierstadt",
+   "year": "1863-",
+   "file": "1863%20-%20bierstadt%20landers%20peak.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/10154"
+  },
+  {
+   "metid": "10497",
+   "title": "The Oxbow",
+   "artist": "Thomas Cole",
+   "year": "1836-",
+   "file": "Cole%20Thomas%20The%20Oxbow%20%28The%20Connecticut%20River%20near%20Northampton%201836%29.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/10497"
+  }
+ ],
+ "npcs-followers": [
+  {
+   "metid": "435702",
+   "title": "The Horse Fair",
+   "artist": "Rosa Bonheur",
+   "year": "1853-",
+   "file": "Rosa%20Bonheur%2C%20The%20Horse%20Fair%2C%201852%E2%80%9355.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/435702"
+  },
+  {
+   "metid": "Q20881118",
+   "title": "Landscape with Peasants Playing Bowls Outside an Inn",
+   "artist": "David Teniers the Younger",
+   "year": "1660-",
+   "file": "David%20Teniers%20%28II%29%20-%20Landscape%20with%20Peasants%20Playing%20Bowls%20Outside%20an%20Inn%2C%20LACMA%2046.49.4.jpg",
+   "museum": "LACMA",
+   "met": "http://www.wikidata.org/entity/Q20881118"
+  }
+ ],
+ "the-game-ongoing": [
+  {
+   "metid": "Q21980572",
+   "title": "Winter at the Sognefjord",
+   "artist": "Johan Christian Dahl",
+   "year": "1827-",
+   "file": "Johan%20Christian%20Dahl%20-%20Winter%20at%20the%20Sognefjord%20-%20Google%20Art%20Project.jpg",
+   "museum": "National Museum, Oslo",
+   "met": "http://www.wikidata.org/entity/Q21980572"
+  },
+  {
+   "metid": "437269",
+   "title": "January: Cernay, near Rambouillet",
+   "artist": "Léon Germain Pelouse",
+   "year": "1874-",
+   "file": "January-%20Cernay%2C%20near%20Rambouillet%20MET%20ep87.24.R.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/437269"
+  }
+ ],
+ "the-crombil": [
+  {
+   "metid": "13065",
+   "title": "Lair of the Sea Serpent",
+   "artist": "Elihu Vedder",
+   "year": "1899-",
+   "file": "Lair%20of%20the%20Sea%20Serpent%20MET%20ap1976.106.1.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/13065"
+  }
+ ],
+ "the-labyrinth": [
+  {
+   "metid": "Q18601430",
+   "title": "Prins Gustav's Gallery in the Falun Copper Mine",
+   "artist": "Pehr Hilleström",
+   "year": "",
+   "file": "Prins%20Gustav%27s%20Gallery%20in%20the%20Falun%20Copper%20Mine%20%28Pehr%20Hillestr%C3%B6m%20d.%C3%A4.%29%20-%20Nationalmuseum%20-%2023795.tif",
+   "museum": "Nationalmuseum, Stockholm",
+   "met": "http://www.wikidata.org/entity/Q18601430"
+  }
+ ],
+ "the-village-of-stonetop": [
+  {
+   "metid": "10481",
+   "title": "Heart of the Andes",
+   "artist": "Frederic Edwin Church",
+   "year": "1859-",
+   "file": "Church%20Heart%20of%20the%20Andes.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/10481"
+  }
+ ],
+ "bestiary": [
+  {
+   "metid": "Q20475372",
+   "title": "Among the Sierra Nevada, California",
+   "artist": "Albert Bierstadt",
+   "year": "1868-",
+   "file": "Bierstadt%20-%20Among%20the%20Sierra%20Nevada%20Mountains%20-%201868.jpg",
+   "museum": "Smithsonian American Art Museum",
+   "met": "http://www.wikidata.org/entity/Q20475372"
+  }
+ ],
+ "ustrina": [
+  {
+   "metid": "321146",
+   "title": "Negro Masks",
+   "artist": "",
+   "year": "1932-",
+   "file": "%27Negro%20Masks%27%20by%20Malvin%20Gray%20Johnson%2C%201932%2C%20Hampton%20University%20Museum%2C%2067.281.JPG",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/321146"
+  }
+ ],
+ "useful-or-valuable-flora": [
+  {
+   "metid": "Q19973300",
+   "title": "Passion Flowers and Hummingbirds",
+   "artist": "Martin Johnson Heade",
+   "year": "1870-",
+   "file": "MJ%20Heade%20Passion%20Flowers%20and%20Hummingbirds.jpg",
+   "museum": "Museum of Fine Arts, Boston",
+   "met": "http://www.wikidata.org/entity/Q19973300"
+  }
+ ],
+ "the-steplands": [
+  {
+   "metid": "10154",
+   "title": "The Rocky Mountains, Lander's Peak",
+   "artist": "Albert Bierstadt",
+   "year": "1863-",
+   "file": "1863%20-%20bierstadt%20landers%20peak.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/10154"
+  }
+ ],
+ "spirits-of-the-wild": [
+  {
+   "metid": "Q28541094",
+   "title": "Nymphs and Satyrs",
+   "artist": "George Frederic Watts",
+   "year": "1840-",
+   "file": "George%20Frederic%20Watts%20%281817-1904%29%20-%20Nymphs%20and%20Satyrs%20-%20N04557%20-%20National%20Gallery.jpg",
+   "museum": "National Gallery, London",
+   "met": "http://www.wikidata.org/entity/Q28541094"
+  }
+ ],
+ "the-ruined-tower": [
+  {
+   "metid": "Q5637936",
+   "title": "Hadleigh Castle (sketch)",
+   "artist": "John Constable",
+   "year": "1828-",
+   "file": "John%20Constable%20%281776-1837%29%20-%20Sketch%20for%20%27Hadleigh%20Castle%27%20-%20N04810%20-%20National%20Gallery.jpg",
+   "museum": "National Gallery, London",
+   "met": "http://www.wikidata.org/entity/Q5637936"
+  },
+  {
+   "metid": "Q20273922",
+   "title": "Landscape with the Ruins of the Castle of Egmond",
+   "artist": "Jacob van Ruisdael",
+   "year": "1655-",
+   "file": "Jacob%20van%20Ruisdael%20-%20Landscape%20with%20the%20Ruins%20of%20the%20Castle%20of%20Egmond.jpg",
+   "museum": "Art Institute of Chicago",
+   "met": "http://www.wikidata.org/entity/Q20273922"
+  }
+ ],
+ "rime-lords": [
+  {
+   "metid": "437123",
+   "title": "Ice Floes",
+   "artist": "Claude Monet",
+   "year": "1893-",
+   "file": "Ice%20Floes%20MET%20DT2158.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/437123"
+  }
+ ],
+ "red-groves": [
+  {
+   "metid": "11894",
+   "title": "Indian Summer",
+   "artist": "William Trost Richards",
+   "year": "1875-",
+   "file": "Indian%20Summer%20MET%20DT276257.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/11894"
+  }
+ ],
+ "primordial-powers": [
+  {
+   "metid": "Q19900658",
+   "title": "Expulsion from the Garden of Eden",
+   "artist": "Thomas Cole",
+   "year": "1828-",
+   "file": "Cole%20Thomas%20Expulsion%20from%20the%20Garden%20of%20Eden%201828.jpg",
+   "museum": "Museum of Fine Arts, Boston",
+   "met": "http://www.wikidata.org/entity/Q19900658"
+  },
+  {
+   "metid": "Q7767151",
+   "title": "The Subsiding of the Waters of the Deluge",
+   "artist": "Thomas Cole",
+   "year": "1829-",
+   "file": "Thomas%20Cole%20-%20Subsiding%20of%20the%20Waters%20of%20the%20Deluge%20-%20Smithsonian.jpg",
+   "museum": "Smithsonian American Art Museum",
+   "met": "http://www.wikidata.org/entity/Q7767151"
+  }
+ ],
+ "the-pale-hunter": [
+  {
+   "metid": "Q18684863",
+   "title": "Deer and Deer Hounds in a Mountain Torrent",
+   "artist": "Edwin Landseer",
+   "year": "1832-",
+   "file": "Sir%20Edwin%20Henry%20Landseer%20-%20Deer%20and%20Deer%20Hounds%20in%20a%20Mountain%20Torrent%20-%20Google%20Art%20Project.jpg",
+   "museum": "National Gallery, London",
+   "met": "http://www.wikidata.org/entity/Q18684863"
+  }
+ ],
+ "south-manmarch": [
+  {
+   "metid": "Q26706624",
+   "title": "A Landscape with a Carriage and Horsemen at a Pool",
+   "artist": "Salomon van Ruysdael",
+   "year": "1659-",
+   "file": "Salomon%20van%20Ruysdael%20%28c.1602-1670%29%20-%20A%20Landscape%20with%20a%20Carriage%20and%20Horsemen%20at%20a%20Pool%20-%20NG1344%20-%20National%20Gallery.jpg",
+   "museum": "National Gallery, London",
+   "met": "http://www.wikidata.org/entity/Q26706624"
+  }
+ ],
+ "north-manmarch": [
+  {
+   "metid": "Q20189937",
+   "title": "The Last of the Buffalo",
+   "artist": "Albert Bierstadt",
+   "year": "1888-",
+   "file": "The%20Last%20of%20the%20Buffalo%20by%20Albert%20Bierstadt%2C%201888%20-%20Corcoran%20Gallery%20of%20Art%20-%20DSC01114.JPG",
+   "museum": "National Gallery of Art",
+   "met": "http://www.wikidata.org/entity/Q20189937"
+  }
+ ],
+ "the-maw": [
+  {
+   "metid": "Q23699879",
+   "title": "Cavern, near Naple",
+   "artist": "Joseph Wright of Derby",
+   "year": "1774-",
+   "file": "Joseph%20Wright%20of%20Derby%20-%20Cavern%2C%20near%20Naples%20-%20Google%20Art%20Project.jpg",
+   "museum": "Yale Center for British Art",
+   "met": "http://www.wikidata.org/entity/Q23699879"
+  }
+ ],
+ "the-makers-roads": [
+  {
+   "metid": "Q20188398",
+   "title": "Lake Lucerne",
+   "artist": "Albert Bierstadt",
+   "year": "1858-",
+   "file": "Albert%20Bierstadt%20-%20Lake%20Lucerne%20-%20Google%20Art%20Project.jpg",
+   "museum": "National Gallery of Art",
+   "met": "http://www.wikidata.org/entity/Q20188398"
+  },
+  {
+   "metid": "Q55412273",
+   "title": "Nigardsbreen i Justedalen",
+   "artist": "Knud Baade",
+   "year": "1846-",
+   "file": "Knud%20Baade%20-%20Nigardsbreen%20i%20Justedalen%20-%20NG.M.04486%20-%20National%20Museum%20of%20Art%2C%20Architecture%20and%20Design.jpg",
+   "museum": "National Museum, Oslo",
+   "met": "http://www.wikidata.org/entity/Q55412273"
+  }
+ ],
+ "the-makers": [
+  {
+   "metid": "Q5801212",
+   "title": "Olympus: The Fall of the Giants",
+   "artist": "Francisco Bayeu",
+   "year": "1764-",
+   "file": "El%20Olimpo%20batalla%20con%20los%20gigantes.jpg",
+   "museum": "Prado",
+   "met": "http://www.wikidata.org/entity/Q5801212"
+  }
+ ],
+ "huffel-peaks": [
+  {
+   "metid": "10149",
+   "title": "Canadian Rockies (Lake Louise)",
+   "artist": "Albert Bierstadt",
+   "year": "1850-",
+   "file": "Bierstadt%20Albert%20Canadian%20Rockies%20Lake%20Louise.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/10149"
+  }
+ ],
+ "helior-the-daybringer": [
+  {
+   "metid": "436843",
+   "title": "Apollo and Aurora",
+   "artist": "Gerard de Lairesse",
+   "year": "1671-",
+   "file": "1671%20G%C3%A9rard%20de%20Lairesse%20-%20Apollo%20and%20Aurora.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/436843"
+  }
+ ],
+ "gods-and-religion": [
+  {
+   "metid": "Q21723159",
+   "title": "Landscape with the Ruins of the Round Temple, with a Statue of Venus and a Monument to Marcus Aurelius",
+   "artist": "Hubert Robert",
+   "year": "1789-",
+   "file": "Hubert%20Robert%20-%20Landscape%20with%20the%20Ruins%20of%20the%20Round%20Temple%2C%20with%20a%20Statue%20of%20Venus%20and%20a%20Monument%20to%20Marcus%20Aurelius.jpg",
+   "museum": "Hermitage",
+   "met": "http://www.wikidata.org/entity/Q21723159"
+  }
+ ],
+ "the-frozen-wastes": [
+  {
+   "metid": "10207",
+   "title": "An Arctic Summer: Boring though the Pack in Melville Bay",
+   "artist": "William Bradford",
+   "year": "1871-",
+   "file": "1871%20Bradford%20Arctic%20Summer%20anagoria.JPG",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/10207"
+  }
+ ],
+ "forge-lords": [
+  {
+   "metid": "Q21727787",
+   "title": "Venus at the Forge of Vulcan (Allegory of the Fire)",
+   "artist": "Jan van Kessel the Elder",
+   "year": "1662-",
+   "file": "Jan%20van%20Kessel%20%28I%29%20-%20Venus%20at%20the%20Forge%20of%20Vulcan%20-%20WGA12152.jpg",
+   "museum": "Hermitage",
+   "met": "http://www.wikidata.org/entity/Q21727787"
+  }
+ ],
+ "forest-folk": [
+  {
+   "metid": "10790",
+   "title": "In the Woods",
+   "artist": "Asher Brown Durand",
+   "year": "1855-",
+   "file": "Durand%20Asher%20B%20In%20The%20Woods.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/10790"
+  }
+ ],
+ "the-foothills": [
+  {
+   "metid": "10793",
+   "title": "Landscape—Scene from \"Thanatopsis\"",
+   "artist": "Asher Brown Durand",
+   "year": "1850-",
+   "file": "Asher%20Brown%20Durand%20-%20Landscape%2C%20Scene%20from%20%22Thanatopsis%22.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/10793"
+  }
+ ],
+ "fomoraij": [
+  {
+   "metid": "Q20354444",
+   "title": "Fallen Angels in Hell",
+   "artist": "John Martin",
+   "year": "1841-",
+   "file": "John%20Martin%20002.jpg",
+   "museum": "National Gallery, London",
+   "met": "http://www.wikidata.org/entity/Q20354444"
+  }
+ ],
+ "the-flats": [
+  {
+   "metid": "11053",
+   "title": "Newburyport Meadows",
+   "artist": "Martin Johnson Heade",
+   "year": "1876-",
+   "file": "Martin%20Johnson%20Heade%20-%20Newburyport%20Meadows%20ATC.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/11053"
+  }
+ ],
+ "ferriers-fen": [
+  {
+   "metid": "Q20738803",
+   "title": "View, Dismal Swamp, North Carolina",
+   "artist": "Régis François Gignoux",
+   "year": "1850-",
+   "file": "R%C3%A9gis%20Fran%C3%A7ois%20Gignoux%20-%20View%2C%20Dismal%20Swamp%2C%20North%20Carolina.jpg",
+   "museum": "Museum of Fine Arts, Boston",
+   "met": "http://www.wikidata.org/entity/Q20738803"
+  }
+ ],
+ "the-dread-river": [
+  {
+   "metid": "10497",
+   "title": "The Oxbow",
+   "artist": "Thomas Cole",
+   "year": "1836-",
+   "file": "Cole%20Thomas%20The%20Oxbow%20%28The%20Connecticut%20River%20near%20Northampton%201836%29.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/10497"
+  }
+ ],
+ "danu-the-earth-mother": [
+  {
+   "metid": "Q20181625",
+   "title": "Landscape with Ceres (Allegory of Earth)",
+   "artist": "Jan Brueghel the Younger",
+   "year": "1630-",
+   "file": "Jan%20Brueghel%20the%20Younger%2C%20Hendrik%20van%20Balen%20-%20Landscape%20with%20Ceres%20%28Allegory%20of%20Earth%29%20-%2071.PB.29%20-%20J.%20Paul%20Getty%20Museum.jpg",
+   "museum": "Getty Museum",
+   "met": "http://www.wikidata.org/entity/Q20181625"
+  }
+ ],
+ "crinwin": [
+  {
+   "metid": "Q20184753",
+   "title": "Landscape with the Temptation of Saint Anthony",
+   "artist": "Roelant Savery",
+   "year": "1617-",
+   "file": "Roelandt%20Savery%20-%20Landscape%20with%20the%20Temptation%20of%20Saint%20Anthony%20-%202008.73%20-%20J.%20Paul%20Getty%20Museum.jpg",
+   "museum": "Getty Museum",
+   "met": "http://www.wikidata.org/entity/Q20184753"
+  }
+ ],
+ "barrow-builders": [
+  {
+   "metid": "Q3664409",
+   "title": "Cenotaph to the Memory of Sir Joshua Reynolds",
+   "artist": "John Constable",
+   "year": "1836-",
+   "file": "John%20Constable%20-%20Cenotaph%20to%20the%20Memory%20of%20Sir%20Joshua%20Reynolds%20-%20Google%20Art%20Project.jpg",
+   "museum": "National Gallery, London",
+   "met": "http://www.wikidata.org/entity/Q3664409"
+  }
+ ],
+ "barrier-pass": [
+  {
+   "metid": "10151",
+   "title": "Mountain Scene",
+   "artist": "Albert Bierstadt",
+   "year": "1880-",
+   "file": "Bierstadt%20Albert%20Mountain%20Scene.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/10151"
+  },
+  {
+   "metid": "Q16641825",
+   "title": "Daryal pass. Moonlight Night",
+   "artist": "Arkhip Kuindzhi",
+   "year": "1890-",
+   "file": "Kuindzhi%20Daryal%20pass%201890%201895.jpg",
+   "museum": "Tretyakov Gallery",
+   "met": "http://www.wikidata.org/entity/Q16641825"
+  }
+ ],
+ "aratis-the-lawkeeper": [
+  {
+   "metid": "437467",
+   "title": "Pallas Athena and the Herdsman's Dogs",
+   "artist": "",
+   "year": "1876-",
+   "file": "Pallas%20Athena%20and%20the%20Herdsman%27s%20Dogs%20MET%20DP169386.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/437467"
+  }
+ ],
+ "maps": [
+  {
+   "metid": "Q19960942",
+   "title": "The Geographer and the Naturalist",
+   "artist": "Adriaen van Stalbemt",
+   "year": "1585-",
+   "file": "Hieronymus%20Francken%20%28II%29%20or%20Adriaan%20van%20Stalbemt%20-%20The%20Geographer%20and%20the%20Naturalist.jpg",
+   "museum": "Prado",
+   "met": "http://www.wikidata.org/entity/Q19960942"
+  }
+ ],
+ "discoveries": [
+  {
+   "metid": "782303",
+   "title": "Imaginary View with a Tomb by the Lagoon",
+   "artist": "Giovanni Antonio Canal",
+   "year": "1741-",
+   "file": "Canaletto%20%28Giovanni%20Antonio%20Canal%29%20-%20Imaginary%20View%20with%20a%20Tomb%20by%20the%20Lagoon%20-%202018.289.1%20-%20Metropolitan%20Museum%20of%20Art.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/782303"
+  }
+ ],
+ "playbooks-inserts": [
+  {
+   "metid": "Q20188414",
+   "title": "Autumn - On the Hudson River",
+   "artist": "Jasper Francis Cropsey",
+   "year": "1860-",
+   "file": "Autumn--On%20the%20Hudson%20River-1860-Jasper%20Francis%20Cropsey.jpg",
+   "museum": "National Gallery of Art",
+   "met": "http://www.wikidata.org/entity/Q20188414"
+  }
+ ],
+ "stone-lords": [
+  {
+   "metid": "Q20188013",
+   "title": "The Spirit of War",
+   "artist": "Jasper Francis Cropsey",
+   "year": "1851-",
+   "file": "The%20Spirit%20of%20War-1851-Jasper%20Francis%20Cropsey.jpg",
+   "museum": "National Gallery of Art",
+   "met": "http://www.wikidata.org/entity/Q20188013"
+  }
+ ],
+ "tor-the-rain-maker": [
+  {
+   "metid": "Q311243",
+   "title": "Wanderer above the Sea younes non non non ci je ne le connais plus je t envoie moi",
+   "artist": "Caspar David Friedrich",
+   "year": "1817-",
+   "file": "Friedrich%2C%20Caspar%20David%20-%20Wanderer%20%C3%BCber%20dem%20Nebelmeer.jpg",
+   "museum": "Hamburger Kunsthalle",
+   "met": "http://www.wikidata.org/entity/Q311243"
+  }
+ ],
+ "waystones": [
+  {
+   "metid": "Q137929449",
+   "title": "Landscape with Megalithic Grave",
+   "artist": "Carl Julius von Leypold",
+   "year": "1837-",
+   "file": "Carl%20Julius%20von%20Leypold%20-%20Landschaft%20mit%20H%C3%BCnengrab%20%28um%201835-40%29.jpg",
+   "museum": "Alte Nationalgalerie",
+   "met": "http://www.wikidata.org/entity/Q137929449"
+  }
+ ],
+ "the-things-below": [
+  {
+   "metid": "Q20354600",
+   "title": "The Last Judgement (study)",
+   "artist": "John Martin",
+   "year": "1851-",
+   "file": "John%20Martin%20-%20The%20Last%20Judgement%20%28study%29%20-%20Google%20Art%20Project.jpg",
+   "museum": "Yale Center for British Art",
+   "met": "http://www.wikidata.org/entity/Q20354600"
+  },
+  {
+   "metid": "Q28540747",
+   "title": "The Destruction of Sodom",
+   "artist": "J. M. W. Turner",
+   "year": "1805-",
+   "file": "Joseph%20Mallord%20William%20Turner%20%281775-1851%29%20-%20The%20Destruction%20of%20Sodom%20-%20N00474%20-%20National%20Gallery.jpg",
+   "museum": "National Gallery, London",
+   "met": "http://www.wikidata.org/entity/Q28540747"
+  },
+  {
+   "metid": "Q18685642",
+   "title": "Chaos",
+   "artist": "George Frederic Watts",
+   "year": "1875-",
+   "file": "Assistants%20and%20George%20Frederic%20Watts%20-%20Chaos%20-%20Google%20Art%20Project.jpg",
+   "museum": "National Gallery, London",
+   "met": "http://www.wikidata.org/entity/Q18685642"
+  }
+ ],
+ "marshedge": [
+  {
+   "metid": "437590",
+   "title": "View of the Town of Alkmaar",
+   "artist": "Salomon van Ruysdael",
+   "year": "1645-",
+   "file": "View%20of%20the%20Town%20of%20Alkmaar%20MET%20DP145944.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/437590"
+  }
+ ],
+ "hillfolk": [
+  {
+   "metid": "Q113600461",
+   "title": "Serpentara Landscape with Herdsmen and cows at a Spring",
+   "artist": "Joseph Anton Koch",
+   "year": "1833-",
+   "file": "1833%20Koch%20Serpentaralandschaft%20anagoria.JPG",
+   "museum": "Hamburger Kunsthalle",
+   "met": "http://www.wikidata.org/entity/Q113600461"
+  }
+ ],
+ "green-lords": [
+  {
+   "metid": "Q20503310",
+   "title": "Javanese Jungle",
+   "artist": "Raden Saleh",
+   "year": "1860-",
+   "file": "Raden%20Saleh%20-%20Javanese%20Jungle%20-%201985.66.328%2C264%20-%20Smithsonian%20American%20Art%20Museum.jpg",
+   "museum": "Smithsonian American Art Museum",
+   "met": "http://www.wikidata.org/entity/Q20503310"
+  }
+ ],
+ "steading-playbook": [
+  {
+   "metid": "10481",
+   "title": "Heart of the Andes",
+   "artist": "Frederic Edwin Church",
+   "year": "1859-",
+   "file": "Church%20Heart%20of%20the%20Andes.jpg",
+   "museum": "Met",
+   "met": "https://www.metmuseum.org/art/collection/search/10481"
+  }
+ ]
+}

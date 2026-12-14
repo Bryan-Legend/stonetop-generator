@@ -1177,12 +1177,29 @@ main.content .move-block:not([data-move]) {
   background: none;
   box-shadow: none;
 }
+/* A steading improvement is ticked like a move on a playbook: not yet made
+   it recedes — no wash, no bar, only the hairline outline that keeps it a
+   card; made, it is a card with the answer colour's bar. The padding makes up the bar's width so ticking
+   moves no type. */
+main.content .steading-improvement:not(:has(> .si-title > input.wiki-check:checked)) {
+  border-left: 1px solid var(--rule);
+  padding-left: calc(.9rem + 2px);
+  background: none;
+  box-shadow: none;
+}
+main.content .steading-improvement:has(> .si-title > input.wiki-check:checked) {
+  border-left-color: rgba(var(--answer-rgb), .85);
+}
+main.content .steading-improvement:has(> .si-title > input.wiki-check:checked) > .si-title {
+  color: var(--answer);
+}
 /* The token no longer has a box's padding to lean out into. */
 main.content .stat-block > .stat-tokens,
 main.content .hazard-block > .stat-tokens { margin: 0 0 0.15rem 0.5rem; }
 main.content .stat-block > .stat-name,
 main.content .hazard-block > .stat-name,
 main.content .discovery-block > .discovery-name,
+main.content .steading-improvement > .si-title,
 main.content .move-block:not([data-move]) > .move-name {
   display: flow-root;
   margin: 0 0 0.4rem;
@@ -4013,6 +4030,99 @@ html.tv-open { overflow: hidden; }
   color: #f1e6d2;
   text-align: center;
   text-shadow: 0 2px 8px rgba(0, 0, 0, .8);
+}
+/* A page's popup over its title painting. js/wiki.js names the image
+   (--pv-art-img); the scrim over it is the theme's — dark here, paper in the
+   book theme (css/theme-book.css) — so the popup keeps the theme's own type. */
+.wiki-preview.pv-art {
+  --pv-s1: rgba(14, 12, 12, .55);
+  --pv-s2: rgba(14, 12, 12, .86);
+  --pv-s3: rgba(14, 12, 12, .94);
+  --pv-shadow: 0 1px 2px rgba(0, 0, 0, .85);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(180deg, var(--pv-s1) 0%, var(--pv-s2) 55%, var(--pv-s3) 100%),
+    var(--pv-art-img);
+  background-size: cover;
+  background-position: center;
+}
+/* A section's or block's popup: more and smaller type, so a heavier scrim. */
+.wiki-preview.pv-art-section {
+  --pv-s1: rgba(14, 12, 12, .8);
+  --pv-s2: rgba(14, 12, 12, .86);
+  --pv-s3: rgba(14, 12, 12, .9);
+}
+/* Body type gets a shadow to stand off the painting. Not the headings: their
+   colour is a gradient clipped to transparent type, and a shadow shows
+   through it and turns them dark. */
+.wiki-preview.pv-art :is(p, li, td, th, dd, dt, label) { text-shadow: var(--pv-shadow); }
+.wiki-preview.pv-art :is(h1, h2, h3, h4, .pv-title, .stat-name, .move-name, .discovery-name, .si-title) { text-shadow: none; }
+
+/* A painting: no ground shadow to stand on, and a byline in body type
+   rather than a name in the headings'. */
+.token-viewer.tv-art .tv-figure { gap: .5rem; padding: 2.6rem 3.5rem .9rem; }
+.token-viewer.tv-art .tv-imgs { align-items: center; }
+.token-viewer.tv-art .tv-cap {
+  font-family: var(--font-sans);
+  font-size: .85rem;
+  letter-spacing: 0;
+  color: #b9ad9a;
+  text-shadow: none;
+}
+
+/* Key art: a public-domain painting set into a chapter (generator/keyart.py).
+   It fills its column, cropped to the contact sheet's shape, and is kept
+   whole; click for the full painting and its byline (not shown here). */
+.content figure.key-art { margin: 0 0 1.4rem; break-inside: avoid; }
+.content figure.key-art + h2 { margin-top: 0; }
+.content figure.key-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 7 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-panel, 4px);
+  cursor: zoom-in;
+}
+.content figure.key-art figcaption { display: none; }
+/* A page's first painting stands behind its title. */
+.content header.title-art {
+  position: relative;
+  margin: 0 0 1.2rem;
+  break-inside: avoid;
+}
+.content header.title-art figure.key-art { margin: 0; }
+.content header.title-art::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0 0;
+  border-radius: 0 0 var(--radius-panel, 4px) var(--radius-panel, 4px);
+  background: linear-gradient(180deg, rgba(10, 8, 8, 0) 0%, rgba(10, 8, 8, .82) 100%);
+  pointer-events: none;
+}
+.content header.title-art h1.page-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0 .9rem .7rem;
+  border: 0;
+  /* The page title's size (the rule that sets it wants the h1 a child of
+     main), and the headings' gold gradient, a shade lighter, over the painting —
+     in either theme, the painting being dark at its foot. The shadow is a
+     filter: a text-shadow shows through type whose colour is a clipped
+     gradient and turns it dark. */
+  font-size: 2rem;
+  color: #d8c8ab;
+  background-image: linear-gradient(180deg, #f0e6d2 0%, #d8c8ab 48%, #a8987c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .9)) drop-shadow(0 0 10px rgba(0, 0, 0, .55));
+  pointer-events: none;
 }
 .token-viewer .tv-btn {
   position: absolute;

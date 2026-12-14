@@ -372,6 +372,27 @@ def embed_plaque(body: str, slug: str) -> str:
             + mid + rest)
 
 
+def embed_scroll_case(body: str, slug: str) -> str:
+    """Playing the Game prints Laoj Daveth's Galvanic Infusion as its example
+    of a minor arcanum, in two pieces — the front ("An old scroll case") and,
+    after the prose about requirements, the back: its move, five paragraphs
+    under its name. The card is shown whole where the front stood."""
+    target = "minor-laoj-daveths-galvanic-infusion"
+    front = re.search(
+        r'<div class="discovery-block" id="an-old-scroll-case">.*?</div>\s*'
+        r'<ul class="check-list"[^>]*>.*?</ul>\s*', body, re.S)
+    back = re.search(
+        r'(?:<hr>\s*)?<h3 id="laoj-daviths-galvanic-infusion">.*?</h3>\s*'
+        r'(?:<p>.*?</p>\s*){5}', body, re.S)
+    if not front or not back or back.start() < front.end():
+        print(f"  WARNING: {slug}: minor arcanum reprint not found; left as extracted")
+        return body
+    name = re.search(r'<h3 class="discovery-name">(?:<img[^>]*>)?(.*?)</h3>', front.group(0), re.S)
+    return (body[:front.start()]
+            + _embed_div("an-old-scroll-case", target, name.group(1) if name else target)
+            + body[front.end():back.start()] + body[back.end():])
+
+
 def add_playkit(body: str, slug: str, code: str | None = None) -> str:
     """``body`` with the site, the publisher and the handouts linked, and
     the page's PDFs added — at the end, or before the heading
@@ -383,8 +404,12 @@ def add_playkit(body: str, slug: str, code: str | None = None) -> str:
         body = token_class_heads(body)
     if slug in ARCANA_EMBEDS:
         body = embed_arcana(body, slug)
+    if slug == "playing-the-game":
+        body = embed_scroll_case(body, slug)
     if slug == "discoveries":
         body = embed_plaque(body, slug)
+    from .keyart import add_keyart
+    body = add_keyart(body, slug)
     section = playkit_html(slug, code)
     if not section:
         return body
