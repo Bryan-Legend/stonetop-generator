@@ -70,7 +70,7 @@
     feedback_what: "What should change?",
     feedback_placeholder:
       "A wrong number, a missing move, a table that came out mangled…",
-    feedback_email: "Email (optional, for a reply)",
+    feedback_email: "Email (for a reply)",
     feedback_send: "Send",
     feedback_cancel: "Cancel",
     feedback_close: "Close",
@@ -5802,7 +5802,7 @@
         '<label class="sync-field"><span>' + esc(UI("feedback_what")) + "</span>" +
         '<textarea name="Feedback" rows="6" required placeholder="' + esc(UI("feedback_placeholder")) + '"></textarea></label>' +
         '<label class="sync-field"><span>' + esc(UI("feedback_email")) + "</span>" +
-        '<input type="email" name="email" autocomplete="email"></label>' +
+        '<input type="email" name="email" required autocomplete="email"></label>' +
         '<div class="feedback-actions">' +
         '<button type="submit" class="sync-action is-primary">' + esc(UI("feedback_send")) + "</button>" +
         '<button type="button" class="sync-action is-quiet feedback-cancel">' + esc(UI("feedback_cancel")) + "</button>" +

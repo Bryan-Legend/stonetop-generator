@@ -919,20 +919,65 @@ def is_sheet_body(body: str, art: dict | None = None) -> bool:
     return bool(art and art.get("hub_slug") and art.get("kind") == "article")
 
 
-def chapter_parts_html(art: dict) -> str:
-    """Index of a split chapter's pages, appended to the hub's own opening."""
-    kids = art.get("children") or []
-    if not kids:
+def chapter_contents_html(
+    art: dict | None,
+    articles: list[dict],
+    section_navs: dict[str, list[dict]] | None,
+    *,
+    locale: dict | None = None,
+    translated_slugs: set[str] | None = None,
+    rel_prefix: str = "",
+) -> str:
+    """"In this chapter": what the sidebar nests under a Book I chapter — a
+    split chapter's pages, or the sections its printed contents list — as a
+    box that opens the page."""
+    if not art or art.get("kind") != "article" or art.get("book") != "book1":
         return ""
-    items = "".join(
-        f'<li><a class="wiki-link" href="{html.escape(c["slug"])}.html" '
-        f'data-slug="{html.escape(c["slug"])}">{html.escape(c["title"])}</a></li>'
-        for c in kids
-    )
+    lang_pages = (locale or {}).get("pages") or {}
+    translated_slugs = translated_slugs or set(lang_pages)
+    ui = (locale or {}).get("ui") or {}
+    e = html.escape
+    items: list[str] = []
+    parts = [
+        a for a in articles
+        if a.get("hub_slug") == art["slug"] and a.get("kind") == "article"
+    ]
+    for part in parts:
+        slug = e(part["slug"])
+        local = not locale or part["slug"] in translated_slugs
+        href = f"{slug}.html" if local else f"{rel_prefix}{slug}.html"
+        label = (lang_pages.get(part["slug"]) or {}).get("title") or part["title"]
+        items.append(
+            f'<li><a class="wiki-link" href="{href}" data-slug="{slug}">'
+            f"{e(label)}</a></li>"
+        )
+    if not parts:
+        names = (lang_pages.get(art["slug"]) or {}).get("sections") or {}
+        for sec in (section_navs or {}).get(art["slug"]) or []:
+            cls = ' class="ci-sub"' if sec.get("sub") else ""
+            items.append(
+                f'<li{cls}><a href="#{e(sec["id"])}">'
+                f'{e(names.get(sec["id"]) or sec["name"])}</a></li>'
+            )
+    if not items:
+        return ""
+    head = ui.get("in_this_chapter") or "In this chapter"
     return (
-        f'<div class="arcana-index"><h2>In this chapter</h2>'
-        f"<ul>{items}</ul></div>"
+        f'<nav class="chapter-index" aria-label="{e(head)}">'
+        f'<ul>{"".join(items)}</ul></nav>'
     )
+
+
+def add_chapter_contents(body: str, box: str) -> str:
+    """Set the box first on the page: after the title and its painting."""
+    if not box:
+        return body
+    for mark in ("</header>", "</h1>"):
+        at = body.find(mark)
+        if at >= 0 and (mark == "</h1>" or 'class="title-art"' in body[:at]):
+            at += len(mark)
+            return body[:at] + "\n" + box + body[at:]
+    return box + "\n" + body
 
 
 ARCANA_HUB_FALLBACK = {
@@ -1290,6 +1335,17 @@ def page_shell(
     """
     from .keyart import title_art
     body_html = title_art(body_html, slug, rel_prefix)
+    body_html = add_chapter_contents(
+        body_html,
+        chapter_contents_html(
+            next((a for a in articles if a["slug"] == slug), None),
+            articles,
+            section_navs,
+            locale=locale,
+            translated_slugs=translated_slugs,
+            rel_prefix=rel_prefix,
+        ),
+    )
     ui = (locale or {}).get("ui") or UI_FALLBACK
     code = (locale or {}).get("code") or "en"
     edition = ui.get("edition") or EDITION_NAME

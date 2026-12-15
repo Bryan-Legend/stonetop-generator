@@ -139,6 +139,9 @@ def unshown_lines(lines: list[str], body_html: str, title: str = "") -> list[str
             continue
         if re.match(r"^Starts at \d+(?: each)?$", text):
             continue
+        # Print furniture the renderer drops (structure._CONTINUED_RE).
+        if re.match(r"^\(continued (?:on|from) (?:the )?(?:next|previous) page\)$", text, re.I):
+            continue
         plain = _HP_BOX.sub("", text) if _HP_VALUE.search(text) else text
         key = _norm(_LEADING_NUM.sub("", _TRAILING_REF.sub("", plain)))
         # A line the extractor doubled ("A folktale folktale") is shown once.

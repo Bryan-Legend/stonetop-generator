@@ -36,7 +36,6 @@ from .chrome import (
     SITE_BASE_URL,
     apply_override,
     arcana_hub_html,
-    chapter_parts_html,
     display_title,
     ensure_wiki_chrome,
     is_sheet_body,
@@ -1112,8 +1111,6 @@ def main(argv: list[str] | None = None) -> None:
                     )
                     del locale["pages"][slug]
                     continue
-                if art.get("children") and art.get("kind") == "article":
-                    page_tr["body_html"] += "\n" + chapter_parts_html(art)
                 if art.get("kind") == "arcana" and art.get("hub_slug"):
                     page_tr["body_html"] = (
                         arcana_back_html(art, locale.get("ui")) + page_tr["body_html"]
@@ -1121,10 +1118,6 @@ def main(argv: list[str] | None = None) -> None:
                 tr.update(page_tr)
                 clock.lap("build: translated renders per language", locale["code"], t_tr)
                 clock.lap("build: slowest translated renders", f"{locale['code']}/{slug}", t_tr)
-            # A split chapter: the hub lists its parts, and each part links
-            # back the way an arcanum does.
-            if art.get("children") and art.get("kind") == "article":
-                body = body + "\n" + chapter_parts_html(art)
             # A split chapter's parts (the playbooks and inserts) are
             # handouts: each opens with its own name and no way back to the
             # chapter — the sidebar already carries that.

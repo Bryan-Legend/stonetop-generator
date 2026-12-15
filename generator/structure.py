@@ -2664,6 +2664,63 @@ def _picks_row(kept: list[str]) -> bool:
     return k >= 0 and bool(_PICKS_LEAD_RE.search(_defmt(strip_markers(kept[k]))))
 
 
+# "(continued on next page)" / "(continued from previous page)": a worked
+# example broken over a page turn says so in print; on one page it is noise.
+_CONTINUED_RE = re.compile(
+    r"^\(continued (?:on|from) (?:the )?(?:next|previous) page\)$", re.I
+)
+
+
+# The dice the book draws (Playing the Game, "Rolling"): the corpus keeps only
+# the type set between the drawings ("+ + + 1 = 8", and an "X" for a die
+# struck out), so the faces are given here, per page, in order — "x" marks
+# the die discarded. The modifier and the total are read off the line.
+ROLL_FIGURES = {
+    "playing-the-game": ("2 5", "x2 5 4", "2 x5 4"),
+}
+_ROLL_LINE_RE = re.compile(r"(?:\+ )+(\d+) = (\d+)")
+_ROLL_MARK = "@@ROLLFIGURE%d@@"
+_PIPS = {
+    1: ((12, 12),),
+    2: ((7, 7), (17, 17)),
+    3: ((7, 7), (12, 12), (17, 17)),
+    4: ((7, 7), (17, 7), (7, 17), (17, 17)),
+    5: ((7, 7), (17, 7), (12, 12), (7, 17), (17, 17)),
+    6: ((7, 6.5), (17, 6.5), (7, 12), (17, 12), (7, 17.5), (17, 17.5)),
+}
+
+
+def _roll_figure_html(faces: str, mod: str, total: str) -> str:
+    """One of the book's roll diagrams: dice, the stat box, the total."""
+    parts: list[str] = []
+    said: list[str] = []
+    for face in faces.split():
+        cut = face.startswith("x")
+        n = int(face.lstrip("x"))
+        pips = "".join(f'<circle class="rf-pip" cx="{x}" cy="{y}" r="2.2"/>' for x, y in _PIPS[n])
+        cross = (
+            '<path class="rf-cross" d="M1 3 L23 21 M22 2 L2 22"/>' if cut else ""
+        )
+        parts.append(
+            f'<svg class="rf-die{" rf-cut" if cut else ""}" viewBox="0 0 24 24" '
+            f'aria-hidden="true"><rect class="rf-face" x="1.5" y="1.5" width="21" '
+            f'height="21" rx="4.5"/>{pips}{cross}</svg>'
+        )
+        said.append(f"({n})" if cut else str(n))
+    name = html.escape(UI("stat_names/Strength", "Strength"))
+    parts.append(
+        f'<span class="rf-stat"><span class="rf-stat-name">{name}</span>'
+        f'<span class="rf-stat-val">+{mod}</span>'
+        '<span class="rf-stat-abbr">(STR)</span></span>'
+    )
+    label = html.escape(" + ".join(said) + f" + {mod} = {total}")
+    return (
+        f'<div class="roll-figure" role="img" aria-label="{label}">'
+        + '<span class="rf-op">+</span>'.join(parts)
+        + f'<span class="rf-op">=</span><strong class="rf-total">{total}</strong></div>'
+    )
+
+
 def structure_html(
     lines: list[str],
     article_title: str,
@@ -2692,7 +2749,22 @@ def structure_html(
     # end-of-block marks blocks.json sets, then dropped.
     para_ends: set[int] = set()
     kept: list[str] = []
+    roll_faces = ROLL_FIGURES.get(current_slug or "", ())
+    roll_figs: list[str] = []
     for idx, ln in enumerate(lines):
+        if roll_faces:
+            bare = strip_markers(_defmt(ln)).strip()
+            if bare == "X":
+                continue  # the stroke through a die: drawn with the figure
+            m_roll = _ROLL_LINE_RE.fullmatch(bare)
+            if m_roll and len(roll_figs) < len(roll_faces):
+                kept.append(_ROLL_MARK % len(roll_figs))
+                roll_figs.append(
+                    _roll_figure_html(roll_faces[len(roll_figs)], *m_roll.groups())
+                )
+                continue
+        if _CONTINUED_RE.match(strip_markers(ln).strip()):
+            continue  # print furniture: a box carried over a page turn
         if ln == M_PB:
             # ...except above a stat line: the space the book sets between a
             # creature's tags and its "HP 31; Armor 4" is inside the block
@@ -4586,6 +4658,9 @@ def structure_html(
         i += 1
 
     html_body = "\n".join(out)
+    for k, fig in enumerate(roll_figs):
+        mark = _ROLL_MARK % k
+        html_body = html_body.replace(f"<p>{mark}</p>", fig).replace(mark, fig)
     return html_body, anchors.sections
 
 
