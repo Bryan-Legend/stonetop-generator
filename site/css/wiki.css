@@ -4355,10 +4355,16 @@ main.content.home h1.home-wordmark:lang(ko) { font-size: clamp(2.1rem, 5.2vw, 4r
 
 /* Doorways */
 .index-grid.home-doors {
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.4rem 1.6rem;
   margin-top: 1.7rem;
   margin-bottom: 2rem;
+}
+@media (max-width: 56rem) {
+  .index-grid.home-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 34rem) {
+  .index-grid.home-doors { grid-template-columns: minmax(0, 1fr); }
 }
 .home-door {
   position: relative;
@@ -4384,9 +4390,15 @@ main.content.home h1.home-wordmark:lang(ko) { font-size: clamp(2.1rem, 5.2vw, 4r
 .door-tokens .door-token img { width: 2.8rem; height: 2.8rem; object-fit: contain; transition: transform .12s ease; }
 .door-tokens .door-token:hover { z-index: 2; }
 .door-tokens .door-token:hover img { transform: scale(1.25); }
-/* The Arcana door: emblems, overlapping as the tokens do. */
-.door-emblems { padding-right: .45rem; }
-.door-emblems .door-emblem { flex: 0 1 2.5rem; margin-right: -.45rem; }
+/* Class and monster tokens share the door's width evenly: spread out where
+   there is room (to a small gap), overlapping where there is not. */
+.door-tokens { padding-right: 0; }
+.door-tokens .door-token { flex: 1 1 0; max-width: 3.1rem; margin-right: 0; }
+.door-tokens .door-token:last-child { flex: 0 0 2.8rem; }
+.door-tokens .door-token img { max-width: none; }
+/* The Arcana door: emblems, spread on the same pitch as the tokens. */
+.door-emblems .door-emblem:last-child { flex: 0 0 2.5rem; }
+.door-emblems .arcana-art { width: 2.5rem; }
 /* Each is cut out of the ones under it by an outline and a halo in the
    page's colour. */
 .door-emblems svg.arcana-icon {
@@ -5095,3 +5107,7 @@ a.arcana-tile .arcana-art svg.arcana-icon { width: 4.6rem; height: 4.6rem; }
   color: var(--hand-ink, var(--answer));
 }
 .roll-figure .rf-total { margin-left: 0.15rem; font-size: 1.05rem; }
+
+/* A hover popup never shows a chapter's paintings: a section's block can
+   carry the figure set before the next heading. */
+.wiki-preview figure.key-art { display: none; }

@@ -2028,6 +2028,9 @@ def write_localized_index(
             words=ui.get("home") or {},
             href=here,
             label=name,
+            section=lambda slug, frag: (
+                (locale["pages"].get(slug) or {}).get("sections") or {}
+            ).get(frag),
             book_heading=lambda book, lab: (
                 (book_titles.get(book) or lab)
                 if multi_book
@@ -2696,6 +2699,8 @@ HOME_BEASTS = (
     ("ferriers-fen", "fen-troll"),
     ("barrow-builders", "barrow-wight"),
     ("the-great-wood", "feathered-drake"),
+    ("forge-lords", "bronze-colossus"),
+    ("huffel-peaks", "fire-drake"),
 )
 
 # The arcana whose emblems stand on the Arcana door: majors, then minors.
@@ -2708,25 +2713,30 @@ HOME_ARCANA = (
 
 # key (→ HOME_HERO["doors"]), icon (images/icons/<name>.svg) or a token row,
 # page, links under the blurb: a slug, or (slug, key of the label's words).
+# Doors titled as their page is (in the page's language), not by a door string.
+HOME_DOOR_PAGE_TITLES = frozenset({"moves"})
+
 HOME_DOORS = (
-    ("new", "spring", "welcome-to-stonetop",
-     ("playing-the-game", "first-adventure")),
+    ("moves", "move", "playing-the-game",
+     (("playing-the-game", "basic-moves", "Basic moves"),
+      ("playing-the-game", "special-moves", "Special moves"),
+      ("playing-the-game", "follower-moves", "Follower moves"),
+      ("playing-the-game", "expedition-moves", "Expedition moves"),
+      ("playing-the-game", "homefront-moves", "Homefront moves"))),
     ("playbooks", "@classes", "playbooks-inserts",
-     ("inventory", "followers")),
-    ("moves", "hunter", "player-moves",
-     ("harm-healing", "expeditions", "homefront")),
-    ("gm", "threat", "running-the-game",
-     ("threats", "dangers", "discoveries", "sites", "npcs-followers")),
-    ("village", "institution", "the-village-of-stonetop",
-     ("steading-playbook", "homefront")),
-    ("world", "site", "welcome-to-the-worlds-end",
-     ("maps", "marshedge", "gordins-delve", "barrier-pass", "gods-and-religion")),
-    ("bestiary", "@beasts", "bestiary",
-     ("the-makers", "the-things-below", "fae", "spirits-of-the-wild",
-      "primordial-powers")),
+     ("the-blessed", "the-fox", "the-heavy", "the-judge", "the-lightbearer",
+      "the-marshal", "the-ranger", "the-seeker", "the-would-be-hero")),
     ("arcana", "@arcana", "appendix-d-major-arcana",
      (("appendix-d-major-arcana", "major_arcana"),
       ("appendix-c-minor-arcana", "minor_arcana"))),
+    ("gm", "threat", "running-the-game",
+     ("first-adventure", "threats", "dangers", "discoveries", "sites",
+      "npcs-followers")),
+    ("world", "site", "welcome-to-the-worlds-end",
+     ("the-village-of-stonetop", "maps", "marshedge", "gordins-delve", "barrier-pass", "gods-and-religion")),
+    ("bestiary", "@beasts", "bestiary",
+     ("the-makers", "the-things-below", "fae", "spirits-of-the-wild",
+      "primordial-powers")),
 )
 
 
@@ -2737,6 +2747,7 @@ def home_body_html(
     href=None,
     label=None,
     book_heading=None,
+    section=None,
     prefix: str = "",
     stars_html: str = "",
 ) -> str:
@@ -2758,13 +2769,23 @@ def home_body_html(
     label = label or (lambda slug: nav_label(by_slug[slug]))
     book_heading = book_heading or (lambda book, lab: lab)
 
-    def link(slug: str, text: str | None = None) -> str:
+    def link(slug: str, text: str | None = None, frag: str = "") -> str:
         if slug not in by_slug:
             return ""
+        to = href(slug) + (f"#{frag}" if frag else "")
+        frag_attr = f' data-fragment="{esc(frag)}"' if frag else ""
         return (
-            f'<a class="wiki-link" href="{esc(href(slug))}" '
-            f'data-slug="{esc(slug)}">{esc(text or label(slug))}</a>'
+            f'<a class="wiki-link" href="{esc(to)}" '
+            f'data-slug="{esc(slug)}"{frag_attr}>{esc(text or label(slug))}</a>'
         )
+
+    def more_link(m) -> str:
+        if not isinstance(m, tuple):
+            return link(m)
+        if len(m) == 3:  # (slug, section id, its English name)
+            name = (section(m[0], m[1]) if section else "") or m[2]
+            return link(m[0], name, m[1])
+        return link(m[0], H[m[1]])
 
     picked = choices()
 
@@ -2822,12 +2843,11 @@ def home_body_html(
         if slug not in by_slug:
             continue
         title, blurb = H["doors"][key]
+        if key in HOME_DOOR_PAGE_TITLES:
+            title = label(slug)
         links = [
             l
-            for l in (
-                link(m[0], H[m[1]]) if isinstance(m, tuple) else link(m)
-                for m in more
-            )
+            for l in (more_link(m) for m in more)
             if l
         ]
         more_html = (
