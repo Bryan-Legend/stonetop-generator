@@ -3772,34 +3772,110 @@
      columns (and down only on a phone), so they did nothing. A page is the
      whole columns in view, so the next press starts on a fresh column.
      Left alone while typing, with a modifier held, or under an open dialog. */
+  /* The move is ours, at a steady speed: the browser's smooth scroll eases in
+     afresh on every key repeat, so a held key stuck and stuttered. Held, the
+     pane runs on without a pause and stops on the next column's edge. */
+  var keyScroll = null; // {pane, across, pos, to, dir, speed, last, raf}
+  function keyScrollStop() {
+    if (keyScroll) window.cancelAnimationFrame(keyScroll.raf);
+    keyScroll = null;
+  }
+  function keyScrollPut(a) {
+    a.pane.scrollTo(a.across ? { left: a.pos, behavior: "instant" } : { top: a.pos, behavior: "instant" });
+  }
+  function keyScrollStep(ts) {
+    var a = keyScroll;
+    if (!a) return;
+    var dt = Math.min(50, a.last ? ts - a.last : 16);
+    a.last = ts;
+    var move = a.speed * dt;
+    if (Math.abs(a.to - a.pos) <= move) {
+      a.pos = a.to;
+      keyScrollPut(a);
+      keyScroll = null;
+      return;
+    }
+    a.pos += (a.to > a.pos ? 1 : -1) * move;
+    keyScrollPut(a);
+    a.raf = window.requestAnimationFrame(keyScrollStep);
+  }
+  ["wheel", "pointerdown", "touchstart"].forEach(function (ev) {
+    document.addEventListener(ev, keyScrollStop, { passive: true, capture: true });
+  });
   document.addEventListener("keydown", function (e) {
     var k = e.key;
-    if (k !== "Home" && k !== "End" && k !== "PageDown" && k !== "PageUp") return;
+    var arrow = k === "ArrowLeft" || k === "ArrowRight" || k === "ArrowUp" || k === "ArrowDown";
+    if (!arrow && k !== "Home" && k !== "End" && k !== "PageDown" && k !== "PageUp") return;
     if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
     var t = e.target;
     if (t && t.closest && t.closest("input, textarea, select, [contenteditable], .sidebar, .token-viewer, .feedback-overlay, .sync-panel")) return;
+    // (an arrow on a button, a link or a spinbox is that control's own)
+    if (arrow && t && t.closest && t.closest("button, a, summary, [role], [tabindex], .search-results, .wiki-preview, .lang-switch")) return;
     if (document.documentElement.classList.contains("tv-open")) return;
     var pane = document.querySelector(".content-scroll");
     if (!pane) return;
     var across = pane.scrollWidth > pane.clientWidth + 2;
     if (!across && pane.scrollHeight <= pane.clientHeight + 2) return;
-    var to;
-    if (k === "Home") to = 0;
-    else if (k === "End") to = across ? pane.scrollWidth : pane.scrollHeight;
-    else {
-      var page;
-      if (across) {
-        var main = pane.querySelector("main.content") || pane;
-        var cs = window.getComputedStyle(main);
-        var col = (parseFloat(cs.columnWidth) || 0) + (parseFloat(cs.columnGap) || 0);
-        page = col > 0 ? Math.max(1, Math.floor(pane.clientWidth / col)) * col : pane.clientWidth * 0.9;
-      } else {
-        page = pane.clientHeight * 0.9;
-      }
-      to = (across ? pane.scrollLeft : pane.scrollTop) + (k === "PageDown" ? page : -page);
-    }
-    pane.scrollTo(across ? { left: to, behavior: "smooth" } : { top: to, behavior: "smooth" });
+    // Down a page that scrolls down, only the up and down arrows move it.
+    if (arrow && !across && (k === "ArrowLeft" || k === "ArrowRight")) return;
     e.preventDefault();
+    var max = across ? pane.scrollWidth - pane.clientWidth : pane.scrollHeight - pane.clientHeight;
+    var a = keyScroll && keyScroll.pane === pane && keyScroll.across === across ? keyScroll : null;
+    var cur = a ? a.pos : across ? pane.scrollLeft : pane.scrollTop;
+    var page, col = 0;
+    if (across) {
+      var main = pane.querySelector("main.content") || pane;
+      var cs = window.getComputedStyle(main);
+      col = (parseFloat(cs.columnWidth) || 0) + (parseFloat(cs.columnGap) || 0);
+      page = col > 0 ? Math.max(1, Math.floor(pane.clientWidth / col)) * col : pane.clientWidth * 0.9;
+    } else {
+      page = pane.clientHeight * 0.9;
+    }
+    var to, dir;
+    if (arrow) {
+      // Twice the browser's own pace (40px a press, ~30 presses a second
+      // held): 80px a press, and a held key runs on at 2.4px a millisecond.
+      dir = k === "ArrowRight" || k === "ArrowDown" ? 1 : -1;
+      if (col > 0) {
+        // Across columns each press is the next column's edge, at once.
+        to = (dir > 0 ? Math.floor(cur / col + 0.01) + 1 : Math.ceil(cur / col - 0.01) - 1) * col;
+        keyScrollStop();
+        pane.scrollTo({ left: Math.max(0, Math.min(max, to)), behavior: "instant" });
+        return;
+      } else if (e.repeat && a && a.dir === dir) to = cur + dir * 160;
+      else to = (a && a.dir === dir ? a.to : cur) + dir * 80;
+    } else if (k === "Home" || k === "End") {
+      to = k === "Home" ? 0 : max;
+      dir = to >= cur ? 1 : -1;
+    } else {
+      dir = k === "PageDown" ? 1 : -1;
+      if (e.repeat && a && a.dir === dir) {
+        // Held: keep going, to the next column's edge (half a page, downward).
+        var ahead;
+        if (col > 0) ahead = (dir > 0 ? Math.floor(cur / col + 0.01) + 1 : Math.ceil(cur / col - 0.01) - 1) * col;
+        else ahead = cur + dir * page * 0.5;
+        to = dir > 0 ? Math.max(a.to, ahead) : Math.min(a.to, ahead);
+      } else {
+        // A press: one page on from where the last press was heading.
+        to = (a && a.dir === dir ? a.to : cur) + dir * page;
+      }
+    }
+    to = Math.max(0, Math.min(max, to));
+    var speed = arrow
+      ? 2.4
+      : Math.max(page / 200, k === "Home" || k === "End" ? Math.abs(to - cur) / 200 : 0);
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      keyScrollStop();
+      pane.scrollTo(across ? { left: to, behavior: "instant" } : { top: to, behavior: "instant" });
+      return;
+    }
+    if (a) {
+      a.to = to; a.dir = dir; a.speed = speed;
+      return;
+    }
+    keyScrollStop();
+    keyScroll = { pane: pane, across: across, pos: cur, to: to, dir: dir, speed: speed, last: 0, raf: 0 };
+    keyScroll.raf = window.requestAnimationFrame(keyScrollStep);
   });
 
   /* ---------- Clickable questions & blanks (GM answer notes) ----------
