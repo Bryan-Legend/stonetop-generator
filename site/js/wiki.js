@@ -3767,6 +3767,41 @@
     );
   });
 
+  /* Home, End, Page Up and Page Down on the content pane. The browser's own
+     move a page that scrolls down; the article scrolls sideways through its
+     columns (and down only on a phone), so they did nothing. A page is the
+     whole columns in view, so the next press starts on a fresh column.
+     Left alone while typing, with a modifier held, or under an open dialog. */
+  document.addEventListener("keydown", function (e) {
+    var k = e.key;
+    if (k !== "Home" && k !== "End" && k !== "PageDown" && k !== "PageUp") return;
+    if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
+    var t = e.target;
+    if (t && t.closest && t.closest("input, textarea, select, [contenteditable], .sidebar, .token-viewer, .feedback-overlay, .sync-panel")) return;
+    if (document.documentElement.classList.contains("tv-open")) return;
+    var pane = document.querySelector(".content-scroll");
+    if (!pane) return;
+    var across = pane.scrollWidth > pane.clientWidth + 2;
+    if (!across && pane.scrollHeight <= pane.clientHeight + 2) return;
+    var to;
+    if (k === "Home") to = 0;
+    else if (k === "End") to = across ? pane.scrollWidth : pane.scrollHeight;
+    else {
+      var page;
+      if (across) {
+        var main = pane.querySelector("main.content") || pane;
+        var cs = window.getComputedStyle(main);
+        var col = (parseFloat(cs.columnWidth) || 0) + (parseFloat(cs.columnGap) || 0);
+        page = col > 0 ? Math.max(1, Math.floor(pane.clientWidth / col)) * col : pane.clientWidth * 0.9;
+      } else {
+        page = pane.clientHeight * 0.9;
+      }
+      to = (across ? pane.scrollLeft : pane.scrollTop) + (k === "PageDown" ? page : -page);
+    }
+    pane.scrollTo(across ? { left: to, behavior: "smooth" } : { top: to, behavior: "smooth" });
+    e.preventDefault();
+  });
+
   /* ---------- Clickable questions & blanks (GM answer notes) ----------
      Every "?" in the article body, and every run of underscores the book sets
      as a fill-in-the-blank, becomes a click target. Clicking a "?" opens a
