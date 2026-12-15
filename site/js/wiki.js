@@ -1800,6 +1800,43 @@
     );
     window.stonetopHealSound = heal;
 
+    /* A pencil on paper when a box on the page has been written in
+       (audio/pencil-1…4.mp3): once, as the box is left with its text changed —
+       not for every key. The search box and the dialogs are not paper. */
+    var PENCILS = ["pencil-1.mp3", "pencil-2.mp3", "pencil-3.mp3", "pencil-4.mp3"];
+    var pencilEls = [];
+    var lastPencil = -1;
+    function pencil() {
+      if (!on) return;
+      try {
+        // One of the takes, never the same twice running.
+        var n = Math.floor(Math.random() * (PENCILS.length - 1));
+        if (n >= lastPencil && lastPencil >= 0) n += 1;
+        lastPencil = n;
+        var el = pencilEls[n];
+        if (!el) {
+          el = pencilEls[n] = new Audio(audioUrl(PENCILS[n]));
+          el.preload = "auto";
+          el.volume = 0.35;
+        }
+        el.currentTime = 0;
+        el.playbackRate = 0.92 + Math.random() * 0.2;
+        var p = el.play();
+        if (p && p.catch) p.catch(function () {});
+      } catch (e) {}
+    }
+    document.addEventListener(
+      "change",
+      function (e) {
+        var t = e.target;
+        if (!t || !t.matches) return;
+        if (!t.matches("textarea, input:not([type]), input[type=text]")) return;
+        if (t.closest(".sidebar, .feedback-overlay, .sync-panel, .search-results, #home-search, .home-hero, .token-viewer")) return;
+        pencil();
+      },
+      true
+    );
+
     /* Warm the samples on the first hint of interest, so the first roll of a
        session lands with the rest. */
     function warm() {
@@ -3861,21 +3898,9 @@
       }
     }
     to = Math.max(0, Math.min(max, to));
-    var speed = arrow
-      ? 2.4
-      : Math.max(page / 200, k === "Home" || k === "End" ? Math.abs(to - cur) / 200 : 0);
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      keyScrollStop();
-      pane.scrollTo(across ? { left: to, behavior: "instant" } : { top: to, behavior: "instant" });
-      return;
-    }
-    if (a) {
-      a.to = to; a.dir = dir; a.speed = speed;
-      return;
-    }
+    // Every key lands at once: no glide.
     keyScrollStop();
-    keyScroll = { pane: pane, across: across, pos: cur, to: to, dir: dir, speed: speed, last: 0, raf: 0 };
-    keyScroll.raf = window.requestAnimationFrame(keyScrollStep);
+    pane.scrollTo(across ? { left: to, behavior: "instant" } : { top: to, behavior: "instant" });
   });
 
   /* ---------- Clickable questions & blanks (GM answer notes) ----------

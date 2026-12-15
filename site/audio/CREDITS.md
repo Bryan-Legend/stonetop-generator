@@ -19,4 +19,16 @@ converted to mono MP3 and loudness-normalised.
   <https://opengameart.org/content/cure-magic>
 - **Licence:** [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
+# Pencil sound
+
+`pencil-1.mp3` … `pencil-4.mp3` — one is played, at random, when a box on a page is
+left with its text changed. Four cuts of "pencil_write" from the pack (a third to
+half a second each: different strokes of the one recording), mono MP3, loudness-normalised.
+
+- **Source:** "Pencil Sounds" by **AntumDeluge**,
+  <https://opengameart.org/node/132692>, made from "Writing with pencil" by
+  **NachtmahrTV**, <https://freesound.org/s/571800/>
+- **Licence:** [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+  (both the pack and the recording)
+
 The hit sound is synthesized in `js/wiki.js`; it has no file.
