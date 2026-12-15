@@ -3536,6 +3536,59 @@ main.content > h1.page-title:first-child {
   border-top: 1px solid var(--rule);
 }
 
+/* A blow landing (js/wiki.js, wound()): the shake and the red blink are run
+   from the script on the target's token; what is left here is the token that
+   stays red once its HP is gone, the stand-in flash for a tracker with no
+   picture, and the slash and blood thrown over the target. */
+img.stat-token.is-slain {
+  filter: grayscale(1) sepia(1) saturate(10) hue-rotate(-45deg) brightness(0.62) contrast(1.2);
+}
+.hp-track.hp-hit,
+.hp-boxes.hp-hit { animation: hp-hit 0.52s linear; }
+@keyframes hp-hit {
+  15%, 65% { background: rgba(200, 24, 24, 0.5); box-shadow: 0 0 0 4px rgba(200, 24, 24, 0.5); }
+  0%, 45%, 100% { background: transparent; box-shadow: 0 0 0 4px transparent; }
+}
+.hp-fx {
+  position: fixed;
+  width: 0;
+  height: 0;
+  z-index: 1100;
+  pointer-events: none;
+}
+.hp-fx i { position: absolute; left: 0; top: 0; display: block; }
+.hp-fx-slash {
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, #fff 18%, #fff 55%, #ff5347 82%, transparent);
+  box-shadow: 0 0 8px 1px rgba(255, 70, 60, 0.75);
+  transform-origin: 0 50%;
+}
+.hp-fx-blood {
+  border-radius: 50%;
+  box-shadow: 0 0 2px rgba(60, 0, 0, 0.6);
+}
+/* …and a wound closing: motes and little crosses drifting up. */
+.hp-track.hp-heal,
+.hp-boxes.hp-heal { animation: hp-heal 0.9s ease-in-out; }
+@keyframes hp-heal {
+  30% { background: rgba(90, 200, 120, 0.3); box-shadow: 0 0 0 4px rgba(90, 200, 120, 0.3); }
+  0%, 100% { background: transparent; box-shadow: 0 0 0 4px transparent; }
+}
+.hp-fx-heal {
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 6px 1px currentColor;
+}
+.hp-fx-heal.hp-fx-plus {
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  font: 900 1rem/1 system-ui, sans-serif;
+  font-style: normal;
+  text-shadow: 0 0 6px currentColor;
+}
+@media print { .hp-fx { display: none; } }
+
 /* Two actions on one line — export and import, which are a pair. */
 .sync-row {
   display: flex;

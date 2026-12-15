@@ -1692,6 +1692,114 @@
 
     window.stonetopRollSound = play;
 
+    /* A blow landing, for the HP trackers: a blade's swish, then the thud —
+       and a second, heavier one when it is the blow that kills. Made here out
+       of noise and a falling sine rather than loaded, so there is no file to
+       fetch and it sounds off a disk as it does when served. Under the same
+       mute as the dice. */
+    var noise = null;
+    var lastHit = 0;
+    function hit(dead) {
+      if (!on) return;
+      var ac = audio();
+      if (!ac) return;
+      if (ac.state === "suspended" && ac.resume) ac.resume();
+      /* Two trackers over one key (a popup and its page) are one blow. */
+      var now = Date.now();
+      if (now - lastHit < 70) return;
+      lastHit = now;
+      try {
+        if (!noise) {
+          noise = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.4), ac.sampleRate);
+          var d = noise.getChannelData(0);
+          for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        }
+        var t0 = ac.currentTime + 0.005;
+        var out = ac.createGain();
+        out.gain.value = 0.5;
+        out.connect(ac.destination);
+        var tune = 0.9 + Math.random() * 0.25;
+
+        function burst(at, type, f0, f1, q, peak, len) {
+          var src = ac.createBufferSource();
+          src.buffer = noise;
+          var f = ac.createBiquadFilter();
+          f.type = type;
+          f.Q.value = q;
+          f.frequency.setValueAtTime(f0 * tune, at);
+          f.frequency.exponentialRampToValueAtTime(f1 * tune, at + len);
+          var g = ac.createGain();
+          g.gain.setValueAtTime(0.0001, at);
+          g.gain.exponentialRampToValueAtTime(peak, at + len * 0.25);
+          g.gain.exponentialRampToValueAtTime(0.0001, at + len);
+          src.connect(f);
+          f.connect(g);
+          g.connect(out);
+          src.start(at, Math.random() * 0.1);
+          src.stop(at + len + 0.02);
+        }
+        function thud(at, f0, f1, peak, len) {
+          var o = ac.createOscillator();
+          o.type = "sine";
+          o.frequency.setValueAtTime(f0 * tune, at);
+          o.frequency.exponentialRampToValueAtTime(f1 * tune, at + len);
+          var g = ac.createGain();
+          g.gain.setValueAtTime(peak, at);
+          g.gain.exponentialRampToValueAtTime(0.0001, at + len);
+          o.connect(g);
+          g.connect(out);
+          o.start(at);
+          o.stop(at + len + 0.02);
+        }
+
+        burst(t0, "bandpass", 4200, 900, 1.2, 0.55, 0.13); // the swing
+        burst(t0 + 0.07, "lowpass", 1400, 300, 0.7, 0.8, 0.09); // it lands
+        thud(t0 + 0.07, 170, 48, 0.9, 0.16);
+        if (dead) {
+          thud(t0 + 0.22, 95, 30, 1.0, 0.42); // and the body drops
+          burst(t0 + 0.22, "lowpass", 500, 120, 0.7, 0.5, 0.2);
+        }
+      } catch (e) {}
+    }
+    window.stonetopHitSound = hit;
+
+    /* …and a wound closing: a short cure chime (audio/heal.mp3). Played off
+       an <audio> element, which reads a file from a disk as well as a server;
+       a clone per heal, so two can overlap. */
+    var healEl = null;
+    var lastHeal = 0;
+    function healSource() {
+      if (healEl) return healEl;
+      try {
+        healEl = new Audio(audioUrl("heal.mp3"));
+        healEl.preload = "auto";
+        healEl.load();
+      } catch (e) {
+        healEl = null;
+      }
+      return healEl;
+    }
+    function heal() {
+      if (!on) return;
+      var now = Date.now();
+      if (now - lastHeal < 70) return;
+      lastHeal = now;
+      var src = healSource();
+      if (!src) return;
+      var a = src.cloneNode();
+      a.volume = 0.4;
+      var p = a.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    document.addEventListener(
+      "pointerdown",
+      function () {
+        if (on) healSource();
+      },
+      { once: true, passive: true }
+    );
+    window.stonetopHealSound = heal;
+
     /* Warm the samples on the first hint of interest, so the first roll of a
        session lands with the rest. */
     function warm() {
@@ -4800,10 +4908,290 @@
         kids[i].classList.toggle("is-empty", n > cur);
         kids[i].setAttribute("aria-pressed", n <= cur ? "true" : "false");
       }
-      if (!t.readout) return;
-      t.readout.textContent = cur + "/" + t.max;
-      t.readout.classList.toggle("is-down", cur === 0);
-      t.readout.classList.toggle("is-full", cur === t.max);
+      if (t.readout) {
+        t.readout.textContent = cur + "/" + t.max;
+        t.readout.classList.toggle("is-down", cur === 0);
+        t.readout.classList.toggle("is-full", cur === t.max);
+      }
+      var prev = t.last;
+      t.last = cur;
+      markSlain(t);
+      if (typeof prev !== "number" || cur === prev) return;
+      if (cur < prev) wound(t, cur === 0, prev - cur);
+      else mend(t, cur - prev);
+    }
+
+    /* ----- A blow landing -----
+       HP going down is somebody being hit: the sound of it, the target's
+       token shaken and flashed red, a slash and a spray of blood over it —
+       and the token left red once there is nothing left to take off. The
+       target is the stat block's token or the class's on a playbook; where a
+       tracker has no picture (a follower sheet, a site's enemy row) the row
+       of boxes stands in for it.
+
+       Painted off the store, so a blow struck in another browser lands here
+       too — but not the ones a page catches up on as it opens. */
+    var born = Date.now();
+    var localEdit = false;
+    var calm =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var RED_OFF = "brightness(1) sepia(0) saturate(1) hue-rotate(0deg)";
+    var RED_ON = "brightness(0.8) sepia(1) saturate(9) hue-rotate(-45deg)";
+
+    function targetsOf(t) {
+      var list = typeof t.targets === "function" ? t.targets() : t.targets;
+      var out = [];
+      for (var i = 0; list && i < list.length; i++) {
+        if (list[i] && list[i].isConnected) out.push(list[i]);
+      }
+      return out;
+    }
+
+    /* One token may stand for several combatants ("4 Suarachan Hunters"):
+       it stays red only when every one of them is down. */
+    function markSlain(t) {
+      var down = (t.group || [t]).every(function (x) {
+        return current(x) === 0;
+      });
+      targetsOf(t).forEach(function (img) {
+        img.classList.toggle("is-slain", down);
+      });
+    }
+
+    function rnd(a, b) {
+      return a + Math.random() * (b - a);
+    }
+
+    function spray(el, dead, lost) {
+      var r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var size = Math.max(44, Math.min(220, Math.min(r.width, r.height)));
+      var fx = document.createElement("div");
+      fx.className = "hp-fx";
+      fx.style.left = r.left + r.width / 2 + "px";
+      fx.style.top = r.top + r.height / 2 + "px";
+      document.body.appendChild(fx);
+
+      var cuts = dead ? 2 : 1;
+      var lean = Math.random() < 0.5 ? -1 : 1;
+      for (var c = 0; c < cuts; c++) {
+        var cut = document.createElement("i");
+        cut.className = "hp-fx-slash";
+        var len = size * 1.45;
+        var deg = (c ? -lean : lean) * rnd(32, 52);
+        cut.style.width = len + "px";
+        cut.style.height = Math.max(3, size * 0.05) + "px";
+        cut.style.marginTop = -Math.max(3, size * 0.05) / 2 + "px";
+        fx.appendChild(cut);
+        /* Turned about the target's middle, then drawn from one end. */
+        var turn = "rotate(" + deg + "deg) translateX(" + -len / 2 + "px) ";
+        cut.animate(
+          [
+            { transform: turn + "scaleX(0)", opacity: 1 },
+            { transform: turn + "scaleX(1)", opacity: 1, offset: 0.35 },
+            { transform: turn + "scaleX(1) scaleY(0.2)", opacity: 0 },
+          ],
+          { duration: 380, delay: c * 90, easing: "ease-out", fill: "both" }
+        );
+      }
+
+      /* As much blood as the blow took: a scratch is a few drops, ten HP
+         at once a fountain. */
+      var drops = Math.min(80, 3 + 6 * lost) + (dead ? 12 : 0);
+      var reach = Math.min(1.5, 0.7 + 0.06 * lost) + (dead ? 0.2 : 0);
+      for (var i = 0; i < drops; i++) {
+        var drop = document.createElement("i");
+        drop.className = "hp-fx-blood";
+        var d = rnd(size * 0.04, size * 0.11);
+        drop.style.width = drop.style.height = d + "px";
+        drop.style.background =
+          "hsl(" + rnd(352, 362) + "," + rnd(70, 88) + "%," + rnd(22, 40) + "%)";
+        fx.appendChild(drop);
+        /* Thrown up and out, then falling. */
+        var a = rnd(-Math.PI * 1.15, Math.PI * 0.15);
+        var far = rnd(size * 0.3, size * reach);
+        var x = Math.cos(a) * far;
+        var y = Math.sin(a) * far;
+        var drop_y = rnd(size * 0.35, size * 0.8);
+        var x0 = rnd(-size * 0.12, size * 0.12);
+        var y0 = rnd(-size * 0.12, size * 0.12);
+        drop.animate(
+          [
+            { transform: "translate(" + x0 + "px," + y0 + "px) scale(0.4)", opacity: 1 },
+            {
+              transform: "translate(" + x * 0.75 + "px," + y * 0.8 + "px) scale(1)",
+              opacity: 1,
+              offset: 0.45,
+              easing: "ease-in",
+            },
+            {
+              transform:
+                "translate(" + x + "px," + (y + drop_y) + "px) scale(0.5)",
+              opacity: 0,
+            },
+          ],
+          {
+            duration: rnd(480, 820) + (dead ? 150 : 0),
+            delay: 70 + rnd(0, 60),
+            easing: "cubic-bezier(0.2, 0.7, 0.4, 1)",
+            fill: "both",
+          }
+        );
+      }
+      setTimeout(function () {
+        if (fx.parentNode) fx.parentNode.removeChild(fx);
+      }, 1300);
+    }
+
+    /* ----- …and a wound closing -----
+       HP going up: a rising chime, a green glow on the token, and motes and
+       little crosses drifting up off it — as many as the HP given back. */
+    function rise(el, gained) {
+      var r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var size = Math.max(44, Math.min(220, Math.min(r.width, r.height)));
+      var wide = Math.min(r.width, 260);
+      var fx = document.createElement("div");
+      fx.className = "hp-fx";
+      fx.style.left = r.left + r.width / 2 + "px";
+      fx.style.top = r.top + r.height / 2 + "px";
+      document.body.appendChild(fx);
+      var n = Math.min(60, 3 + 4 * gained);
+      for (var i = 0; i < n; i++) {
+        var m = document.createElement("i");
+        var cross = i % 3 === 0;
+        m.className = cross ? "hp-fx-heal hp-fx-plus" : "hp-fx-heal";
+        var d = cross
+          ? rnd(Math.max(10, size * 0.12), Math.max(15, size * 0.2))
+          : rnd(Math.max(3, size * 0.035), Math.max(6, size * 0.08));
+        if (cross) {
+          m.textContent = "+";
+          m.style.fontSize = d + "px";
+        } else {
+          m.style.width = m.style.height = d + "px";
+        }
+        m.style.color = "hsl(" + rnd(95, 150) + "," + rnd(60, 85) + "%," + rnd(58, 78) + "%)";
+        fx.appendChild(m);
+        var x = rnd(-wide * 0.5, wide * 0.5);
+        var y = rnd(-r.height * 0.15, r.height * 0.5);
+        var up = rnd(size * 0.6, size * 1.3);
+        var sway = rnd(-size * 0.14, size * 0.14);
+        m.animate(
+          [
+            { transform: "translate(" + x + "px," + y + "px) scale(0.3)", opacity: 0 },
+            {
+              transform: "translate(" + (x + sway) + "px," + (y - up * 0.3) + "px) scale(1)",
+              opacity: 1,
+              offset: 0.25,
+            },
+            {
+              transform: "translate(" + (x - sway) + "px," + (y - up * 0.7) + "px) scale(1)",
+              opacity: 0.9,
+              offset: 0.7,
+            },
+            { transform: "translate(" + x + "px," + (y - up) + "px) scale(0.6)", opacity: 0 },
+          ],
+          {
+            duration: rnd(900, 1500),
+            delay: rnd(0, 350 + Math.min(500, gained * 30)),
+            easing: "ease-out",
+            fill: "both",
+          }
+        );
+      }
+      setTimeout(function () {
+        if (fx.parentNode) fx.parentNode.removeChild(fx);
+      }, 2600);
+    }
+
+    /* The token if it is in view, else the row of boxes: a playbook's token
+       heads the page, columns away from the boxes being clicked. */
+    function struck(t) {
+      var imgs = targetsOf(t);
+      var seen = imgs.some(function (el) {
+        var r = el.getBoundingClientRect();
+        return (
+          r.width > 0 &&
+          r.right > 0 &&
+          r.bottom > 0 &&
+          r.left < window.innerWidth &&
+          r.top < window.innerHeight
+        );
+      });
+      var row = seen ? null : t.el || t.boxes;
+      return { els: row ? imgs.concat([row]) : imgs, row: row };
+    }
+
+    function quiet() {
+      return !localEdit && (Date.now() - born < 5000 || document.hidden);
+    }
+
+    function mend(t, gained) {
+      if (quiet()) return;
+      if (window.stonetopHealSound) window.stonetopHealSound();
+      var hit = struck(t);
+      hit.els.forEach(function (el) {
+        if (!el || !el.animate) return;
+        if (el === hit.row) {
+          el.classList.remove("hp-hit", "hp-heal");
+          void el.offsetWidth;
+          el.classList.add("hp-heal");
+        } else {
+          el.animate(
+            [
+              { filter: "brightness(1) drop-shadow(0 0 0 rgba(120,230,140,0))" },
+              { filter: "brightness(1.3) drop-shadow(0 0 12px rgba(120,230,140,0.95))", offset: 0.3 },
+              { filter: "brightness(1) drop-shadow(0 0 0 rgba(120,230,140,0))" },
+            ],
+            { duration: 900, easing: "ease-in-out" }
+          );
+        }
+        if (!calm) rise(el, gained);
+      });
+    }
+
+    function wound(t, dead, lost) {
+      if (quiet()) return;
+      if (window.stonetopHitSound) window.stonetopHitSound(dead);
+      var hit = struck(t);
+      var row = hit.row;
+      hit.els.forEach(function (el) {
+        if (!el || !el.animate) return;
+        if (el === row) {
+          el.classList.remove("hp-hit", "hp-heal");
+          void el.offsetWidth;
+          el.classList.add("hp-hit");
+        } else {
+          /* Out to red and back twice; a slain token's own red takes over as
+             the blink lets go. */
+          el.animate(
+            [
+              { filter: RED_OFF },
+              { filter: RED_ON, offset: 0.15 },
+              { filter: RED_OFF, offset: 0.45 },
+              { filter: RED_ON, offset: 0.65 },
+              { filter: dead ? RED_ON : RED_OFF },
+            ],
+            { duration: dead ? 700 : 520, easing: "linear" }
+          );
+        }
+        if (calm) return;
+        var k = dead ? 1.6 : 1;
+        el.animate(
+          [
+            { transform: "translate(0,0) rotate(0)" },
+            { transform: "translate(" + -7 * k + "px," + 2 * k + "px) rotate(" + -4 * k + "deg)" },
+            { transform: "translate(" + 6 * k + "px," + -2 * k + "px) rotate(" + 3.5 * k + "deg)" },
+            { transform: "translate(" + -5 * k + "px,1px) rotate(" + -2.5 * k + "deg)" },
+            { transform: "translate(" + 3 * k + "px,-1px) rotate(" + 1.5 * k + "deg)" },
+            { transform: "translate(-2px,0) rotate(-0.5deg)" },
+            { transform: "translate(0,0) rotate(0)" },
+          ],
+          { duration: dead ? 560 : 400, easing: "ease-out" }
+        );
+        spray(el, dead, lost);
+      });
     }
 
     function setHp(t, value) {
@@ -4811,12 +5199,19 @@
       var state = Store.get(t.store);
       if (v === t.max) delete state[t.key];
       else state[t.key] = v;
-      Store.set(t.store, state);
+      localEdit = true;
+      try {
+        Store.set(t.store, state);
+      } finally {
+        localEdit = false;
+      }
     }
 
     /* The boxes are rebuilt whenever the maximum moves — a playbook's does,
        every time its owner levels. */
     function render(t) {
+      /* A lower maximum takes HP down with it; that is nobody being hit. */
+      t.last = undefined;
       t.boxes.innerHTML = "";
       for (var i = 1; i <= t.max; i++) {
         var box = document.createElement("button");
@@ -4881,7 +5276,10 @@
         el: el,
         boxes: boxes,
         readout: readout,
+        targets: opts.targets || null,
+        group: opts.group || null,
       };
+      if (t.group) t.group.push(t);
       if (readout) {
         readout.addEventListener("click", function () {
           setHp(t, t.max);
@@ -4938,6 +5336,11 @@
         key: slug,
         max: readMax(),
         label: "Character",
+        targets: function () {
+          return document.querySelectorAll(
+            "main.content h1 .class-tokens img.stat-token"
+          );
+        },
       });
       grid.parentNode.insertBefore(t.el, grid.nextSibling);
 
@@ -5138,6 +5541,11 @@
         var n = labels.length || 1;
         var mount = n > 1 ? document.createElement("div") : null;
         if (mount) mount.className = "hp-tracks";
+        /* Whose picture takes the blow: a token each when the block draws one
+           per combatant, otherwise all of them stand for the lot. */
+        var tokens = block.querySelectorAll("img.stat-token");
+        var each = n > 1 && tokens.length === n;
+        var group = each ? null : [];
         for (var k = 0; k < n; k++) {
           var tag = labels[k];
           var key = onSite
@@ -5152,6 +5560,8 @@
             key: key,
             max: max,
             label: tag ? heading + " " + tag : heading || "Enemy",
+            targets: each ? [tokens[k]] : tokens,
+            group: group,
           });
           if (tag) {
             var num = document.createElement("span");
