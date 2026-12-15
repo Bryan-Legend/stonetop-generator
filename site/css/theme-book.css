@@ -353,3 +353,6 @@ main.content > h1.page-title:first-child { font-size: 1.6875rem; }   /* 27px */
   --pv-s3: rgba(253, 252, 249, .8);
 }
 .content header.title-art h1.page-title { font-size: 1.6875rem; }
+
+/* Motes off an arcanum's emblem: ink-dark gold on the white page. */
+.arcana-mote { --mote: #b8860b; --mote-glow: rgba(184, 134, 11, 0.55); }

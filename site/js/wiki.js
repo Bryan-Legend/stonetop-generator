@@ -5580,6 +5580,125 @@
     bindStatBlocks(document, slug);
   })();
 
+  /* ---------- Arcana emblems: a little magic ------------------------------
+     Motes and four-pointed sparks rise off every arcanum's emblem and wink
+     out — on its card, on the index tiles, on the home page's door, in a
+     hover popup. One timer looks for the emblems in view each tick, so one
+     injected later (a popup, an embedded card) needs no binding, and nothing
+     off screen or in a hidden tab costs anything. Not under reduced motion. */
+  (function () {
+    if (
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) return;
+    if (!document.body.animate) return;
+    function rnd(a, b) {
+      return a + Math.random() * (b - a);
+    }
+    /* opts.at: how far through its life the mote starts (0–1), for an emblem
+       met mid-flight. opts.stream: one of the stream a pointer draws out —
+       off the emblem itself, quicker and higher. */
+    function mote(art, icon, box, r, opts) {
+      var stream = !!(opts && opts.stream);
+      var size = Math.min(r.width, r.height);
+      var m = document.createElement("i");
+      var star = Math.random() < 0.45;
+      m.className = star ? "arcana-mote star" : "arcana-mote";
+      var d = star
+        ? rnd(Math.max(7, size * 0.1), Math.max(11, size * 0.2))
+        : rnd(Math.max(2.5, size * 0.03), Math.max(4.5, size * 0.065));
+      /* A major's emblem is the biggest there is; its motes stay fine. */
+      if (art.closest(".arcana-major")) d *= 0.55;
+      m.style.width = m.style.height = d + "px";
+      m.style.left = r.left - box.left + (stream ? rnd(0.05, 0.95) : rnd(-0.55, 1.55)) * r.width - d / 2 + "px";
+      m.style.top = r.top - box.top + (stream ? rnd(0.1, 0.9) : rnd(-0.1, 1.2)) * r.height - d / 2 + "px";
+      art.appendChild(m);
+      var up = stream ? rnd(size * 0.6, size * 1.2) : rnd(size * 0.15, size * 0.4);
+      var sway = rnd(-size * 0.22, size * 0.22);
+      var spin = star ? rnd(-90, 90) : 0;
+      var a = m.animate(
+        [
+          { transform: "translate(0,0) scale(0) rotate(0deg)", opacity: 0 },
+          {
+            transform: "translate(" + sway * 0.5 + "px," + -up * 0.35 + "px) scale(1) rotate(" + spin * 0.4 + "deg)",
+            opacity: 1,
+            offset: 0.3,
+          },
+          {
+            transform: "translate(" + sway + "px," + -up * 0.7 + "px) scale(0.55) rotate(" + spin * 0.7 + "deg)",
+            opacity: 0.5,
+            offset: 0.65,
+          },
+          {
+            transform: "translate(" + sway * 0.8 + "px," + -up * 0.85 + "px) scale(0.9) rotate(" + spin * 0.85 + "deg)",
+            opacity: 0.9,
+            offset: 0.8,
+          },
+          {
+            transform: "translate(" + sway * 0.6 + "px," + -up + "px) scale(0) rotate(" + spin + "deg)",
+            opacity: 0,
+          },
+        ],
+        {
+          duration: stream ? rnd(1100, 2000) : rnd(3200, 5600),
+          easing: "ease-out",
+        }
+      );
+      if (opts && opts.at) a.currentTime = opts.at * a.effect.getTiming().duration;
+      a.onfinish = a.oncancel = function () {
+        if (m.parentNode) m.parentNode.removeChild(m);
+      };
+    }
+    /* Under the pointer an emblem pours them out. The zone is the emblem on
+       a card, the whole tile or door link where the emblem is the link. */
+    var hot = null;
+    var ZONE = "a.arcana-tile, a.door-emblem, .arcana-art .arcana-icon";
+    document.addEventListener("pointerover", function (e) {
+      var z = e.target && e.target.closest ? e.target.closest(ZONE) : null;
+      hot = !z ? null : z.matches(".arcana-icon") ? z.closest(".arcana-art") : z.querySelector(".arcana-art");
+    });
+    document.addEventListener("pointerout", function (e) {
+      var to = e.relatedTarget;
+      if (!to || !to.closest || !to.closest(ZONE)) hot = null;
+    });
+    setInterval(function () {
+      if (document.hidden || !hot || !hot.isConnected) return;
+      var icon = hot.querySelector(".arcana-icon");
+      if (!icon) return;
+      var r = icon.getBoundingClientRect();
+      if (r.width) mote(hot, icon, hot.getBoundingClientRect(), r, { stream: true });
+    }, 55);
+
+    /* When each emblem last had its tick: one coming into view (a page just
+       opened, a popup, a scroll) is given the motes it would have had by
+       now, part-way through their rise, instead of starting from none. */
+    var seen = new WeakMap();
+    setInterval(function () {
+      if (document.hidden) return;
+      var now = Date.now();
+      var arts = document.querySelectorAll(".arcana-art");
+      var W = window.innerWidth;
+      var H = window.innerHeight;
+      for (var i = 0; i < arts.length; i++) {
+        var icon = arts[i].querySelector(".arcana-icon");
+        if (!icon) continue;
+        var r = icon.getBoundingClientRect();
+        if (!r.width || r.right < 0 || r.bottom < 0 || r.left > W || r.top > H) continue;
+        /* A card's emblem keeps four or five in the air; a small one, one. */
+        var p = Math.max(0.12, Math.min(1, Math.min(r.width, r.height) / 150)) * 0.5;
+        var box = arts[i].getBoundingClientRect();
+        if (now - (seen.get(arts[i]) || 0) > 1500) {
+          /* 4 ticks a second, a life of ~4.4 s. */
+          for (var k = Math.round(p * 17); k > 0; k--) {
+            mote(arts[i], icon, box, r, { at: rnd(0.02, 0.95) });
+          }
+        }
+        seen.set(arts[i], now);
+        if (Math.random() < p) mote(arts[i], icon, box, r);
+      }
+    }, 250);
+  })();
+
   /* ---------- Feedback: a link at the foot of every page ------------------
    *
    * "Send feedback" under the article opens a small form that mails the GM

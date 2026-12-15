@@ -5020,3 +5020,21 @@ a.arcana-tile .arcana-art svg.arcana-icon { width: 4.6rem; height: 4.6rem; }
   width: fit-content;
   margin: .35rem auto calc(-1 * (.3rem + var(--arcana-frame-w) - 3px + .875rem));
 }
+
+/* Motes rising off an arcanum's emblem (js/wiki.js). */
+.arcana-art { position: relative; }
+.arcana-mote {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  border-radius: 50%;
+  background: var(--mote, #fff6d6);
+  box-shadow: 0 0 7px 2px var(--mote-glow, #ffbe4d);
+  opacity: 0;
+}
+.arcana-mote.star {
+  border-radius: 0;
+  box-shadow: none;
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+}
+@media print { .arcana-mote { display: none; } }
