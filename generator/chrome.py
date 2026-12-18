@@ -2641,6 +2641,9 @@ def ensure_wiki_chrome(out: Path) -> None:
 # The page's own words, English. A language overrides any of them in
 # ``i18n/ui/<code>.json`` → ``home`` (same keys); ``examples`` must be names
 # as that language's pages print them, or the chips find nothing.
+# Where the printed books and PDFs are sold: Plus One Exp's Stonetop shelf.
+BUY_URL = "https://plusoneexp.com/collections/stonetop"
+
 HOME_HERO = {
     "wordmark": "Stonetop",
     "edition_sub": "Web Edition",
@@ -2658,6 +2661,7 @@ HOME_HERO = {
     "examples": ["Defy Danger", "Crinwin", "Seasons Change", "Red Scepter"],
     "start": "Start here",
     "rules": "How to play",
+    "buy": "Buy the books",
     "contents": "Contents",
     "major_arcana": "Major Arcana",
     "minor_arcana": "Minor Arcana",
@@ -2880,6 +2884,7 @@ def home_body_html(
         '<p class="home-cta">'
         f'<a class="home-btn primary" href="{esc(href("welcome-to-stonetop"))}">{esc(H["start"])}</a>'
         f'<a class="home-btn" href="{esc(href("playing-the-game"))}">{esc(H["rules"])}</a>'
+        f'<a class="home-buy" href="{BUY_URL}" rel="noopener">{esc(H["buy"])} →</a>'
         "</p></div>"
         f'<p class="home-art-credit">{HOME_ART_CREDIT}</p>'
         "</section>"

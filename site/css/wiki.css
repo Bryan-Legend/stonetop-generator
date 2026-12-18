@@ -4343,6 +4343,16 @@ main.content.home h1.home-wordmark:lang(ko) { font-size: clamp(2.1rem, 5.2vw, 4r
 .home-btn:hover { background: rgba(230,214,184,.14); color: #fff; }
 .home-btn.primary { color: #1a1412; background: #e6d6b8; }
 .home-btn.primary:hover { background: #f4e8d0; color: #1a1412; }
+/* The buy link: plain type beside the buttons, not a third button. */
+.content .home-cta a.home-buy {
+  font: 500 .95rem var(--font-sans);
+  color: #e6d6b8;
+  text-decoration: underline;
+  text-decoration-color: rgba(230,214,184,.45);
+  text-underline-offset: .22em;
+  text-shadow: 0 1px 3px rgba(0,0,0,.7);
+}
+.content .home-cta a.home-buy:hover { color: #fff; text-decoration-color: #fff; }
 .home-art-credit {
   position: absolute;
   right: .9rem;
