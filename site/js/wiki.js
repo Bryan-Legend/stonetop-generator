@@ -2899,6 +2899,14 @@
   const filter = document.getElementById("nav-filter");
   const navList = document.getElementById("nav-list");
   const searchResults = document.getElementById("search-results");
+  /* The panel is printed inside the sidebar, which below the drawer breakpoint
+     is transformed off screen — and a transformed ancestor is the containing
+     block of a fixed child, so the results went off screen with it (the home
+     page's box found pages and showed nothing on a phone). On <body> it is
+     fixed to the viewport, as the language list is. */
+  if (searchResults && searchResults.parentNode !== document.body) {
+    document.body.appendChild(searchResults);
+  }
   let searchIndex = null;
   let searchIndexPromise = null;
   /* The box the results hang under: the sidebar's, or the home page's own. */
@@ -3383,6 +3391,7 @@
     document.addEventListener("click", function (e) {
       if (!sidebar.classList.contains("open")) return;
       if (sidebar.contains(e.target) || toggle.contains(e.target)) return;
+      if (e.target.closest && e.target.closest(".search-results")) return;
       sidebar.classList.remove("open");
       document.body.classList.remove("sidebar-open");
     });
