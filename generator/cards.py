@@ -1134,11 +1134,9 @@ def _store(out: Path, todo: list[dict], results, manifest: dict) -> None:
 
 # --------------------------------------------------------------- favicons
 
-# The favicon: the standing stone alone, in the headings' gold gradient (top,
-# middle at 48%, foot — --head-gradient off --head, css/wiki.css), with a soft
-# drop shadow and nothing behind it. (Until 2026-12-14 it was a cream stone on
+# The favicon: the standing stone alone, in the logo's gold (GOLD, above), with a
+# soft drop shadow and nothing behind it. (Until 2026-12-14 it was a cream stone on
 # a wine tile.)
-FAV_GRADIENT = ((221, 208, 185), (207, 190, 162), (149, 137, 117))
 FAV_SHADOW = 0.55  # the shadow's opacity
 
 
@@ -1157,9 +1155,7 @@ def _favicon(n: int, *, rounded: bool = True):
     grad = Image.new("RGB", (1, m))
     for y in range(m):
         t = min(1.0, max(0.0, (y - top) / (bot - top)))
-        a, b, u = ((FAV_GRADIENT[0], FAV_GRADIENT[1], t / 0.48) if t < 0.48
-                   else (FAV_GRADIENT[1], FAV_GRADIENT[2], (t - 0.48) / 0.52))
-        grad.putpixel((0, y), tuple(round(a[i] + (b[i] - a[i]) * u) for i in range(3)))
+        grad.putpixel((0, y), _gradient_at(GOLD, t))
     stone = grad.resize((m, m))
     stone.putalpha(shape)
     shadow = ImageChops.offset(shape, 0, round(m * 0.03)).filter(ImageFilter.GaussianBlur(m * 0.035))
@@ -1176,8 +1172,7 @@ def favicon_svg() -> str:
     pts = menhir(0, 0, h)
     w = max(p[0] for p in pts)
     path = " ".join(f"{x + (32 - w) / 2:.2f} {y + (32 - h) / 2 - 0.5:.2f}" for x, y in pts)
-    hexs = lambda c: "#%02x%02x%02x" % c
-    g = FAV_GRADIENT
+    stops = "".join(f'<stop offset="{t:g}" stop-color="#%02x%02x%02x"/>' % c for t, c in GOLD)
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" '
         'role="img" aria-label="Stonetop Web Edition">\n'
@@ -1186,8 +1181,7 @@ def favicon_svg() -> str:
         "       The stone is the same silhouette as .site-title::before in css/wiki.css. -->\n"
         '  <defs>\n'
         '    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">'
-        f'<stop offset="0" stop-color="{hexs(g[0])}"/><stop offset=".48" stop-color="{hexs(g[1])}"/>'
-        f'<stop offset="1" stop-color="{hexs(g[2])}"/></linearGradient>\n'
+        f'{stops}</linearGradient>\n'
         '    <filter id="s" x="-40%" y="-20%" width="180%" height="150%">'
         f'<feDropShadow dx="0" dy="1" stdDeviation="1.1" flood-color="#000" flood-opacity="{FAV_SHADOW}"/></filter>\n'
         '  </defs>\n'
