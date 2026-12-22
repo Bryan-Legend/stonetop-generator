@@ -2872,7 +2872,8 @@ def home_body_html(
     hero = (
         '<section class="home-hero">'
         '<div class="home-hero-text">'
-        f'<h1 class="page-title home-wordmark">{esc(H["wordmark"])} '
+        f'<h1 class="page-title home-wordmark">'
+        f'<span class="home-name" data-name="{esc(H["wordmark"])}">{esc(H["wordmark"])}</span> '
         f'<span class="home-edition">{esc(H["edition_sub"])}</span></h1>'
         f'<p class="home-pitch">{esc(H["pitch"])}</p>'
         f'<p class="home-sub">{esc(H["sub"])}</p>'

@@ -45,7 +45,7 @@ from pathlib import Path
 from . import REPO_ROOT
 
 # Bump when the design changes: every card is redrawn.
-DESIGN_VERSION = 7  # 7: the stone at the foot in the favicon's gradient and shadow; 4: the wide card is the painting under a scrim, a JPEG; 5: the home card's scrim; 6: the square's title in the gradient
+DESIGN_VERSION = 8  # 8: the logo's gold on the type, the emblem and the stone; 7: the stone at the foot in the favicon's gradient and shadow; 4: the wide card is the painting under a scrim, a JPEG; 5: the home card's scrim; 6: the square's title in the gradient
 
 CARDS_DIR = "cards"
 MANIFEST = "manifest.json"
@@ -373,7 +373,7 @@ def _stone(d, band: int, top: float, h: float) -> None:
 
 
 def _paint_stone(img, x: float, top: float, h: float) -> None:
-    """The stone as the favicon wears it — the headings' gold gradient over a
+    """The stone as the sidebar's title wears it — the logo's gold over a
     soft drop shadow — painted onto a card at (x, top), ``h`` tall (logical
     px)."""
     from PIL import Image, ImageChops, ImageDraw, ImageFilter
@@ -387,9 +387,7 @@ def _paint_stone(img, x: float, top: float, h: float) -> None:
     grad = Image.new("RGB", (1, H))
     for y in range(H):
         t = min(1.0, max(0.0, (y - pad) / (h * SS)))
-        a, b, u = ((FAV_GRADIENT[0], FAV_GRADIENT[1], t / 0.48) if t < 0.48
-                   else (FAV_GRADIENT[1], FAV_GRADIENT[2], (t - 0.48) / 0.52))
-        grad.putpixel((0, y), tuple(round(a[i] + (b[i] - a[i]) * u) for i in range(3)))
+        grad.putpixel((0, y), _gradient_at(GOLD, t))
     stone = grad.resize((W, H))
     shadow = ImageChops.offset(shape, 0, round(h * SS * 0.04)).filter(
         ImageFilter.GaussianBlur(h * SS * 0.05))
@@ -437,9 +435,18 @@ def _encode(img, size: tuple[int, int], colors: int = PALETTE, dither: bool = Fa
 # narrowed beside it. The figure's colours need more of the palette than the
 # wine gradient does.
 TOKEN_COLORS = 128
-# The square's title carries the headings' gradient (css/wiki.css,
-# --head-gradient: HEAD lightened 18% at the cap line, darkened 28% at the foot).
-HEAD_GRADIENT = ((216, 202, 179), HEAD, (149, 137, 117))
+# The logo's gold, cap line to foot, as (where, colour) stops: the wordmark's,
+# the headings' and the icons' in css/wiki.css (.home-wordmark .home-name,
+# --head-gradient). Keep the two in step.
+GOLD = (
+    (0.0, (253, 244, 234)),
+    (0.10, (247, 235, 224)),
+    (0.28, (222, 208, 183)),
+    (0.51, (204, 190, 159)),
+    (0.74, (191, 174, 138)),
+    (1.0, (179, 161, 118)),
+)
+GOLD_MID = GOLD[3][1]  # for type too small to carry the run
 SQUARE_COLORS = 64
 
 
@@ -502,7 +509,7 @@ def _emblem(job: dict, size: float, stops, shadow: bool = False):
     box_ = alpha.getbbox()
     if not box_:
         return None, None
-    fill = Image.new("RGB", (px, px), stops[1])
+    fill = Image.new("RGB", (px, px), GOLD_MID)
     h = box_[3] - box_[1]
     fill.paste(_gradient_column(stops, h).resize((px, h)), (0, box_[1]))
     fill.putalpha(alpha)
@@ -558,7 +565,7 @@ def draw_wide(job: dict) -> bytes:
         tok_w = min(tok_w, 300)
         _paste(img, tok, w - margin + 20 - tok_w, h - 360 - margin + 10)
     em_size = 300
-    em, em_shadow = _emblem(job, em_size, HOME_NAME, shadow=True)
+    em, em_shadow = _emblem(job, em_size, GOLD, shadow=True)
     if em is not None:
         ex, ey = w - margin - 28 - em_size, (h - em_size) / 2 - 6
         if em_shadow is not None:
@@ -571,7 +578,7 @@ def draw_wide(job: dict) -> bytes:
     ch, sz, lines = fit_title(code, job["title"], tw, 3, (80, 72, 64, 58, 52, 46))
     y = margin + 32
     for ln in lines:
-        _draw_gradient(img, ch, x, y + sz * 0.8, ln, HOME_NAME)
+        _draw_gradient(img, ch, x, y + sz * 0.8, ln, GOLD)
         y += sz * 1.06
     y += 20
 
@@ -580,7 +587,7 @@ def draw_wide(job: dict) -> bytes:
     eh = 30
     _paint_stone(img, x, foot - eh + 2, eh)
     ed = _chain(code, "title", 26)
-    ed.draw(d, x + menhir_width(eh) + 12, foot - 3, _ellipsize_fit(job["edition"], ed, tw - 40), HOME_EDITION[1])
+    ed.draw(d, x + menhir_width(eh) + 12, foot - 3, _ellipsize_fit(job["edition"], ed, tw - 40), GOLD_MID)
 
     cjk = code in _CJK
     size = 29 if cjk else 31
@@ -628,7 +635,7 @@ def draw_square(job: dict) -> bytes:
         # kicker above it and the edition below keep the full measure.
         _paste(img, tok, n - m + 30 - tok_w, n - m - 440 - 50)
         tw -= tok_w - 20
-    em, _sh = _emblem(job, 400, HEAD_GRADIENT)
+    em, _sh = _emblem(job, 400, GOLD)
     if em is not None:
         _paste(img, em, n - m - 400 + 20, n - m - 400 - 70)
         tw -= 400 - 60
@@ -641,7 +648,7 @@ def draw_square(job: dict) -> bytes:
         lab.draw(d, x, y - 40, _ellipsize_fit(job["kicker"].upper(), lab, tw), ANSWER)
     title_top = y - sz * 0.2
     for ln in lines:
-        _draw_gradient(img, ch, x, y + sz * 0.8, ln, HEAD_GRADIENT)
+        _draw_gradient(img, ch, x, y + sz * 0.8, ln, GOLD)
         y += lead
     ed = _chain(code, "title", 48)
     ed.draw(d, x, n - m - 2, _ellipsize_fit(job["edition"], ed, tw), MUTED)
@@ -649,9 +656,9 @@ def draw_square(job: dict) -> bytes:
     # emblem carries the title's gradient, so the whole card is dithered.)
     right = (n - m - tok_w + 10) if tok is not None else n
     if em is not None:
-        return _encode_weighted(img, SQUARE, TOKEN_COLORS, (HEAD_GRADIENT,))
+        return _encode_weighted(img, SQUARE, TOKEN_COLORS, (GOLD,))
     return _encode_weighted(
-        img, SQUARE, TOKEN_COLORS if tok is not None else SQUARE_COLORS, (HEAD_GRADIENT,),
+        img, SQUARE, TOKEN_COLORS if tok is not None else SQUARE_COLORS, (GOLD,),
         dither_box=(x / n, title_top / n, right / n, (y + sz * 0.25) / n),
     )
 
@@ -663,13 +670,9 @@ def draw_square(job: dict) -> bytes:
 # domain, site/images/art/ — under a scrim that is solid where the words are,
 # with the game's name, the edition and the pitch. A painting needs the whole
 # palette, dithered; twenty-one languages of it are ~7 MB.
-HOME_VERSION = 3  # 3: palette weighted toward the type's creams; 2: the name and the edition carry the headings' gradient
+HOME_VERSION = 4  # 4: the logo's gold, and the name's bloom; 3: palette weighted toward the type's creams; 2: the name and the edition carry the headings' gradient
 HOME_ART = "images/art/heart-of-the-andes.jpg"
 HOME_COLORS = 256
-# Top, middle (at 48%) and foot of each line's gradient — the hero's own
-# (css/wiki.css, main.content.home h1.home-wordmark and .home-edition).
-HOME_NAME = ((246, 234, 210), (230, 214, 184), (179, 156, 116))
-HOME_EDITION = ((214, 195, 166), (185, 164, 138), (140, 122, 98))
 HOME_PITCH = (241, 235, 226)
 
 
@@ -700,15 +703,21 @@ def _home_canvas(job: dict, w: int, h: int, focus: float, left: int, right: int,
     return img, ImageDraw.Draw(img)
 
 
+def _gradient_at(stops, t: float) -> tuple[int, int, int]:
+    """The colour ``t`` (0 top, 1 foot) of the way down ``stops``."""
+    for (t0, a), (t1, b) in zip(stops, stops[1:]):
+        if t <= t1:
+            k = max(0.0, (t - t0) / (t1 - t0))
+            return tuple(round(p + (q - p) * k) for p, q in zip(a, b))
+    return stops[-1][1]
+
+
 def _gradient_column(stops, h: int):
     from PIL import Image
 
-    top, mid, foot = stops
     col = Image.new("RGB", (1, h))
     for i in range(h):
-        t = i / max(1, h - 1)
-        a, b, k = (top, mid, t / 0.48) if t < 0.48 else (mid, foot, (t - 0.48) / 0.52)
-        col.putpixel((0, i), tuple(round(p + (q - p) * k) for p, q in zip(a, b)))
+        col.putpixel((0, i), _gradient_at(stops, i / max(1, h - 1)))
     return col
 
 
@@ -756,23 +765,35 @@ def _encode_weighted(img, size: tuple[int, int], colors: int, gradients, dither_
 
 
 def _encode_home(img, size: tuple[int, int]) -> bytes:
-    return _encode_weighted(img, size, HOME_COLORS, (HOME_NAME, HOME_EDITION))
+    return _encode_weighted(img, size, HOME_COLORS, (GOLD,))
 
 
-def _draw_gradient(img, chain: Chain, x: float, baseline: float, s: str, stops) -> None:
+def _draw_gradient(img, chain: Chain, x: float, baseline: float, s: str, stops,
+                   bloom: float = 0) -> None:
     """Draw ``s`` filled with a top-to-foot gradient over its own height
-    (the glyphs' box, so kana and capitals each run the whole of it)."""
-    from PIL import Image, ImageDraw
+    (the glyphs' box, so kana and capitals each run the whole of it).
+    ``bloom``, the type's size, sets the wordmark's light behind it: two
+    blurred white copies, one tight and one wide, faded out below the cap line
+    (css/wiki.css, .home-name::before and ::after)."""
+    from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
     mask = Image.new("L", img.size, 0)
     chain.draw(ImageDraw.Draw(mask), x, baseline, s, 255)
     box = mask.getbbox()
     if not box:
         return
-    mid = stops[1]
     h = box[3] - box[1]
+    if bloom:
+        fade = Image.new("L", (1, img.size[1]))
+        for i in range(img.size[1]):
+            fade.putpixel((0, i), round(255 * min(1.0, max(0.0, 1.35 - 1.9 * (i - box[1]) / h))))
+        fade = fade.resize(img.size)
+        for blur, strength in ((0.2, 0.45), (0.07, 0.4)):
+            glow = mask.filter(ImageFilter.GaussianBlur(blur * bloom * SS))
+            glow = ImageChops.multiply(glow, fade).point(lambda v, k=strength: round(v * k))
+            img.paste((255, 255, 255), (0, 0), glow)
     col = _gradient_column(stops, h)
-    fill = Image.new("RGB", img.size, mid)
+    fill = Image.new("RGB", img.size, GOLD_MID)
     fill.paste(col.resize((box[2] - box[0], h)), (box[0], box[1]))
     img.paste(fill, (0, 0), mask)
 
@@ -786,12 +807,12 @@ def draw_home_wide(job: dict) -> bytes:
     name = job["band"][0]
     ch, sz, lines = fit_title(code, name, tw, 1, (150, 132, 116, 102, 90, 80))
     y = m + sz * 0.78
-    _draw_gradient(img, ch, m, y, lines[0], HOME_NAME)
+    _draw_gradient(img, ch, m, y, lines[0], GOLD, bloom=sz)
     y += 18
     if len(job["band"]) > 1:
         ed = _chain(code, "title", 40)
         y += 40
-        _draw_gradient(img, ed, m + 4, y, _ellipsize_fit(job["band"][1], ed, tw), HOME_EDITION)
+        _draw_gradient(img, ed, m + 4, y, _ellipsize_fit(job["band"][1], ed, tw), GOLD)
     y += 34
     cjk = code in _CJK
     size = 31 if cjk else 34
@@ -815,10 +836,10 @@ def draw_home_square(job: dict) -> bytes:
     tw = n - 2 * m
     ch, sz, lines = fit_title(code, job["band"][0], tw, 1, (250, 220, 196, 176, 156, 140))
     y = n - m - 150
-    _draw_gradient(img, ch, m, y, lines[0], HOME_NAME)
+    _draw_gradient(img, ch, m, y, lines[0], GOLD, bloom=sz)
     if len(job["band"]) > 1:
         ed = _chain(code, "title", 76)
-        _draw_gradient(img, ed, m + 6, y + 110, _ellipsize_fit(job["band"][1], ed, tw), HOME_EDITION)
+        _draw_gradient(img, ed, m + 6, y + 110, _ellipsize_fit(job["band"][1], ed, tw), GOLD)
     return _encode_home(img, SQUARE)
 
 

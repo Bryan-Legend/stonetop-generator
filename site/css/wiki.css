@@ -343,15 +343,13 @@ html, body {
 }
 .wiki-title::before {
   content: "";
-  /* As tall as the title's two lines, in the favicon's dress: the headings'
-     gradient (off the title's own colour, so it follows a hover) and a soft
-     drop shadow. */
+  /* As tall as the title's two lines, in the favicon's dress: the logo's gold
+     (painted with the title's, below) and a soft drop shadow. */
   height: calc(2em * var(--lh-display));
   width: calc(2em * var(--lh-display) * 13.89 / 28.99);
   flex-shrink: 0;
   /* Air either side (the title's gap adds to the right-hand one). */
   margin: 0 .3rem 0 .45rem;
-  background: var(--head-gradient);
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .55));
   /* Filled menhir — same silhouette as images/favicon.svg; keep the two in sync */
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13.89 28.99'%3E%3Cpath fill='black' d='M3.32 0 10.87 1.09 13.89 26.64 7.25 28.99 0 26.46 1.81 4.53z'/%3E%3C/svg%3E") center / contain no-repeat;
@@ -744,8 +742,8 @@ html, body {
   break-inside: avoid;
 }
 
-/* Category icons (game-icons.net CC BY 3.0 — white on transparent SVGs).
-   Recolor white glyphs to --accent via filter chain. */
+/* Category icons (game-icons.net CC BY 3.0). The gold is in the SVG files: an
+   <img> cannot be given a gradient from here. */
 .book-icon {
   display: inline-block;
   width: 1.15em;
@@ -753,11 +751,6 @@ html, body {
   vertical-align: -0.15em;
   margin-right: 0.3em;
   object-fit: contain;
-  /* white → near-black → parchment matching --head (#cfbea2) */
-  filter: brightness(0) saturate(100%)
-    invert(100%) sepia(100%) saturate(767%) hue-rotate(311deg)
-    brightness(100%) contrast(62%);
-  opacity: 0.95;
 }
 h2 .book-icon,
 h3 .book-icon,
@@ -4509,27 +4502,50 @@ main.content.home h1.home-wordmark:lang(ko) { font-size: clamp(2.1rem, 5.2vw, 4r
   .home-contents { grid-template-columns: 1fr; }
 }
 
-/* The gradient itself, off the heading's own colour (currentColor is read
-   where the variable is used). The book theme has its own: ink that starts
-   charcoal and ends black (css/theme-book.css). */
+/* The headings' gradient: the logo's gold (see .home-wordmark below), run
+   over each line's letters — the stops are measured in em from the middle of
+   the line, so they hold at any line height, and the tile is one line tall,
+   so a heading that wraps starts again at each line. It is anchored to the
+   foot, where a tall figure in a heading leaves the words.
+   --tint-gradient is for a heading in a colour of its own (a ticked move's
+   wine): light to deep off currentColor, read where the variable is used.
+   The book theme sets all of these itself: ink that starts charcoal and ends
+   black (css/theme-book.css). */
 :root {
   --head-gradient: linear-gradient(
+    180deg,
+    #fdf4ea calc(50% - .32em),
+    #f7ebe0 calc(50% - .255em),
+    #ded0b7 calc(50% - .135em),
+    #ccbe9f calc(50% + .02em),
+    #bfae8a calc(50% + .17em),
+    #b3a176 calc(50% + .345em)
+  );
+  --tint-gradient: linear-gradient(
     180deg,
     color-mix(in srgb, currentColor 82%, #fff) 0%,
     currentColor 48%,
     color-mix(in srgb, currentColor 72%, #000) 100%
   );
+  --head-size: 100% 1lh;
+  --head-origin: content-box;
+}
+main.content .steading-improvement:has(> .si-title > input.wiki-check:checked) > .si-title,
+.move-block[data-move]:has(> .move-name input:checked) > .move-name,
+.arcana-card h3.arcana-sub:has(input:checked) {
+  --head-gradient: var(--tint-gradient);
 }
 
-/* ---------- Headings: a slight gradient (both themes) ----------
-   Top a little lighter, foot a little deeper, built off the heading's own
-   colour — so a ticked move's or improvement's name keeps its wine, and a
-   muted head stays muted. The type is painted by the background clipped to
-   the glyphs; what sits in a heading with words of its own (a write-in, a
-   badge, the § link, a dice button) is given its fill back. The home page's
-   wordmark is left alone: its shadow would lie over the gradient. */
+/* ---------- Headings: the gradient (both themes) ----------
+   The type is painted by the background clipped to the glyphs; what sits in
+   a heading with words of its own (a write-in, a badge, the § link, a dice
+   button) is given its fill back. The home page's wordmark is left alone: it
+   paints its own. */
 .content :is(h1, h2, h3):not(.home-wordmark) {
   background-image: var(--head-gradient);
+  background-size: var(--head-size);
+  background-position: 0 100%;
+  background-origin: var(--head-origin);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -4553,37 +4569,107 @@ main.content.home h1.home-wordmark:lang(ko) { font-size: clamp(2.1rem, 5.2vw, 4r
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-/* … and on the home page's wordmark, in both themes (the hero is always
-   dark). The name and the edition under it each run the gradient over their
-   own line: the name's is one line tall, the edition has its own. A
-   text-shadow would lie over type painted this way, so the shadow is a
-   drop-shadow filter instead. */
+/* The logo's gold, on the home page's wordmark (both themes: the hero is
+   always dark) and the sidebar's title (dark theme; css/theme-book.css puts
+   the ink back): near-white at the cap line, falling fast to parchment, then
+   easing into gold. It runs over the letters, not the line box: --cap and
+   --foot say where in the box they begin and end. */
+.home-wordmark .home-name, .home-wordmark .home-edition,
+.wiki-title .wt-name, .wiki-title .wt-edition, .wiki-title::before {
+  --run: calc(var(--foot) - var(--cap));
+  background-image: linear-gradient(
+    180deg,
+    #fdf4ea var(--cap),
+    #f7ebe0 calc(var(--cap) + var(--run) * .10),
+    #ded0b7 calc(var(--cap) + var(--run) * .28),
+    #ccbe9f calc(var(--cap) + var(--run) * .51),
+    #bfae8a calc(var(--cap) + var(--run) * .74),
+    #b3a176 var(--foot)
+  );
+}
+/* A text-shadow would lie over type painted this way, so the wordmark's
+   shadow is a drop-shadow filter instead — which also makes the h1 the
+   stacking context the bloom below sits at the back of. */
 main.content.home h1.home-wordmark {
-  /* Tall capitals rise over a line box this tight; the padding puts them
-     inside the painted area, and the margin takes the padding back. */
-  padding-top: .14em;
-  margin-top: -.14em;
-  background: linear-gradient(180deg, #f6ead2 0%, #e6d6b8 48%, #b39c74 100%) top left / 100% calc(1lh + .2em) no-repeat;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
   text-shadow: none;
   filter: drop-shadow(0 2px 9px rgba(0, 0, 0, .6));
 }
-main.content.home .home-wordmark .home-edition {
-  background: linear-gradient(180deg, #d6c3a6 0%, #b9a48a 48%, #8c7a62 100%);
+.home-wordmark .home-name, .home-wordmark .home-edition {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+.home-wordmark .home-name {
+  --cap: 24%;
+  --foot: 74%;
+  display: block;
+  position: relative;
+  /* Tall capitals and descenders leave a line box this tight; the padding
+     puts them inside the painted area, and the margin takes it back. */
+  padding: .14em 0 .2em;
+  margin: -.14em 0 -.2em;
+}
+.home-wordmark .home-edition { --cap: 20%; --foot: 74%; }
+/* The bloom: two blurred white copies of the name behind it, one tight and
+   one wide, faded out below the cap line so only the tops catch the light.
+   No z-index on .home-name — it would trap them in front of its gradient. */
+.home-wordmark .home-name::before,
+.home-wordmark .home-name::after {
+  content: attr(data-name);
+  content: attr(data-name) / "";
+  position: absolute;
+  z-index: -1;
+  inset: -.6em;
+  padding: .74em .6em .8em;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 39%, transparent 55%);
+  mask: linear-gradient(#000 39%, transparent 55%);
+}
+.home-wordmark .home-name::before { filter: blur(.07em); opacity: .4; }
+.home-wordmark .home-name::after { filter: blur(.2em); opacity: .45; }
 
 /* … and on the heads inside a hover preview (its title, and the headings and
    stat-block names of a deep-linked section). */
 .wiki-preview :is(.pv-title, h1, h2, h3) {
   background-image: var(--head-gradient);
+  background-size: var(--head-size);
+  background-position: 0 100%;
+  background-origin: var(--head-origin);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+/* The smaller heads in the display face, in the dark theme: the book theme
+   keeps these in plain ink. */
+:where(:root:not([data-theme="book"])) :is(
+  .content h4, .wiki-preview h4, .content p.threat-moves, .toc li.nav-book-label,
+  .roll-table-head .roll-label, .sync-head, .arcana-tile-name, .index-card .card-title
+) {
+  background-image: var(--head-gradient);
+  background-size: var(--head-size);
+  background-position: 0 100%;
+  background-origin: var(--head-origin);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+/* A table's column heads have a ground of their own, kept as a second layer. */
+:where(:root:not([data-theme="book"])) :is(.value-table-head th, .roll-table-cols .roll-cols-head th) {
+  background: var(--head-gradient) 0 100% / var(--head-size) var(--head-origin) text,
+    linear-gradient(rgba(var(--accent-rgb), .09), rgba(var(--accent-rgb), .09)) border-box;
+  -webkit-text-fill-color: transparent;
+}
+:where(:root:not([data-theme="book"])) :is(h4, th, p.threat-moves, .sync-head) :is(input, button, select, textarea, .wiki-field, .section-link) {
+  -webkit-text-fill-color: currentColor;
+}
+/* On paper the gold would vanish: plain ink. */
+@media print {
+  .content :is(h1, h2, h3, h4, th, p.threat-moves, .roll-label, .arcana-tile-name) {
+    background-image: none !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
 }
 .wiki-preview :is(.pv-title, h1, h2, h3) :is(input, button, select, textarea, .step-badge, .section-link, .wiki-field) {
   -webkit-text-fill-color: currentColor;
@@ -4601,11 +4687,15 @@ main.content.home .home-wordmark .home-edition {
   -webkit-text-fill-color: currentColor;
 }
 .wiki-title .wt-name, .wiki-title .wt-edition {
-  background-image: var(--head-gradient);
+  --cap: 15%;
+  --foot: 78%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+.wiki-title::before { --cap: 0%; --foot: 100%; }
+/* The gold is fixed, so a hover lifts it rather than recolouring it. */
+.wiki-title:hover { filter: brightness(1.1); }
 
 /* ====================================================================
    Arcana cards, set like the handouts (2026-12-12).
@@ -4830,6 +4920,9 @@ main.content.home .home-wordmark .home-edition {
   font-size: 1.25rem;
   text-align: center;
   background-image: var(--head-gradient);
+  background-size: var(--head-size);
+  background-position: 0 100%;
+  background-origin: var(--head-origin);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -4841,9 +4934,9 @@ main.content.home .home-wordmark .home-edition {
 /* The emblem is drawn in the page (generator/arcana.py), filled with the
    headings' gradient. */
 :root {
-  --emblem-top: color-mix(in srgb, var(--head) 82%, #fff);
-  --emblem-mid: var(--head);
-  --emblem-foot: color-mix(in srgb, var(--head) 72%, #000);
+  --emblem-top: #fdf4ea;
+  --emblem-mid: #cfc1a4;
+  --emblem-foot: #b3a176;
 }
 .arcana-art svg.arcana-icon {
   width: 8.5rem;

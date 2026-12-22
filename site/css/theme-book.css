@@ -105,6 +105,9 @@
     color-mix(in srgb, currentColor 78%, #a39483) 42%,
     currentColor 72%
   );
+  --tint-gradient: var(--head-gradient);
+  --head-size: auto;
+  --head-origin: padding-box;
   /* Avara's capitals and ascenders rise above a 1.15 line, and a heading's
      gradient is only painted inside its own box — the tops of T, W, l, b
      were cut off. A taller line puts them inside. */
@@ -199,8 +202,9 @@ table.fs-table th {
 *::-webkit-scrollbar-thumb { background: #b9b4ab; }
 *::-webkit-scrollbar-thumb:hover { background: #7a756d; }
 
-/* Category icons: solid ink, as printed. */
-.book-icon { filter: brightness(0); opacity: 1; }
+/* Category icons: the arcana emblems' ink, grey at the top and black at the
+   foot. The files are gold, light to deep; this maps that run onto it. */
+.book-icon, .content .home-door img.door-icon { filter: saturate(.25) brightness(.525) contrast(2.95); opacity: 1; }
 
 /* Preview thumbnails are inverted for the dark ground; on paper they are
    shown as drawn. */
@@ -273,6 +277,11 @@ main.content > h1.page-title:first-child { font-size: 1.6875rem; }   /* 27px */
 .content .home-door h2.door-title { font-size: 1.125rem; }           /* 18px */
 .content.home .home-book h3 { font-size: .9375rem; }                 /* 15px */
 .wiki-title { font-size: .875rem; }                                  /* 14px */
+/* The sidebar's title is ink here, not the dark theme's gold. */
+.wiki-title .wt-name, .wiki-title .wt-edition, .wiki-title::before {
+  background-image: var(--head-gradient);
+}
+.wiki-title:hover { filter: none; }
 /* The taller line would spread a head's own margins; take the difference
    back so the page keeps its rhythm. */
 .content h1, .content h2, .content h3 { margin-top: .45rem; margin-bottom: .3rem; }
@@ -287,6 +296,9 @@ main.content > h1.page-title:first-child { font-size: 1.6875rem; }   /* 27px */
    theme's sans: body and blocks alike. */
 .content, .stat-block, .hazard-block, .discovery-block { line-height: 1.65; }
 .stat-block .stat-name, .hazard-block .stat-name, .move-block .move-name, .si-title { line-height: 1.4; }
+
+/* Avara stands taller in its line than the dark theme's small caps. */
+.home-wordmark .home-name { --cap: 4%; }
 
 /* The hero's edition line: Avara letterspaced this wide falls apart, so it
    is set in the books' Fell small caps — the face of their table heads. */
