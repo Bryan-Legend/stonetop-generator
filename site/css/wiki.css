@@ -1361,14 +1361,23 @@ li.check-item > .roll-table { margin-left: 1.45rem; width: calc(100% - 1.45rem);
   opacity: 1;
   color: var(--link-hover);
 }
-/* A copied heading flashes once, so it is plain which link was taken. */
+/* A copied heading flashes once, so it is plain which link was taken. Only
+   the colour behind it is animated: a heading's letters are its background
+   image cut to the type, and a keyframe setting `background` wiped them out
+   for the length of the flash. */
+@property --flash {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
 .link-copied {
+  background-color: var(--flash);
   animation: section-link-flash 0.9s ease-out;
   border-radius: 2px;
 }
 @keyframes section-link-flash {
-  from { background: rgba(var(--accent-rgb), 0.42); }
-  to   { background: transparent; }
+  from { --flash: rgba(var(--accent-rgb), 0.42); }
+  to   { --flash: transparent; }
 }
 @media (hover: none) {
   /* No hover to reveal it, and a heading is a wide enough target on its own. */
@@ -4553,6 +4562,15 @@ main.content .steading-improvement:has(> .si-title > input.wiki-check:checked) >
 .content :is(h1, h2, h3) :is(input, button, select, textarea, .step-badge, .section-link, .wiki-field) {
   -webkit-text-fill-color: currentColor;
 }
+/* While a copied heading flashes, the colour needs the whole box: it takes the
+   last layer's clip, so an empty layer is put under the lettering's. */
+.content :is(h1, h2, h3).link-copied:not(.home-wordmark) {
+  background-image: var(--head-gradient), linear-gradient(transparent, transparent);
+  background-size: var(--head-size), auto;
+  background-origin: var(--head-origin), border-box;
+  -webkit-background-clip: text, border-box;
+  background-clip: text, border-box;
+}
 /* A heading's § is hidden by opacity, and a background clipped to text is
    cut to every glyph in the heading, hidden or not — the § showed in the
    gradient on every heading. In a layer of its own it is left out of the
@@ -5156,6 +5174,8 @@ a.arcana-tile .arcana-art svg.arcana-icon { width: 4.6rem; height: 4.6rem; }
   box-shadow: none;
   clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
 }
+/* …and off a checkbox as it is ticked: on <body>, over everything. */
+.arcana-mote.tick-mote { position: fixed; z-index: 10000; }
 @media print { .arcana-mote { display: none; } }
 
 /* "In this chapter": a Book I chapter's contents, first on its page

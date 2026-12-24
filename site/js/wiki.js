@@ -1800,6 +1800,49 @@
     );
     window.stonetopHealSound = heal;
 
+    /* A checkbox ticked: a faint glimmer to go with its sparkles — four small
+       glassy notes, rising, scattered a little in time and never the same run
+       twice. Kept well under the dice. Made here, like the blow above. Only
+       the reader's own tick makes it: one from the campaign fires no change. */
+    var GLASS = [1568, 1760, 2093, 2349, 2637, 3136, 3520]; // G6 up, pentatonic
+    function glimmer() {
+      if (!on) return;
+      var ac = audio();
+      if (!ac) return;
+      if (ac.state === "suspended" && ac.resume) ac.resume();
+      try {
+        var out = ac.createGain();
+        out.gain.value = 0.05;
+        out.connect(ac.destination);
+        var at = ac.currentTime + 0.005;
+        var step = Math.floor(Math.random() * 2);
+        for (var i = 0; i < 4; i++) {
+          var len = 0.22 + Math.random() * 0.3;
+          var peak = 1 - i * 0.17;
+          // The note, and the off-key overtone that makes it glass.
+          [[1, 1], [2.76, 0.18]].forEach(function (p) {
+            var o = ac.createOscillator();
+            o.type = "sine";
+            o.frequency.value = GLASS[step] * p[0] * (0.997 + Math.random() * 0.006);
+            var g = ac.createGain();
+            g.gain.setValueAtTime(0.0001, at);
+            g.gain.exponentialRampToValueAtTime(peak * p[1], at + 0.006);
+            g.gain.exponentialRampToValueAtTime(0.0001, at + len / p[0]);
+            o.connect(g);
+            g.connect(out);
+            o.start(at);
+            o.stop(at + len + 0.02);
+          });
+          at += 0.035 + Math.random() * 0.05;
+          step = Math.min(GLASS.length - 1, step + 1 + Math.floor(Math.random() * 2));
+        }
+      } catch (e) {}
+    }
+    document.addEventListener("change", function (e) {
+      var t = e.target;
+      if (t && t.type === "checkbox" && t.checked) glimmer();
+    });
+
     /* A pencil on paper when a box on the page has been written in
        (audio/pencil-1…4.mp3): once, as the box is left with its text changed —
        not for every key. The search box and the dialogs are not paper. */
@@ -5842,6 +5885,68 @@
         if (Math.random() < p) mote(arts[i], icon, box, r);
       }
     }, 250);
+
+    /* A box ticked by hand throws a burst of the same motes: out from the box
+       all round, then lifting as they wink out. One listener on the document
+       covers every checkbox, popups' and sheets' included. Only the reader's
+       own tick sets it off — a tick arriving from the campaign, or read back
+       from storage, sets .checked and fires no change event. The motes hang
+       on <body>, fixed, so no card or popup clips them. */
+    function burst(box) {
+      var r = box.getBoundingClientRect();
+      if (!r.width) return;
+      var cx = r.left + r.width / 2;
+      var cy = r.top + r.height / 2;
+      var n = 16;
+      for (var i = 0; i < n; i++) {
+        (function () {
+          var star = Math.random() < 0.5;
+          var d = star ? rnd(9, 17) : rnd(3, 5.5);
+          var m = document.createElement("i");
+          m.className = star ? "arcana-mote tick-mote star" : "arcana-mote tick-mote";
+          m.style.width = m.style.height = d + "px";
+          m.style.left = cx - d / 2 + "px";
+          m.style.top = cy - d / 2 + "px";
+          document.body.appendChild(m);
+          /* Spaced round the circle, each a little off its place. */
+          var ang = ((i + rnd(-0.4, 0.4)) / n) * Math.PI * 2;
+          /* How far it flies in its life, so its speed: from nothing (it winks
+             out where it stood, at the box's edge) to 50px off the box's middle. */
+          var edge = r.width * 0.45;
+          var fly = rnd(0, 50 - edge);
+          var x = Math.cos(ang);
+          var y = Math.sin(ang);
+          var lift = fly * rnd(0.1, 0.4);
+          var spin = star ? rnd(-140, 140) : 0;
+          function at(dist, up, scale, turn) {
+            return "translate(" + x * dist + "px," + (y * dist - up) + "px) scale(" + scale + ") rotate(" + turn + "deg)";
+          }
+          /* Drag: at the low end it coasts the whole way, at the high end it
+             shoots out, stops short and hangs there. The lift is not dragged:
+             it gathers as the mote slows. */
+          var drag = rnd(0.2, 9);
+          var frames = [];
+          for (var k = 0; k <= 10; k++) {
+            var t = k / 10;
+            var gone = (1 - Math.exp(-drag * t)) / (1 - Math.exp(-drag));
+            var size = t < 0.2 ? 0.4 + 3 * t : t < 0.5 ? 1 : 2 * (1 - t);
+            frames.push({
+              transform: at(edge + fly * gone, lift * t * t, size, spin * t),
+              opacity: 1 - 0.4 * t,
+            });
+          }
+          /* Lives run from a blink to a couple of seconds, more of them short. */
+          var anim = m.animate(frames, { duration: 250 + 2350 * Math.pow(Math.random(), 1.6) });
+          anim.onfinish = anim.oncancel = function () {
+            if (m.parentNode) m.parentNode.removeChild(m);
+          };
+        })();
+      }
+    }
+    document.addEventListener("change", function (e) {
+      var t = e.target;
+      if (t && t.type === "checkbox" && t.checked) burst(t);
+    });
   })();
 
   /* ---------- Feedback: a link at the foot of every page ------------------
